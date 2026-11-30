@@ -732,10 +732,88 @@ button.ld::after{content:'';position:absolute;left:50%;top:50%;width:18px;height
 .pf.acc p b{color:var(--fg)}
 .vol{flex:0 1 180px;accent-color:var(--ac);min-height:32px}
 @media(max-width:760px){.au-in{grid-template-columns:minmax(0,1fr);gap:24px}.au-brand{text-align:center}.au-brand .au-pitch{margin:0 auto}.au{align-items:flex-start}}
+
+/* v18 — en ligne */
+.au-load{display:grid;justify-items:center;gap:14px;padding:30px 0 18px}
+.au-load i{width:34px;height:34px;border-radius:50%;border:2px solid var(--ln);border-top-color:var(--ac);animation:spin .8s linear infinite}
+.au-load p{margin:0;color:var(--mu);font:500 14px var(--f)}
+.au-fail{display:grid;gap:14px}.au-fail .bt{justify-content:flex-start;margin:0}
+.au-ok{margin:0;color:var(--c2);font-size:13px;font-weight:500}.au-ok:empty{display:none}
+.rkl{display:grid;gap:8px;margin-top:6px}
+.rk{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--cd);border:1px solid var(--ln2);border-radius:20px;box-shadow:var(--sh)}
+.rk.me{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),var(--sh)}
+.rkn{flex:none;width:26px;text-align:center;font:600 21px var(--s);color:var(--mu2)}
+.rk:nth-child(1) .rkn{color:#b8892f}.rk:nth-child(2) .rkn{color:#8e939b}.rk:nth-child(3) .rkn{color:#a0603a}
+.rk .pav{width:42px;height:42px;border-width:2px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.rk .pav b{font-size:17px}
+.rki{flex:1;min-width:0;display:grid;gap:1px}
+.rki b{font:600 18px/1.2 var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rki b small{font:500 12px var(--f);color:var(--ac)}
+.rki>small,.rkp small{color:var(--mu);font-size:12px}
+.rkp{flex:none;text-align:right;display:grid}
+.rkp b{font:600 15px var(--f);font-variant-numeric:tabular-nums}
+
+/* v19 — légendaire */
+.fxl{display:none!important}
+.fxL{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;background:radial-gradient(circle at var(--cx) var(--cy),rgba(255,226,150,0) 0,rgba(255,214,130,.14) 20%,rgba(46,28,8,.52) 46%,rgba(10,6,2,.84) 82%);animation:fxLin .45s ease both}
+.fxL.out{animation:fxLout .55s ease forwards}
+@keyframes fxLin{from{opacity:0}to{opacity:1}}@keyframes fxLout{to{opacity:0}}
+.fxLr{position:absolute;left:var(--cx);top:var(--cy);width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(from 0deg,rgba(255,228,160,.24) 0 3deg,transparent 3deg 12deg);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 13%,#000 21%,transparent 46%);mask-image:radial-gradient(circle,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 13%,#000 21%,transparent 46%);animation:fxLrot 3.5s linear both,fxLrf 3.5s ease both}
+@keyframes fxLrot{from{transform:rotate(0) scale(.55)}to{transform:rotate(38deg) scale(1.08)}}
+@keyframes fxLrf{0%{opacity:0}18%{opacity:1}80%{opacity:.75}100%{opacity:0}}
+.fxLp{position:absolute;left:var(--cx);top:0;width:min(52vw,300px);height:var(--cy);transform:translateX(-50%);transform-origin:top;background:linear-gradient(180deg,rgba(255,240,200,0),rgba(255,226,150,.42) 60%,rgba(255,248,226,.85));filter:blur(10px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);animation:fxLpil 1.7s .05s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fxLpil{0%{transform:translateX(-50%) scaleY(0);opacity:0}25%{opacity:1}100%{transform:translateX(-50%) scaleY(1);opacity:0}}
+.fxLg{position:absolute;left:var(--cx);top:var(--cy);width:40px;height:40px;margin:-20px;border-radius:50%;border:2px solid rgba(255,230,160,.95);box-shadow:0 0 24px rgba(255,210,120,.8);opacity:0;animation:fxLring 1.25s .35s cubic-bezier(.1,.7,.3,1) forwards}
+.fxLg.g2{animation-delay:.62s;border-width:1px}
+@keyframes fxLring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(18)}}
+.fxL s{position:absolute;left:var(--cx);top:var(--cy);width:var(--z);height:var(--z);margin:calc(var(--z)/-2);border-radius:50%;background:#fff3cf;box-shadow:0 0 8px 2px rgba(255,200,90,.9);opacity:0;animation:fxLsp 1.6s var(--d) cubic-bezier(.15,.75,.35,1) forwards}
+@keyframes fxLsp{0%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 70px)) scale(.3)}}
+.fxL u{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ffd98a;box-shadow:0 0 6px #e9b955;opacity:0;animation:fxLem 2.6s var(--d) ease-out forwards}
+@keyframes fxLem{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(calc(var(--y) * 2.4))}}
+.fxLt{position:absolute;left:0;right:0;bottom:max(8%,calc(env(safe-area-inset-bottom) + 76px));display:grid;justify-items:center;gap:6px;padding:0 20px;text-align:center}
+.fxLt em{display:flex;font:600 clamp(26px,8vw,46px)/1 var(--s);font-style:normal;letter-spacing:.12em;text-transform:uppercase}
+.fxLt em i{font-style:normal;background:linear-gradient(100deg,#a8792c 10%,#fff3cc 45%,#d9aa4e 60%,#fff6d8 80%,#b8862f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(230,180,90,.55));opacity:0;transform:translateY(14px) scale(.9);animation:fxLch .5s calc(.55s + var(--i) * .05s) cubic-bezier(.2,.9,.3,1.3) forwards,fxLsh 2.4s 1.1s linear infinite}
+@keyframes fxLch{to{opacity:1;transform:none}}
+@keyframes fxLsh{to{background-position:-300% 0}}
+.fxLt hr{width:0;height:1px;margin:4px 0;border:0;background:linear-gradient(90deg,transparent,#e8c36a,transparent);animation:fxLhr .9s 1.05s ease forwards}
+@keyframes fxLhr{to{width:min(70vw,320px)}}
+.fxLt b{font:italic 600 clamp(17px,5vw,23px)/1.2 var(--s);color:#fff4d8;text-shadow:0 2px 12px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);animation:fxLch .6s 1.25s ease forwards}
+.fxLt small{font:500 12px var(--f);letter-spacing:.08em;text-transform:uppercase;color:#e9d6ad;opacity:0;animation:fxLch .6s 1.45s ease forwards}
+.stk .sc.leg .fr{animation:fxLcard 2.3s .3s ease both}
+@keyframes fxLcard{0%{box-shadow:0 0 0 0 rgba(255,215,120,0)}25%{box-shadow:0 0 0 3px #f1cf7a,0 0 60px 14px rgba(255,205,110,.75)}100%{box-shadow:0 0 0 2px rgba(241,207,122,.8),0 0 28px 4px rgba(255,205,110,.35)}}
+@media(prefers-reduced-motion:reduce){.fxL s,.fxL u,.fxLr,.fxLp{display:none}}
+/* v19 — social */
+nav button.dot{position:relative}
+nav button.dot::after{content:'';position:absolute;top:6px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:#e0392b;box-shadow:0 0 0 2px var(--bg2)}
+.ann{position:relative;margin:0 0 14px;padding:12px 40px 12px 16px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 16%,var(--cd)),var(--cd));border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:var(--sh)}
+.ann.msg{background:var(--cd);border-color:var(--ln)}
+.ann b{display:block;font:600 11px var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.ann p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
+.ann .lk{position:absolute;top:6px;right:8px;width:30px;height:30px;font-size:20px;line-height:1;color:var(--mu)}
+.rk[data-a=plo]{cursor:pointer}
+.rk.fl2 .rki{cursor:pointer}
+.rk.fl2 .bt button{padding:8px 12px;min-height:0;font-size:13px}
+.frs{display:flex;gap:8px;margin:0 0 10px}
+.frs input{flex:1;min-width:0}
+.tdc{margin:14px 0;padding:14px;border:1px solid var(--ln2);border-radius:20px;background:var(--cd);box-shadow:var(--sh)}
+.tdc h4{margin:0 0 8px}
+.tdsel{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;margin-bottom:10px}
+.tdd{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mu)}
+.tdd input{width:120px}
+.tdf{width:100%;margin:0 0 8px}
+.tdl{max-height:260px;overflow:auto;padding:2px}
+.tdl [hidden]{display:none}
+.nw2{color:#c0392b;font-weight:600}
+.mfm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mfm label{display:grid;gap:4px;font-size:13px;color:var(--mu)}
+.mfm .w2{grid-column:1/-1}
 </style>
 </head>
 <body>
 <div id="app"></div><div id="md"></div><div id="ts"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const A=[
@@ -1328,6 +1406,382 @@ Georges Seurat|Un dimanche à la Grande Jatte|1886|3
 Michel-Ange|Le Jugement dernier|1541|3
 Michel-Ange|Le Tondo Doni|1507|2
 Gustav Klimt|Danaé (Klimt)|1907|1`.split('\n').forEach(l=>{const x=l.split('|'),p=A.find(a=>a.n==x[0]&&a.k=='a');if(p&&!A.some(a=>a.k=='w'&&a.n==x[1]))A.push({i:A.length,k:'w',a:p.i,n:x[1],t:x[2],d:'P',r:+x[3],h:p.h,w:'',p:''})});
+/* v19 : tableaux célèbres (top 1000) — peintres puis œuvres */
+`Carl Spitzweg|1808–1885|1|35|Le Rat de bibliothèque|Peintre de l’époque Biedermeier, observateur tendre et ironique des petites gens.|96.5|2
+Jean-Étienne Liotard|1702–1789|1|25|La Belle Chocolatière|Pastelliste genevois voyageur, portraitiste des cours d’Europe.|108.5|2
+Max Kurzweil|1867–1916|1|50|Dame en jaune|Peintre viennois de la Sécession, ami de Klimt.|131.5|1
+Walter Crane|1845–1915|1|200|Les Chevaux de Neptune|Illustrateur et peintre anglais du mouvement Arts and Crafts.|122.5|1
+Pieter Brueghel le Jeune|1564–1638|1|40|Paysage d’hiver avec patineurs et piège à oiseaux|Fils de Bruegel l’Ancien, il a diffusé les compositions de son père.|104.5|1
+Jan Frans van Dael|1764–1840|1|110|Fleurs et fruits|Peintre anversois de natures mortes florales installé à Paris.|135.5|1
+Francesco Hayez|1791–1882|1|0|Le Baiser (Hayez)|Chef de file du romantisme italien.|98.5|3
+Eugène Burnand|1850–1921|1|45|Les Disciples Pierre et Jean courant au sépulcre|Peintre suisse naturaliste et religieux.|126.5|1
+Bernardo Bellotto|1722–1780|1|205|Dresde vue de la rive droite de l’Elbe|Neveu de Canaletto, védutiste des cours d’Europe centrale.|112.5|1
+Otto Mueller|1874–1930|1|30|Couple d’amoureux (Mueller)|Expressionniste de Die Brücke, peintre des corps dans la nature.|118.5|1
+Franz von Lenbach|1836–1904|1|35|Le Petit Berger|Portraitiste munichois de Bismarck et de l’élite allemande.|124.5|1
+Albert Anker|1831–1910|1|40|Les Petits Éplucheurs de pommes de terre|Peintre suisse de la vie villageoise et de l’enfance.|116.5|1
+Carl Blechen|1798–1840|1|120|La Maison des palmiers sur l’île aux Paons|Paysagiste romantique berlinois.|127.5|1
+Joseph Karl Stieler|1781–1858|1|30|Portrait de Ludwig van Beethoven|Portraitiste de la cour de Bavière, auteur du célèbre Beethoven.|110.5|2
+John Martin|1789–1854|1|15|Le Pandémonium|Peintre anglais des catastrophes grandioses et des visions bibliques.|111.5|2
+Frederic Leighton|1830–1896|1|25|Flaming June|Peintre victorien du néoclassicisme, président de la Royal Academy.|99.5|3
+Franz von Stuck|1863–1928|1|280|Le Péché|Cofondateur de la Sécession munichoise, symboliste sensuel.|101.5|2
+Petrus Christus|v. 1410–1475/76|1|30|Portrait d’une jeune fille|Primitif flamand de Bruges, héritier de Van Eyck.|113.5|2
+Franz Xaver Winterhalter|1805–1873|1|330|Portrait de l’impératrice Élisabeth d’Autriche|Portraitiste des têtes couronnées du XIXᵉ siècle.|103.5|2
+Carlo Maratta|1625–1713|1|210|La Nuit sainte|Dernier grand peintre du baroque romain.|125.5|1
+Henri-Edmond Cross|1856–1910|1|190|Les Îles d’or|Néo-impressionniste, ami de Signac, peintre de la Méditerranée.|117.5|1
+Jean Béraud|1849–1935|1|25|Devant le théâtre du Vaudeville|Chroniqueur en peinture de la vie parisienne Belle Époque.|114.5|1
+Ivan Kramskoï|1837–1887|1|15|L’Inconnue|Fondateur des Ambulants, figure du réalisme russe.|107.5|2
+Tivadar Csontváry Kosztka|1853–1919|1|130|Le Cèdre solitaire|Visionnaire hongrois aux paysages monumentaux.|128.5|1
+Anton von Werner|1843–1915|1|45|La Proclamation de l’Empire allemand|Peintre officiel de l’Empire allemand.|129.5|2
+Marianne von Werefkin|1860–1938|1|280|L’École (Werefkin)|Expressionniste russe, figure du Blaue Reiter.|121.5|1
+Lesser Ury|1861–1931|1|220|Rue de Berlin le soir|Impressionniste berlinois des rues mouillées et des lumières.|123.5|1
+Jozef Israëls|1824–1911|1|35|Enfants de la mer|Figure de l’école de La Haye, peintre des pêcheurs.|130.5|1
+Edmund Blair Leighton|1852–1922|1|0|God Speed|Peintre anglais de scènes médiévales et chevaleresques.|115.5|1
+Edward Robert Hughes|1851–1914|1|250|La Veille de la Saint-Jean|Préraphaélite tardif, aquarelliste des fées.|132.5|1
+Moritz von Schwind|1804–1871|1|100|La Symphonie|Romantique autrichien, conteur des légendes et de la musique.|119.5|1
+Rudolf Koller|1828–1905|1|45|La Diligence du Gothard|Peintre animalier suisse.|133.5|1
+Moritz Retzsch|1779–1857|1|210|Les Joueurs d’échecs|Illustrateur de Goethe et Schiller, peintre de Dresde.|134.5|1
+Henri Lehmann|1814–1882|1|35|Portrait de Franz Liszt|Élève d’Ingres, portraitiste romantique.|120.5|1
+Adam Elsheimer|1578–1610|1|230|La Fuite en Égypte (Elsheimer)|Pionnier des nocturnes et du paysage poétique au début du baroque.|106.5|1
+Rosso Fiorentino|1494–1540|1|25|L’Ange musicien|Maniériste florentin, maître de Fontainebleau.|102.5|2
+Pierre-Joseph Redouté|1759–1840|1|340|Les Roses|« Raphaël des fleurs », peintre botaniste des Roses.|105.5|1
+Claude Joseph Vernet|1714–1789|1|210|Les Ports de France|Peintre de marines du XVIIIᵉ siècle, auteur des Ports de France.|109.5|1
+Lawrence Alma-Tadema|1836–1912|1|40|Les Roses d’Héliogabale|Peintre de l’Antiquité rêvée, marbres et pétales.|97.5|2
+Cesare Maccari|1840–1919|1|20|Cicéron dénonce Catilina|Peintre italien des grandes fresques historiques du Sénat.|136.5|2
+Max Slevogt|1868–1932|1|110|Le Champion d’Andrade|Impressionniste allemand, avec Liebermann et Corinth.|119.7|1
+Thomas Couture|1815–1879|1|30|Les Romains de la décadence|Peintre académique, professeur de Manet.|112.7|2
+Albrecht Altdorfer|v. 1480–1538|1|35|La Bataille d’Alexandre à Issos|Maître de l’école du Danube, inventeur du paysage pur.|100.5|3`.split('\n').forEach(l=>{const x=l.split('|');if(A.some(a=>a.k=='a'&&a.n==x[0]))return;const i=A.length;A.push({i,k:'a',n:x[0],t:x[1],d:'P',r:+x[2],h:+x[3],w:x[4],p:x[5],f:+x[6]});if(!A.some(a=>a.k=='w'&&a.n==x[4]))A.push({i:i+1,k:'w',a:i,n:x[4],t:'',d:'P',r:+(x[7]||x[2]),h:+x[3],w:'',p:''})});
+`Vincent van Gogh|Amandier en fleurs|1890|2
+Vincent van Gogh|La Nuit étoilée sur le Rhône|1888|3
+Vincent van Gogh|La Méridienne|1890|1
+Vincent van Gogh|Les Premiers Pas (d’après Millet)|1890|1
+Vincent van Gogh|Champ de blé avec cyprès|1889|2
+Vincent van Gogh|La Moisson à La Crau|1888|1
+Vincent van Gogh|Crâne de squelette fumant une cigarette|1886|1
+Vincent van Gogh|Pêchers en fleur|1888|1
+Vincent van Gogh|La Mer aux Saintes-Maries-de-la-Mer|1888|1
+Vincent van Gogh|La Vigne rouge|1888|2
+Vincent van Gogh|Saules au soleil couchant|1888|1
+Vincent van Gogh|Oliveraie|1889|1
+Vincent van Gogh|La Maison jaune|1888|2
+Vincent van Gogh|Champs à Auvers|1890|1
+Vincent van Gogh|Le Semeur au soleil couchant|1888|1
+Vincent van Gogh|Fleurs dans un vase bleu|1887|1
+Vincent van Gogh|Les Souliers|1886|1
+Vincent van Gogh|Branche d’amandier en fleurs dans un verre|1888|1
+Vincent van Gogh|Champ de blé vert avec cyprès|1889|1
+Vincent van Gogh|Chaumes de Cordeville à Auvers-sur-Oise|1890|1
+Vincent van Gogh|Route avec un cyprès et une étoile|1890|2
+Vincent van Gogh|Les Amoureux (Arles)|1888|1
+Vincent van Gogh|Champ de blé avec une alouette|1887|1
+Vincent van Gogh|Nature morte au laurier-rose et aux livres|1888|1
+Vincent van Gogh|Deux peupliers sur une route à travers les collines|1889|1
+Vincent van Gogh|Autoportrait au chapeau de feutre gris|1887|2
+Vincent van Gogh|Autoportrait (1889, musée d’Orsay)|1889|2
+Vincent van Gogh|Le Mûrier|1889|1
+Vincent van Gogh|Papillons et coquelicots|1890|1
+Vincent van Gogh|Pêcher en fleurs (souvenir de Mauve)|1888|1
+Vincent van Gogh|La Liseuse de romans|1888|1
+Vincent van Gogh|Les Oliviers|1889|1
+Vincent van Gogh|Le Verger blanc|1888|1
+Vincent van Gogh|La Courtisane (d’après Eisen)|1887|1
+Claude Monet|Sentier dans les blés à Pourville|1882|1
+Claude Monet|Une allée du jardin de Monet, Giverny|1902|1
+Claude Monet|San Giorgio Maggiore au crépuscule|1908|2
+Claude Monet|Champs au printemps|1887|1
+Claude Monet|Essai de figure en plein air : femme à l’ombrelle tournée vers la droite|1886|3
+Claude Monet|Le Déjeuner (Monet, 1873)|1873|1
+Claude Monet|Bouquet de tournesols|1881|1
+Claude Monet|Camille Monet au jardin|1873|1
+Claude Monet|Nymphéas, reflets verts|1920|1
+Claude Monet|Massif d’iris dans le jardin de Monet|1900|1
+Claude Monet|L’Escalier à Vétheuil|1881|1
+Claude Monet|Oliveraie dans le jardin Moreno|1884|1
+Claude Monet|Dans la prairie|1876|1
+Claude Monet|La Cabane du douanier à Varengeville|1882|1
+Claude Monet|Les Barques rouges, Argenteuil|1875|1
+Claude Monet|Le Pont d’Argenteuil|1874|1
+Claude Monet|Régates à Argenteuil|1872|2
+Claude Monet|Le Bassin aux nymphéas, harmonie verte|1899|2
+Claude Monet|Le Jardin de l’artiste à Vétheuil|1880|1
+Claude Monet|Falaises et voiliers à Pourville|1882|1
+Claude Monet|Nymphéas : le Matin|1926|2
+Claude Monet|Promenade près d’Argenteuil|1873|1
+Claude Monet|Le Pavé de Chailly|1865|1
+Claude Monet|La Maison du pêcheur, Varengeville|1882|1
+Claude Monet|Le Palais Contarini|1908|1
+Claude Monet|Train dans la neige|1875|1
+Claude Monet|Champs de tulipes en Hollande|1886|1
+Claude Monet|Étretat, la plage et la falaise d’Aval|1883|1
+Claude Monet|La Pointe de Lailly, marée basse|1883|1
+Claude Monet|Nymphéas et agapanthes|1917|1
+Claude Monet|Le Quai du Louvre|1867|1
+Claude Monet|Champ de fleurs à Vétheuil|1881|1
+Claude Monet|Antibes vue de la Salis|1888|1
+Claude Monet|Camille Monet sur le pas de la porte|1873|1
+Claude Monet|La Rue Montorgueil|1878|2
+Claude Monet|La Japonaise|1876|2
+Claude Monet|Le Bateau-atelier|1876|1
+Gustav Klimt|La Dame à l’éventail|1918|2
+Gustav Klimt|Jardin paysan avec tournesols|1906|1
+Gustav Klimt|La Vierge (Klimt)|1913|1
+Gustav Klimt|Jardin de campagne|1907|1
+Gustav Klimt|Le Pommier|1912|1
+Gustav Klimt|Serpents d’eau II|1907|2
+Gustav Klimt|Malcesine sur le lac de Garde|1913|1
+Gustav Klimt|Forêt de bouleaux|1903|1
+Gustav Klimt|L’Accomplissement|1909|2
+Gustav Klimt|Hygieia|1907|1
+Gustav Klimt|L’Attente|1909|1
+Gustav Klimt|Champ de coquelicots (Klimt)|1907|1
+Gustav Klimt|Dame au chapeau et au boa|1909|1
+Gustav Klimt|Église de Cassone|1913|1
+Gustav Klimt|Les Amies|1907|1
+Gustav Klimt|La Frise Beethoven|1902|3
+Gustav Klimt|La Danseuse (Klimt)|1918|1
+Gustav Klimt|Frise Stoclet|1911|2
+Gustav Klimt|Portrait d’Emilie Flöge|1902|1
+Gustav Klimt|Nuda Veritas|1899|2
+Gustav Klimt|Île sur l’Attersee|1902|1
+Gustav Klimt|La Mort et la Vie|1915|2
+Gustav Klimt|Poissons d’or|1902|1
+Gustav Klimt|Portrait de Mäda Primavesi|1912|1
+Gustav Klimt|Maisons à Unterach sur l’Attersee|1916|1
+Gustav Klimt|Le Tournesol|1907|1
+Gustav Klimt|Junius|1896|1
+Gustav Klimt|Idylle|1884|1
+Egon Schiele|Femme assise à la jambe repliée|1917|2
+Egon Schiele|Quatre arbres|1917|1
+Egon Schiele|Nu aux bas verts|1918|1
+Egon Schiele|Femme agenouillée en robe rouge-orange|1910|1
+Egon Schiele|Wally en chemise rouge|1913|1
+Egon Schiele|Jeune fille blonde aux bas verts|1914|1
+Egon Schiele|Autoportrait aux mains sur la poitrine|1910|1
+Egon Schiele|Deux femmes enlacées|1915|1
+Egon Schiele|Arbre d’automne dans l’air agité|1912|1
+Egon Schiele|La Ville jaune|1914|1
+J. M. W. Turner|Coucher de soleil sur un lac|1840|2
+J. M. W. Turner|Le Lac de Lucerne|1841|1
+J. M. W. Turner|Venise, le Grand Canal|1835|1
+J. M. W. Turner|Tempête de neige en mer|1842|2
+J. M. W. Turner|Coucher de soleil à Margate|1840|1
+J. M. W. Turner|Didon construisant Carthage|1815|2
+J. M. W. Turner|Le Château de Norham, lever du soleil|1845|1
+J. M. W. Turner|L’Incendie du Parlement|1834|2
+J. M. W. Turner|La Dogana et San Giorgio Maggiore|1834|1
+Léonard de Vinci|L’Homme de Vitruve|1490|3
+Léonard de Vinci|La Scapigliata|1508|2
+Léonard de Vinci|L’Annonciation (Léonard de Vinci)|1475|2
+Léonard de Vinci|Portrait d’un homme à la sanguine|1512|2
+Carl Spitzweg|Le Pauvre Poète|1839|2
+Carl Spitzweg|Le Chasseur de papillons|1840|1
+Carl Spitzweg|L’Ami des cactus|1856|1
+Carl Spitzweg|Le Mariage éternel|1858|1
+Carl Spitzweg|Le Cerf-volant|1880|1
+Carl Spitzweg|L’Ami des fleurs|1860|1
+Caspar David Friedrich|Le Moine au bord de la mer|1810|3
+Caspar David Friedrich|Falaises de craie sur l’île de Rügen|1818|2
+Caspar David Friedrich|Les Âges de la vie|1835|2
+Caspar David Friedrich|Vue d’un port|1816|1
+Caspar David Friedrich|L’Arbre solitaire|1822|1
+Caspar David Friedrich|Le Soir (Friedrich)|1821|1
+Caspar David Friedrich|Clair de lune sur la mer|1830|1
+Caspar David Friedrich|Lever de lune sur la mer|1822|1
+Caspar David Friedrich|Sur le voilier|1819|1
+Caspar David Friedrich|Femme devant le soleil couchant|1818|1
+Caspar David Friedrich|Le Port de Greifswald|1820|1
+Caspar David Friedrich|La Grande Réserve|1832|1
+Caspar David Friedrich|Femme à la fenêtre|1822|2
+Caspar David Friedrich|Le Watzmann|1825|1
+Caspar David Friedrich|Paysage d’hiver avec église|1811|1
+Caspar David Friedrich|Les Ruines d’Eldena|1825|1
+Caspar David Friedrich|Midi (Friedrich)|1822|1
+Caspar David Friedrich|L’Été (Friedrich)|1807|1
+Caspar David Friedrich|Prairies près de Greifswald|1822|1
+Caspar David Friedrich|Collines et champs labourés près de Dresde|1824|1
+Caspar David Friedrich|Le Rocher d’Uttewalde|1825|1
+Caspar David Friedrich|Le Chasseur dans la forêt|1814|1
+Rembrandt|L’Homme au casque d’or|1650|2
+Rembrandt|Le Philosophe en méditation|1632|2
+Max Liebermann|Le Restaurant Jacob à Nienstedten|1902|1
+Max Liebermann|Le Jardin de l’artiste à Wannsee|1918|1
+Max Liebermann|Teckel endormi dans un fauteuil|1910|1
+Max Liebermann|Biergarten à Munich|1884|1
+Max Liebermann|La Plage de Noordwijk|1908|1
+Max Liebermann|L’Homme aux perroquets|1902|1
+Max Liebermann|L’Allée de bouleaux dans le jardin de Wannsee|1919|1
+Albrecht Dürer|La Grande Touffe d’herbes|1503|2
+Albrecht Dürer|Autoportrait à la fourrure (1493)|1493|1
+Albrecht Dürer|Ancolie|1526|1
+Albrecht Dürer|Deux écureuils|1512|1
+Albrecht Dürer|Aile de rollier bleu|1512|1
+Albrecht Dürer|Rhinocéros de Dürer|1515|3
+Albrecht Dürer|La Tréfilerie|1489|1
+Franz Marc|Cheval bleu I|1911|2
+Franz Marc|Formes jouant|1914|1
+Franz Marc|Les Écuries|1913|1
+Franz Marc|Formes combattantes|1914|2
+Franz Marc|Chevaux rouges|1911|1
+Franz Marc|Le Tigre (Franz Marc)|1912|2
+Franz Marc|La Tour des chevaux bleus|1913|2
+Franz Marc|Chat sur un coussin jaune|1912|1
+Franz Marc|Trois chats|1913|1
+Franz Marc|La Vache jaune|1911|2
+Franz Marc|Cerf dans la forêt II|1914|1
+Franz Marc|Petits chevaux jaunes|1912|1
+Franz Marc|Renards|1913|1
+Franz Marc|Chevreuil dans le jardin du monastère|1912|1
+Franz Marc|Cheval dans un paysage|1910|1
+Franz Marc|Le Moulin enchanté|1913|1
+Franz Marc|Chats sur une étoffe rouge|1909|1
+Franz Marc|Le Rêve (Franz Marc)|1912|1
+Franz Marc|Le Destin des animaux|1913|2
+Peder Severin Krøyer|Fête d’artistes à Skagen|1888|1
+Pieter Bruegel l’Ancien|Les Proverbes flamands|1559|3
+Pieter Bruegel l’Ancien|Le Repas de noce|1567|3
+Pieter Bruegel l’Ancien|Jeux d’enfants|1560|2
+Paul Klee|Chemins principaux et chemins secondaires|1929|2
+Paul Klee|Le Poisson rouge|1925|1
+Paul Klee|Harmonie ancienne|1925|1
+Paul Klee|Petit Sapin|1922|1
+Paul Klee|Devant les portes de Kairouan|1914|1
+Paul Klee|Le Diable jongle|1930|1
+Paul Klee|Hammamet avec sa mosquée|1914|1
+Paul Klee|Collection d’oiseaux|1918|1
+Paul Klee|La Machine à gazouiller|1922|2
+August Macke|Avec la veste jaune|1913|1
+August Macke|Allée ensoleillée|1913|1
+August Macke|Femme à l’ombrelle devant un magasin de chapeaux|1914|1
+August Macke|Café turc|1914|1
+August Macke|La Maison rouge dans le parc|1914|1
+August Macke|Jeune fille dans la verdure|1914|1
+August Macke|L’Équilibriste|1914|1
+August Macke|Terrasse de la maison de campagne à Saint-Germain|1914|1
+August Macke|Saint-Germain près de Tunis|1914|1
+August Macke|Couple à la table du jardin|1914|1
+August Macke|Nu assis sur des coussins|1911|1
+August Macke|Le Magasin de chapeaux|1913|1
+August Macke|Jardin au bord du lac de Thoune|1913|1
+August Macke|Tapis de fleurs|1913|1
+August Macke|Portrait aux pommes|1909|1
+August Macke|Jeunes filles se baignant|1913|1
+August Macke|Paysage tunisien|1914|1
+Pierre-Auguste Renoir|Grand vase de fleurs|1866|1
+Pierre-Auguste Renoir|Danse à Bougival|1883|2
+Pierre-Auguste Renoir|Jeunes filles au piano|1892|2
+Pierre-Auguste Renoir|La Seine à Asnières|1879|1
+Pierre-Auguste Renoir|Les Deux Sœurs (Sur la terrasse)|1881|2
+Pierre-Auguste Renoir|Les Grands Boulevards|1875|1
+Pierre-Auguste Renoir|Chemin montant dans les hautes herbes|1875|1
+Pierre-Auguste Renoir|Les Grandes Baigneuses (Renoir)|1887|2
+Pierre-Auguste Renoir|La Grenouillère (Renoir)|1869|2
+Pierre-Auguste Renoir|La Petite Fille à l’arrosoir|1876|1
+Pierre-Auguste Renoir|La Liseuse (Renoir)|1876|1
+Jean-Honoré Fragonard|La Liseuse (Fragonard)|1770|2
+Alphonse Mucha|Clair de lune (Mucha)|1902|1
+Alphonse Mucha|Les Saisons : le Printemps|1896|1
+Alphonse Mucha|Les Arts : la Danse|1898|1
+Alphonse Mucha|Rêverie (Mucha)|1897|1
+Alphonse Mucha|Les Saisons : l’Automne|1896|1
+Alphonse Mucha|Les Arts : la Musique|1898|1
+Alphonse Mucha|Les Arts : la Peinture|1898|1
+Alphonse Mucha|Les Étoiles : l’Étoile du matin|1902|1
+Alphonse Mucha|Les Arts : la Poésie|1898|1
+Alphonse Mucha|Les Pierres précieuses : le Rubis|1900|1
+John William Waterhouse|Sirènes et nymphes|1900|1
+John William Waterhouse|Miranda – La Tempête|1916|1
+John William Waterhouse|Circé Invidiosa|1892|2
+Maurice Denis|Le Paradis|1912|1
+Edvard Munch|Le Soleil (Munch)|1911|2
+Edvard Munch|Femme parmi les coquelicots|1919|1
+Edvard Munch|Nuit d’été au bord de la mer|1902|1
+Sandro Botticelli|Portrait idéal de femme|1480|2
+Sandro Botticelli|Illustrations de la Divine Comédie|1490|2
+Gustave Courbet|Le Désespéré|1845|2
+Ernst Ludwig Kirchner|Marcella|1910|1
+Ernst Ludwig Kirchner|Davos en hiver|1923|1
+Ernst Ludwig Kirchner|La Rue (Kirchner)|1908|1
+Adolph von Menzel|Le Concert de flûte de Frédéric le Grand à Sanssouci|1852|2
+Adolph von Menzel|La Table ronde de Frédéric le Grand à Sanssouci|1850|1
+Paul Cézanne|La Baie de l’Estaque|1879|1
+Paul Cézanne|Le Golfe de Marseille vu de l’Estaque|1885|2
+Paul Cézanne|Nature morte aux pommes et aux oranges|1899|2
+Paul Cézanne|La Maison du Jas de Bouffan|1885|1
+Paul Cézanne|Le Vase bleu|1889|1
+Paul Cézanne|Le Lac d’Annecy|1896|1
+Odilon Redon|Le Bouddha|1905|1
+Francisco de Goya|Le Chien|1820|2
+Paul Gauguin|Deux femmes tahitiennes|1899|2
+Paul Gauguin|Arearea|1892|2
+Paul Gauguin|Rue de Tahiti|1891|1
+Paul Gauguin|Les Alyscamps (Gauguin)|1888|1
+Paul Gauguin|Ta Matete|1892|1
+Paul Gauguin|Matamoe|1892|1
+Paul Gauguin|Jeune fille à l’éventail|1902|1
+Paul Gauguin|Paysage de la Martinique|1887|1
+Paul Gauguin|Champs au bord de la mer|1889|1
+Johannes Vermeer|L’Astronome|1668|3
+Johannes Vermeer|La Liseuse à la fenêtre|1657|3
+Johannes Vermeer|La Ruelle|1658|2
+Johannes Vermeer|Le Verre de vin|1660|2
+Johannes Vermeer|L’Art de la peinture|1666|3
+Caravage|Corbeille de fruits|1597|2
+Caravage|La Conversion de saint Paul|1601|2
+Caravage|Jeune Garçon à la corbeille de fruits|1593|1
+Caravage|L’Arrestation du Christ|1602|2
+Jacques-Louis David|Bonaparte franchissant le Grand-Saint-Bernard|1801|3
+Jacques-Louis David|Le Sacre de Napoléon|1807|3
+Kazimir Malevitch|La Cavalerie rouge|1932|1
+Kazimir Malevitch|La Maison rouge (Malevitch)|1932|1
+Edgar Degas|Danseuses bleues|1897|2
+Edgar Degas|L’Étoile (Degas)|1878|2
+Edgar Degas|Le Foyer de la danse à l’Opéra de la rue Le Peletier|1872|1
+Edgar Degas|Danseuses au repos|1879|1
+Edgar Degas|Après le bain (Degas)|1896|1
+Joaquín Sorolla|Voilier en réparation|1896|1
+Joaquín Sorolla|Enfants à la plage|1910|1
+Ilia Répine|Les Cosaques zaporogues écrivant une lettre au sultan de Turquie|1891|3
+Pierre Paul Rubens|La Chute des damnés|1620|2
+Alexandre Cabanel|La Naissance de Vénus (Cabanel)|1863|2
+Gustave Caillebotte|Le Chemin montant|1881|1
+Vassily Kandinsky|Couple à cheval|1906|1
+Vassily Kandinsky|Petit rêve en rouge|1925|1
+Amedeo Modigliani|Femme aux yeux bleus|1918|1
+Jérôme Bosch|L’Ascension dans l’Empyrée|1505|2
+Jérôme Bosch|La Tentation de saint Antoine (Bosch)|1501|2
+Jérôme Bosch|La Nef des fous|1500|2
+Raphaël|Saint Michel terrassant le démon|1518|2
+Paula Modersohn-Becker|Garçon au chat|1903|1
+Paula Modersohn-Becker|Jeune fille aux moutons|1902|1
+Ferdinand Hodler|Les Dents du Midi vues de Chesières|1912|1
+Ferdinand Hodler|Le Lac Léman et le Mont-Blanc à l’aube|1918|1
+William Blake|Le Grand Dragon rouge et la femme vêtue de soleil|1805|2
+Lucas Cranach l’Ancien|La Fontaine de Jouvence|1546|2
+William Bouguereau|Le Premier Baiser|1890|1
+William Bouguereau|La Naissance de Vénus (Bouguereau)|1879|2
+William Bouguereau|Dante et Virgile|1850|2
+Le Greco|Vue de Tolède|1600|3
+Eugène Delacroix|Portrait de Frédéric Chopin|1838|2
+Eugène Delacroix|Jeune Orpheline au cimetière|1824|1
+Canaletto|Le Retour du Bucentaure le jour de l’Ascension|1732|2
+Henri Rousseau|Paysage exotique avec Noir attaqué par un jaguar|1910|1
+Giovanni Segantini|À l’abreuvoir|1888|1
+Félix Vallotton|La Paresse|1896|1
+Hiroshige|Le Pont du Tambour et la colline du Soleil couchant à Meguro|1857|1
+Ivan Aïvazovski|Entre les vagues|1898|2
+Georges de La Tour|La Madeleine à la veilleuse|1640|2
+Henri de Toulouse-Lautrec|La Blanchisseuse|1886|1
+Michel-Ange|La Sibylle de Libye|1511|2
+Piet Mondrian|Le Bois près d’Oele|1908|1
+Eugène Boudin|Voiliers dans le port de Trouville|1890|1
+Édouard Manet|Vase de pivoines|1864|1
+Franz von Stuck|Lucifer (Stuck)|1890|1
+Moritz von Schwind|La Symphonie des chats|1868|1
+Moritz von Schwind|L’Heure du matin|1858|1
+Claude Joseph Vernet|La Nuit, un port au clair de lune|1771|1
+Max Slevogt|Jardin à Godramstein|1910|1
+Lawrence Alma-Tadema|Un point de vue avantageux|1895|1
+Ivan Kramskoï|Le Christ dans le désert|1872|2
+Joseph Karl Stieler|Portrait d’Helene Sedlmayr|1831|1`.split('\n').forEach(l=>{const x=l.split('|'),p=A.find(a=>a.n==x[0]&&a.k=='a');if(p&&!A.some(a=>a.k=='w'&&a.n==x[1]))A.push({i:A.length,k:'w',a:p.i,n:x[1],t:x[2],d:'P',r:+x[3],h:p.h,w:'',p:''})});
 const PR=['Léonard de Vinci','Vincent van Gogh','Pablo Picasso','Claude Monet','Salvador Dalí','Rembrandt','Frida Kahlo','Andy Warhol','Raphaël','Gustav Klimt','Edvard Munch','Johannes Vermeer','Hokusai','Francisco de Goya','Henri Matisse','Paul Cézanne','Diego Velázquez','Caravage','Jean-Michel Basquiat','Edward Hopper','Sandro Botticelli','Paul Gauguin','Édouard Manet','Pierre-Auguste Renoir','Edgar Degas','René Magritte','Piet Mondrian','Vassily Kandinsky','Jackson Pollock','Georgia O’Keeffe','Jérôme Bosch','J. M. W. Turner','Albrecht Dürer','Pierre Paul Rubens','Marc Chagall','Amedeo Modigliani','Joan Miró','Mark Rothko','Henri de Toulouse-Lautrec','Egon Schiele','Henri Rousseau','Eugène Delacroix','Giotto','Jan van Eyck','Pieter Bruegel l’Ancien','Titien','Le Greco','Jacques-Louis David','Jean-Auguste-Dominique Ingres','Caspar David Friedrich','Théodore Géricault','Georges Seurat','Artemisia Gentileschi','Camille Pissarro','Berthe Morisot','Paul Klee','Francis Bacon','Gustave Courbet','Kazimir Malevitch','Diego Rivera','Tamara de Lempicka','Élisabeth Vigée Le Brun','Mary Cassatt','Jean-François Millet','Roy Lichtenstein','David Hockney','Gustave Caillebotte','Alfred Sisley','William Blake','Hiroshige','Jean-Honoré Fragonard','Georges Braque','Max Ernst','Giorgio de Chirico','John Singer Sargent','Antoine Watteau','Nicolas Poussin','Hans Holbein le Jeune','Frans Hals','Jean-Baptiste Camille Corot','Gustave Moreau','Odilon Redon','John Constable','Thomas Gainsborough','James McNeill Whistler','Yves Klein','Pierre Soulages','Willem de Kooning','Fra Angelico','Andrea Mantegna','Piero della Francesca','Jean Siméon Chardin','Paul Véronèse','Georges de La Tour','Claude Lorrain','Winslow Homer','Grant Wood','Rosa Bonheur','Tarsila do Amaral','Suzanne Valadon','Masaccio','Ilia Répine','Ivan Aïvazovski','Arnold Böcklin','Paul Signac','Fernand Léger','Raoul Dufy','Nicolas de Staël'];
 const LV=['Atelier','Salon','Académie','Musée','Panthéon'],LT=[1100,4200,7500,9400];
 const isP=a=>a.k=='a',fmt=n=>n.toLocaleString('fr-FR'),lvTag=a=>isP(a)?'Niv. '+a.r+' · '+LV[a.r-1]:RN[a.r-1];
@@ -1335,7 +1789,8 @@ const isP=a=>a.k=='a',fmt=n=>n.toLocaleString('fr-FR'),lvTag=a=>isP(a)?'Niv. '+a
  P.forEach(a=>{if(a.f==null){const i=PR.indexOf(a.n);a.f=i<0?9999:i+1}});
  P.sort((x,y)=>x.f-y.f||x.n.localeCompare(y.n,'fr')).forEach((a,k)=>{let j=k,b=0;while(j>=B[b][0]){j-=B[b][0];b++}const c=B[b];a.rk=k+1;a.pw=Math.round(c[1]-(c[1]-c[2])*(c[0]>1?j/(c[0]-1):0));a.r=LT.filter(t=>a.pw>=t).length+1})}
 const tpw=()=>A.reduce((s,a)=>s+(isP(a)&&S.coll[a.i]?a.pw:0),0);
-let G3=null;
+let G3=null,G3V=null;const NDOT={};
+const GV={get gal(){return(G3V||S).gal},get lt(){return(G3V||S).lt||''},get fr(){return(G3V||S).fr||''},get ow(){return(G3V||S).ow||{}},get wall(){return+(G3V||S).wall||0}},gq=g=>G3V?!!A[g]:q(g);
 let IMG={},AS=null;
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const imgSrc=a=>{const s=slug(a.n);return IMG[s]?'/_blob/'+IMG[s]:LOC[s]||''},hasImg=a=>!!imgSrc(a);
@@ -1400,11 +1855,15 @@ const D={P:'Peinture',M:'Musique',L:'Littérature',C:'Cinéma',S:'Sculpture & ar
 const IM=['Figure marquante de son courant et de son époque.','A profondément renouvelé sa discipline et ouvert la voie à ses successeurs.','Son œuvre dépasse les frontières de son art et irrigue d’autres disciplines.','Monument de l’histoire culturelle : il a durablement façonné l’imaginaire humain.','Figure absolue de l’humanité : son influence traverse les siècles et les cultures.'];
 const NM=['Le Conservateur','L’Archiviste','Le Mécène','La Galeriste','Le Bibliophile','La Collectionneuse'];
 let KEY='pantheon.v2',ACC={list:[],cur:null};
+/* Firebase : comptes en ligne, sauvegarde cloud, classement et enchères entre joueurs */
+const FBCFG={apiKey:"AIzaSyC_2gzV5b9blToTN_pSLnXFXDh4SHL0MqI",authDomain:"pantheon-d7d13.firebaseapp.com",projectId:"pantheon-d7d13",storageBucket:"pantheon-d7d13.firebasestorage.app",messagingSenderId:"324553452651",appId:"1:324553452651:web:d25568b5aeba0d6e2f552e"};
+let FBON=false,FA=null,FS=null;
+try{if(!(window.claude&&claude.use)&&window.firebase&&firebase.initializeApp&&firebase.auth&&firebase.firestore){if(!firebase.apps.length)firebase.initializeApp(FBCFG);FA=firebase.auth();FS=firebase.firestore();FA.languageCode='fr';FBON=true}}catch(e){FBON=false}
 const fresh=()=>({packs:10,coll:{},offers:[],gen:0,ref:3,done:{},theme:'',trades:0,fus:0,pend:[],cust:null,tab:'packs',t:Date.now(),$:0,pal:{},gal:[null,null,null,null,null,null],wall:0,hold:{},d2:{},loc:[],ow:{},fr:'',lt:''});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.coll)S=fresh();
 let V={r:0,d:'',s:'own',c:'a'},SEL=[],F=[],CF=false,M=null;
-const save=()=>{if(!ACC.cur)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(!ACC.cur)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(FBON)cloudQ()};
 const $=s=>document.querySelector(s),q=i=>S.coll[i]||0,own=()=>A.filter(a=>q(a.i)),pad=n=>String(n).padStart(2,'0'),rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,c)=>p[0]-c[0]).map(x=>x[1]);
 const mono=n=>{const w=n.split(' ');return w.length>1?w[0][0]+w[w.length-1][0]:w[0][0]};
 const O=[['Réunir 5 peintres',()=>own().filter(a=>a.k=='a').length>=5],['Obtenir votre première carte Légendaire',()=>own().some(a=>a.r>=4)],['Réaliser 3 échanges',()=>S.trades>=3],['Découvrir 15 peintres',()=>own().filter(a=>a.k=='a').length>=15],['Réaliser une fusion',()=>S.fus>=1],['Obtenir un peintre de niveau Académie',()=>own().some(a=>a.k=='a'&&a.r>=3)],['Atteindre 5 000 de puissance cumulée',()=>tpw()>=5000]];
@@ -1465,21 +1924,21 @@ function vCat(){
   const R=A.filter(isP).sort((x,y)=>x.rk-y.rk);
   return`${head}${pwr}<p class="mu">Les ${R.length} peintres du jeu, classés par puissance (popularité estimée). Ceux que vous possédez sont en pleine couleur.</p>${[5,4,3,2,1].map(r=>{const g=R.filter(a=>a.r==r);return`<div class="rh r${r}"><i class="dot"></i><span>Niveau ${r} · ${LV[r-1]}</span><small>${g.filter(a=>q(a.i)).length}/${g.length}</small></div>${g.map(a=>`<div class="lb r${a.r}${q(a.i)?' own':''}"${q(a.i)?` data-a="insp" data-i="${a.i}"`:''}><span class="k">${a.rk}</span><span>${a.n}<br><small>${a.t}</small></span><b>${fmt(a.pw)}</b><span class="ck">${q(a.i)?'✓':''}</span></div>`).join('')}`}).join('')}`;
  }
- const l=mine.filter(a=>(!V.r||a.r==V.r)&&(V.s!='dup'||q(a.i)>1)).sort(P?(x,y)=>x.rk-y.rk:(x,y)=>y.r-x.r||x.n.localeCompare(y.n,'fr')),
+ const l=mine.filter(a=>(!V.r||a.r==V.r)&&(V.s!='dup'||q(a.i)>1)).sort(P?(x,y)=>x.rk-y.rk:(x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr')),
   nm=r=>P?'Niveau '+r+' · '+LV[r-1]:RN[r-1],
   card=a=>`<div class="c" data-a="insp" data-i="${a.i}">${face(a,q(a.i))}</div>`,
-  secs=[5,4,3,2,1].map(r=>({r,c:l.filter(a=>a.r==r)})).filter(s=>s.c.length).map(s=>`<div class="rh r${s.r}"><i class="dot"></i><span>${nm(s.r)}</span><small>${s.c.length}${P?' · puissance '+(s.r>1?'≥ '+fmt(LT[s.r-2]):'< '+fmt(LT[0])):''}</small></div><div class="g">${s.c.map(card).join('')}</div>`).join('');
- return`${head}<div class="bar"><i style="width:${n/pool.length*100}%"></i></div>${P?pwr:`<p class="mu">${n} / ${pool.length} œuvres découvertes</p>`}<div class="st">${[5,4,3,2,1].map(r=>`<span class="r${r}"><b>${mine.filter(a=>a.r==r).length}/${pool.filter(a=>a.r==r).length}</b>${P?LV[r-1]:RN[r-1]}</span>`).join('')}</div><div class="fb">${sel('r',[[0,P?'Tous les niveaux':'Toutes les raretés'],...[5,4,3,2,1].map(r=>[r,nm(r)])])}${sel('s',[['own',P?'Tous mes peintres':'Toutes mes œuvres'],['dup','Doublons uniquement']])}</div>${secs||`<p class="mu">${n?'Aucune carte ne correspond à ce filtre.':P?'Aucun peintre pour l’instant : ouvrez un pack pour en découvrir.':'Aucune œuvre pour l’instant : ouvrez un pack pour commencer.'}</p>`}`;
+  secs=[1,2,3,4,5].map(r=>({r,c:l.filter(a=>a.r==r)})).filter(s=>s.c.length).map(s=>`<div class="rh r${s.r}"><i class="dot"></i><span>${nm(s.r)}</span><small>${s.c.length}${P?' · puissance '+(s.r>1?'≥ '+fmt(LT[s.r-2]):'< '+fmt(LT[0])):''}</small></div><div class="g">${s.c.map(card).join('')}</div>`).join('');
+ return`${head}<div class="bar"><i style="width:${n/pool.length*100}%"></i></div>${P?pwr:`<p class="mu">${n} / ${pool.length} œuvres découvertes</p>`}<div class="st">${[1,2,3,4,5].map(r=>`<span class="r${r}"><b>${mine.filter(a=>a.r==r).length}/${pool.filter(a=>a.r==r).length}</b>${P?LV[r-1]:RN[r-1]}</span>`).join('')}</div><div class="fb">${sel('r',[[0,P?'Tous les niveaux':'Toutes les raretés'],...[1,2,3,4,5].map(r=>[r,nm(r)])])}${sel('s',[['own',P?'Tous mes peintres':'Toutes mes œuvres'],['dup','Doublons uniquement']])}</div>${secs||`<p class="mu">${n?'Aucune carte ne correspond à ce filtre.':P?'Aucun peintre pour l’instant : ouvrez un pack pour en découvrir.':'Aucune œuvre pour l’instant : ouvrez un pack pour commencer.'}</p>`}`;
 }
 function vSalon(){
  SEL=SEL.filter((x,k)=>SEL.slice(0,k+1).filter(y=>y==x).length<q(x));
- const sp=A.filter(a=>q(a.i)>1),c=S.cust;
- return`<h3>Collectionneurs</h3><p class="mu">${S.offers.length?'Les propositions du moment.':'Aucune proposition : obtenez des cartes, puis actualisez.'}</p>${S.offers.map(o=>`<div class="of"><div><span class="mu">${o.who}</span><br>Demande : ${tx(o.ask)}${o.single?' <small>(exemplaire unique)</small>':''}<br>Offre : ${tx([o.get])}</div><span><button data-a="acc" data-id="${o.id}"${can(o.ask)?'':' disabled'}>Accepter</button> <button data-a="dec" data-id="${o.id}">Refuser</button></span></div>`).join('')}<div class="bt" style="justify-content:flex-start"><button data-a="ref"${S.gen&&!S.ref?' disabled':''}>Actualiser (${S.ref}/3)</button></div>
+ const sp=A.filter(a=>q(a.i)>1).sort((x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr')),c=S.cust;
+ return`${FBON?vTrades():`<h3>Collectionneurs</h3><p class="mu">${S.offers.length?'Les propositions du moment.':'Aucune proposition : obtenez des cartes, puis actualisez.'}</p>${S.offers.map(o=>`<div class="of"><div><span class="mu">${o.who}</span><br>Demande : ${tx(o.ask)}${o.single?' <small>(exemplaire unique)</small>':''}<br>Offre : ${tx([o.get])}</div><span><button data-a="acc" data-id="${o.id}"${can(o.ask)?'':' disabled'}>Accepter</button> <button data-a="dec" data-id="${o.id}">Refuser</button></span></div>`).join('')}<div class="bt" style="justify-content:flex-start"><button data-a="ref"${S.gen&&!S.ref?' disabled':''}>Actualiser (${S.ref}/3)</button></div>`}
 <h3>Troquer ses doublons</h3><p class="mu">Choisissez 1 à 3 doublons : un seul vise une carte manquante de même rareté, plusieurs visent la rareté supérieure.</p>${sp.length?sp.map(a=>`<button class="ch r${a.r}" data-a="sel" data-i="${a.i}">${a.n} <small>×${q(a.i)-1}</small></button>`).join(''):'<p class="mu">Aucun doublon pour le moment.</p>'}<p>Sélection : ${SEL.length?tx(SEL):'—'}</p><div class="bt" style="justify-content:flex-start"><button data-a="prop"${SEL.length?'':' disabled'}>Obtenir une proposition</button><button data-a="clr"${SEL.length?'':' disabled'}>Vider</button></div>${c?`<div class="of"><div>Proposition : ${tx(c.ask)} contre ${tx([c.get])}</div><span><button data-a="cacc"${can(c.ask)?'':' disabled'}>Accepter</button> <button data-a="cdec">Refuser</button></span></div>`:''}
 <h3>Atelier de fusion</h3>${[1,2,3,4].map(r=>`<div class="of"><div>3 × <em class="r${r}">${RN[r-1]} · Niv. ${r}</em> → 1 × <em class="r${r+1}">${RN[r]} · Niv. ${r+1}</em> garantie <small>(priorité aux manquantes) · ${spare(r)} doublon${spare(r)>1?'s':''}</small></div><button data-a="fus" data-i="${r}"${spare(r)<3?' disabled':''}>Fusionner</button></div>`).join('')}`;
 }
 function vCab(){
- return`<h3>Objectifs de commissariat</h3>${O.map((o,k)=>`<div class="of${S.done[k]?' ok':''}"><span>${S.done[k]?'✓':'○'} ${o[0]}</span><small>+1 pack</small></div>`).join('')}<h3>Probabilités</h3>${RN.map((x,k)=>`<div class="of"><span class="r${k+1}"><i class="dot"></i>${x}</span><b>${PC[k]}</b></div>`).join('')}<h3>Niveaux des peintres</h3><p class="mu">La puissance d’un peintre (de 100 à 10 000) estime sa popularité d’après sa notoriété : présence sur Wikipédia, recherches en ligne, renommée. Elle fixe son niveau, distinct de la rareté des œuvres ; plus il est haut, plus le peintre est rare.</p>${[5,4,3,2,1].map(r=>`<div class="of"><span class="r${r}"><i class="dot"></i>Niveau ${r} · ${LV[r-1]}</span><b>${r>1?'≥ '+fmt(LT[r-2]):'< '+fmt(LT[0])}</b></div>`).join('')}<h3>Son et vibrations</h3>${sndPanel()}<h3>Images</h3>${imgPanel()}<h3>Collection</h3>${CF?`<p>Toute la progression sera perdue.</p><div class="bt" style="justify-content:flex-start"><button data-a="rs">Confirmer</button><button data-a="no">Annuler</button></div>`:'<button class="lk" data-a="cf">Réinitialiser la collection</button>'}`;
+ return`<h3>Objectifs de commissariat</h3>${O.map((o,k)=>`<div class="of${S.done[k]?' ok':''}"><span>${S.done[k]?'✓':'○'} ${o[0]}</span><small>+1 pack</small></div>`).join('')}<h3>Probabilités</h3>${RN.map((x,k)=>`<div class="of"><span class="r${k+1}"><i class="dot"></i>${x}</span><b>${PC[k]}</b></div>`).join('')}<h3>Niveaux des peintres</h3><p class="mu">La puissance d’un peintre (de 100 à 10 000) estime sa popularité d’après sa notoriété : présence sur Wikipédia, recherches en ligne, renommée. Elle fixe son niveau, distinct de la rareté des œuvres ; plus il est haut, plus le peintre est rare.</p>${[1,2,3,4,5].map(r=>`<div class="of"><span class="r${r}"><i class="dot"></i>Niveau ${r} · ${LV[r-1]}</span><b>${r>1?'≥ '+fmt(LT[r-2]):'< '+fmt(LT[0])}</b></div>`).join('')}<h3>Son et vibrations</h3>${sndPanel()}<h3>Images</h3>${imgPanel()}<h3>Collection</h3>${CF?`<p>Toute la progression sera perdue.</p><div class="bt" style="justify-content:flex-start"><button data-a="rs">Confirmer</button><button data-a="no">Annuler</button></div>`:'<button class="lk" data-a="cf">Réinitialiser la collection</button>'}`;
 }
 function vModal(){
  const a=A[M];
@@ -1492,16 +1951,18 @@ const SEC=[
  {k:'cat',l:'Collection',t:['cat'],i:NI('<rect x="8" y="3.5" width="11.5" height="16" rx="2.5"/><path d="M5 6.5v11.5a2.5 2.5 0 0 0 2.5 2.5h8"/>')},
  {k:'gal',l:'Galerie',t:['gal'],i:NI('<path d="M4 9l8-5 8 5"/><path d="M5 9h14M6.5 9v8M10 9v8M14 9v8M17.5 9v8M4 17.5h16M3 20.5h18"/>')},
  {k:'mkt',l:'Marché',t:['salon','ven','shop'],i:NI('<path d="M5.5 8.5h13l-1.1 11a1.5 1.5 0 0 1-1.5 1.4H8.1a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>')},
- {k:'me',l:'Profil',t:['prof','cab'],i:''}];
-const SUBL={salon:'Échanges',ven:'Enchères',shop:'Boutique',prof:'Ma fiche',cab:'Cabinet'},SUB={};
+ {k:'me',l:'Profil',t:FBON?['prof','fr','rank','cab']:['prof','cab'],i:''}];
+const SUBL={salon:'Échanges',ven:'Enchères',shop:'Boutique',prof:'Ma fiche',fr:'Amis',rank:'Classement',cab:'Cabinet',mod:'Modération'},SUB={};
 function subnav(){const x=SEC.find(x=>x.t.includes(S.tab));if(!x||x.t.length<2)return'';SUB[x.k]=S.tab;return`<div class="subnav" role="tablist">${x.t.map(k=>`<button data-a="tab" data-v="${k}" role="tab"${S.tab==k?' class="on" aria-selected="true"':''}>${SUBL[k]}</button>`).join('')}</div>`}
 function render(){
  if(!ACC.cur){authView();return}
- pInit();const T={packs:['Packs',vPacks],cat:['Collection',vCat],gal:['Galerie',vGal],salon:['Échanges',vSalon],ven:['Enchères',vVen],shop:['Boutique',vShop],cab:['Cabinet',vCab],prof:['Profil',vProf]};if(!T[S.tab])S.tab='packs';
- $('#app').innerHTML=`<div class="w"><header><div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M16 30a14 14 0 0 1 28 0M14 30h32M12 38l18-5 18 5zM12 39.5h36M16 41v9M23 41v9M30 41v9M37 41v9M44 41v9M10 51.5h40"/><circle cx="30" cy="14.5" r="1.6"/></svg><div><h1>PANTHÉON</h1><small>Musée imaginaire</small></div></div><div class="hr">${musHTML()}${thmHTML()}</div></header><nav aria-label="Salles">${SEC.map(x=>{const on=x.t.includes(S.tab),v=on?S.tab:(SUB[x.k]&&x.t.includes(SUB[x.k])?SUB[x.k]:x.t[0]);return x.k=='me'?`<button data-a="tab" data-v="${v}" class="np${on?' on':''}" aria-label="Profil">${avHTML().replace('<div','<span').replace(/<\/div>$/,'</span>')}<span>Profil</span></button>`:`<button data-a="tab" data-v="${v}"${on?' class="on"':''}>${x.i}<span>${x.l}</span></button>`}).join('')}</nav><main class="vw${S.tab!=RTAB?' in':''}">${subnav()}${T[S.tab][1]()}</main></div>`;RTAB=S.tab;
+ if(FBON&&BAN){banView();return}
+ pInit();const T={packs:['Packs',vPacks],cat:['Collection',vCat],gal:['Galerie',vGal],salon:['Échanges',vSalon],ven:['Enchères',vVen],shop:['Boutique',vShop],cab:['Cabinet',vCab],prof:['Profil',vProf]};if(FBON){T.rank=['Classement',vRank];T.fr=['Amis',vFriends];T.pl=['Joueur',vPlayer];T.trd=['Échange',vTrade];if(isMod())T.mod=['Modération',vMod]}if(!T[S.tab])S.tab='packs';
+ $('#app').innerHTML=`<div class="w"><header><div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M16 30a14 14 0 0 1 28 0M14 30h32M12 38l18-5 18 5zM12 39.5h36M16 41v9M23 41v9M30 41v9M37 41v9M44 41v9M10 51.5h40"/><circle cx="30" cy="14.5" r="1.6"/></svg><div><h1>PANTHÉON</h1><small>Musée imaginaire</small></div></div><div class="hr">${musHTML()}${thmHTML()}</div></header><nav aria-label="Salles">${SEC.map(x=>{const on=x.t.includes(S.tab),v=on?S.tab:(SUB[x.k]&&x.t.includes(SUB[x.k])?SUB[x.k]:x.t[0]);return x.k=='me'?`<button data-a="tab" data-v="${v}" data-k="me" class="np${on?' on':''}${NDOT.me?' dot':''}" aria-label="Profil">${avHTML().replace('<div','<span').replace(/<\/div>$/,'</span>')}<span>Profil</span></button>`:`<button data-a="tab" data-v="${v}" data-k="${x.k}" class="${on?'on':''}${NDOT[x.k]?' dot':''}">${x.i}<span>${x.l}</span></button>`}).join('')}</nav><main class="vw${S.tab!=RTAB?' in':''}">${FBON?annHTML():''}${subnav()}${T[S.tab][1]()}</main></div>`;RTAB=S.tab;
  $('#md').innerHTML=M!=null?vModal():'';
  if(document.getElementById('pk3'))packInit();
  if(document.getElementById('g3p'))mountPrev();else if(GP)GP.stop();
+ {const so=document.querySelector('.subnav .on');if(so){const sn=so.parentElement;if(so.offsetLeft+so.offsetWidth>sn.clientWidth+sn.scrollLeft||so.offsetLeft<sn.scrollLeft)sn.scrollLeft=so.offsetLeft-24}}
 }
 
 let K=0;
@@ -1564,7 +2025,7 @@ function tick(){
 S.hold=S.hold||{};S.d2=S.d2||{};S.loc=S.loc||[];S.ow=S.ow||{};S.fr=S.fr||'';S.lt=S.lt||'';
 let AU=S.loc,DB=null,ME='me',COL=null,HOLD=0,BUB='',CL={},SEEN={};
 const EUR=.92,SH=[['f1','Cadre doré à la feuille',1250],['f2','Cadre noir en chêne',340],['l1','Rail d’éclairage muséal froid',650],['l2','Rail d’éclairage muséal chaud',650],['d1','Lustre en cristal',2450],['d2','Tapis de laine tissé main',1400],['d3','Banquette de musée capitonnée',1900],['d4','Grandes plantes en pot (×4)',380],['d5','Socles d’exposition avec sculpture (×2)',2200],['d6','Appliques de tableaux en laiton',540],['x','Extension de salle (+3 cadres)',4800]];
-const who=a=>a.b==ME?'vous':a.b=='bot'?'un collectionneur':a.b?'un joueur':'aucune offre';
+const who=a=>a.b==ME?'vous':a.b=='bot'?'un collectionneur':a.b?(a.bn||'un joueur'):'aucune offre';
 function bub(){
  const n=Date.now();if(n<HOLD)return BUB;
  const o=AU.filter(a=>a.st=='open').sort((x,y)=>x.e-y.e)[0];
@@ -1576,12 +2037,12 @@ function gv(a){
  const s=$('.stg');if(s){s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit')}
  const b=$('#bub');if(b)b.textContent=BUB;
 }
-const upd=(a,p)=>{Object.assign(a,p);if(DB)COL.doc(a.id).update(p).catch(()=>{});save()};
+const upd=(a,p)=>{if(FBON&&DB){COL.doc(a.id).update(p).catch(()=>{setTimeout(()=>{delete CL[a.id]},15e3)});return}Object.assign(a,p);if(DB)COL.doc(a.id).update(p).catch(()=>{});save()};
 function sync(){
  if(!DB&&AU!==S.loc)AU=S.loc;
  const n=Date.now();let ch=0;
  AU.forEach(a=>{
-  if(a.st=='open'&&n>a.e&&!CL[a.id]){CL[a.id]=1;upd(a,{st:a.b?'sold':'unsold'})}
+  if(a.st=='open'&&n>a.e+(FBON?(a.b==ME||!a.b&&a.s==ME?2500:a.s==ME?6000:15e3):0)&&!CL[a.id]){CL[a.id]=1;upd(a,{st:a.b?'sold':'unsold'})}
   if(a.st!='open'&&!SEEN[a.id]){SEEN[a.id]=1;if(n-a.e<2e4)gv(a)}
   if(S.hold[a.id]&&a.b!=ME){S.$+=S.hold[a.id];delete S.hold[a.id];ch=1}
   if(a.st!='open'&&!S.d2[a.id]){
@@ -1591,14 +2052,20 @@ function sync(){
   }
  });
  if(ch)commit();
+ if(FBON&&DB){fbSettle();holdChk()}
 }
 async function bid(id){
  const a=AU.find(x=>x.id==id);
  if(!a||a.st!='open'||a.s==ME||a.b==ME||Date.now()>a.e)return;
  if(S.hold[id]){S.$+=S.hold[id];delete S.hold[id]}
- const nb=Math.ceil(a.p*(a.b?1.1:1));
+ const nb=Math.ceil(a.p*(a.b?11:10)/10);
  if(S.$<nb){toast('Dollarts insuffisants');return}
- if(DB){
+ if(FBON&&DB){
+  const r=COL.doc(id),bn=pname().slice(0,20);let ne=0;
+  try{await FS.runTransaction(async tx=>{const x=await tx.get(r),d=x.exists?x.data():null;if(!d||d.st!='open'||d.s==ME||d.b==ME||Date.now()>d.e||(d.b?nb<=d.p:nb<d.p))throw new Error('over');ne=Math.max(d.e,Date.now()+8000);tx.update(r,{p:nb,b:ME,bn,e:ne})})}
+  catch(e){toast(e&&e.message=='over'?'Enchère dépassée':'Enchère impossible pour l’instant');return}
+  Object.assign(a,{p:nb,b:ME,bn,e:ne});
+ }else if(DB){
   try{
    const r=await COL.doc(id).acquire({holder:ME,ttlMs:4000});
    if(!r.acquired){toast('Une autre enchère arrive, réessayez');return}
@@ -1612,6 +2079,7 @@ async function bid(id){
 function sellW(i){
  const a=A[i];if(!a||a.k!='w'||q(i)<1)return;
  const du=+V.dur||6e5,au={id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),w:i,s:ME,p:VAL[a.r-1]*2,b:null,d:du,e:Date.now()+du,st:'open'};
+ if(FBON&&DB)Object.assign(au,{sn:pname().slice(0,20),bn:'',ps:false,pb:false});
  rm([i]);
  if(DB)COL.doc(au.id).set(au).catch(()=>{add(i);commit()});else AU.push(au);
  commit();
@@ -1628,11 +2096,12 @@ function vShop(){
  return`${sol()}<h3>Boutique</h3><p class="mu">Cours : 1 Dollart = 1 USD ≈ ${EUR.toFixed(2).replace('.',',')} € <small>(taux de repli fixe)</small></p><div class="of"><div>1 pack · <b>150</b> Dollart <small>(≈ ${Math.round(150*EUR)} € · stock ${S.packs}/10)</small></div><button class="pri" data-a="buy"${S.$<150||S.packs>=10?' disabled':''}>Acheter</button></div><h3>Galerie</h3>${SH.map((t,i)=>{const o=S.ow[t[0]],e=S.fr==t[0]||S.lt==t[0];return`<div class="of"><div>${t[1]} <small>· ${t[2].toLocaleString('fr-FR')} Dollart</small></div><button data-a="shp" data-i="${i}"${t[0]=='x'&&S.gal.length>=12||t[0][0]=='d'&&o?' disabled':''}>${t[0]=='x'?'Acheter':o?(t[0][0]=='d'?'Possédé':e?'Équipé':'Équiper'):'Acheter'}</button></div>`}).join('')}<h3>Paliers de collection</h3><p class="mu">${n} cartes distinctes · une récompense à chaque palier</p>${PL.map(p=>`<div class="of${S.pal[p[0]]?' ok':''}"><span>${S.pal[p[0]]?'✓':'○'} ${p[0]} cartes</span><b>+${p[1]} Dollart</b></div>`).join('')}`;
 }
 function vVen(){
- const op=AU.filter(a=>a.st=='open').sort((x,y)=>x.e-y.e),mine=A.filter(a=>a.k=='w'&&q(a.i));
- return`${sol()}<div class="stg"><svg viewBox="0 0 80 90"><circle cx="40" cy="20" r="11" fill="#d9b48f"/><path d="M18 90V52q0-14 22-14t22 14v38z" fill="#2b2f3a"/><path d="M40 40l-6 14h12z" fill="#fff"/><rect x="10" y="68" width="60" height="22" rx="4" fill="#7a5a3a"/><g class="gv"><rect x="52" y="52" width="22" height="7" rx="3" fill="#c49a45"/><rect x="60" y="56" width="4" height="14" fill="#8a6a3a"/></g></svg><div class="bubble" id="bub">${bub()}</div></div><p class="mu">${DB?'Salle partagée : les joueurs invités voient les mêmes lots en direct.':'Mode local : collectionneurs simulés.'} Seules les œuvres s’enchérissent, jamais les peintres.</p><h3>Lots en cours</h3>${op.length?op.map(a=>`<div class="of"><div><b>${A[a.w].n}</b> <em class="r${A[a.w].r}">${RN[A[a.w].r-1]}</em><br><small>${A[A[a.w].a].n} · ${a.p} Dollart · ${who(a)} · <span data-e="${a.e}">${fm(a.e-Date.now())}</span></small></div><button data-a="bid" data-id="${a.id}"${a.s==ME||a.b==ME?' disabled':''}>${a.s==ME?'Votre lot':a.b==ME?'Vous mènez':'Enchérir '+Math.ceil(a.p*(a.b?1.1:1))}</button></div>`).join(''):'<p class="mu">Aucun lot pour le moment.</p>'}<h3>Mettre une œuvre en vente</h3><p class="mu">Durée de l’enchère</p>${sel('dur',[[6e5,'10 minutes'],[18e5,'30 minutes'],[36e5,'1 heure'],[72e5,'2 heures'],[216e5,'6 heures'],[432e5,'12 heures']])}<div style="height:12px"></div>${mine.length?mine.map(a=>`<button class="ch r${a.r}" data-a="sellw" data-i="${a.i}">${a.n} <small>dès ${VAL[a.r-1]*2}</small></button>`).join(''):'<p class="mu">Aucune œuvre à vendre.</p>'}`;
+ const op=AU.filter(a=>a.st=='open').sort((x,y)=>x.e-y.e),mine=A.filter(a=>a.k=='w'&&q(a.i)).sort((x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr'));
+ return`${sol()}<div class="stg"><svg viewBox="0 0 80 90"><circle cx="40" cy="20" r="11" fill="#d9b48f"/><path d="M18 90V52q0-14 22-14t22 14v38z" fill="#2b2f3a"/><path d="M40 40l-6 14h12z" fill="#fff"/><rect x="10" y="68" width="60" height="22" rx="4" fill="#7a5a3a"/><g class="gv"><rect x="52" y="52" width="22" height="7" rx="3" fill="#c49a45"/><rect x="60" y="56" width="4" height="14" fill="#8a6a3a"/></g></svg><div class="bubble" id="bub">${esc(bub())}</div></div><p class="mu">${FBON&&DB?'Salle des ventes en ligne : les lots et les offres viennent de vrais joueurs.':DB?'Salle partagée : les joueurs invités voient les mêmes lots en direct.':'Mode local : collectionneurs simulés.'} Seules les œuvres s’enchérissent, jamais les peintres.</p><h3>Lots en cours</h3>${op.length?op.map(a=>`<div class="of"><div><b>${A[a.w].n}</b> <em class="r${A[a.w].r}">${RN[A[a.w].r-1]}</em><br><small>${A[A[a.w].a].n}${a.sn&&a.s!=ME?' · lot de '+esc(a.sn):''} · ${a.p} Dollart · ${esc(who(a))} · <span data-e="${a.e}">${fm(a.e-Date.now())}</span></small></div>${isMod()?`<button data-a="mcan" data-id="${esc(a.id)}">Retirer</button>`:''}<button data-a="bid" data-id="${esc(a.id)}"${a.s==ME||a.b==ME?' disabled':''}>${a.s==ME?'Votre lot':a.b==ME?'Vous mènez':'Enchérir '+Math.ceil(a.p*(a.b?11:10)/10)}</button></div>`).join(''):'<p class="mu">Aucun lot pour le moment.</p>'}<h3>Mettre une œuvre en vente</h3><p class="mu">Durée de l’enchère</p>${sel('dur',[[6e5,'10 minutes'],[18e5,'30 minutes'],[36e5,'1 heure'],[72e5,'2 heures'],[216e5,'6 heures'],[432e5,'12 heures']])}<div style="height:12px"></div>${mine.length?mine.map(a=>`<button class="ch r${a.r}" data-a="sellw" data-i="${a.i}">${a.n} <small>dès ${VAL[a.r-1]*2}</small></button>`).join(''):'<p class="mu">Aucune œuvre à vendre.</p>'}`;
 }
 (async()=>{
  try{
+  if(FBON)return;
   const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
   const id=d&&u?await u.id():null;
   if(id){DB=d;ME=id;COL=d.collection('auctions');AU=[];claude.use('assets').then(x=>{AS=x}).catch(()=>{});d.collection('imgs').onSnapshot(s=>{IMG={};s.docs.forEach(x=>{const u=x.data().id;if(typeof u=='string'&&/^[0-9a-f]{32}$/.test(u))IMG[x.id]=u});render()},()=>{});
@@ -1645,9 +2114,9 @@ setInterval(()=>{
  document.querySelectorAll('[data-e]').forEach(e=>{e.textContent=fm(+e.dataset.e-Date.now())});
 },1000);
 setInterval(()=>{
- if(DB)return;const n=Date.now(),op=AU.filter(a=>a.st=='open');let c=0;
+ if(DB||FBON)return;const n=Date.now(),op=AU.filter(a=>a.st=='open');let c=0;
  if(op.length<2&&Math.random()<.4){const w=rnd(A.filter(a=>a.k=='w'));AU.push({id:'h'+n,w:w.i,s:'bot',p:VAL[w.r-1]*2,b:null,d:8e4,e:n+8e4,st:'open'});c=1}
- op.forEach(a=>{if(a.b!='bot'&&Math.random()<Math.min(.22,3e4/(a.d||9e4))){upd(a,{p:Math.ceil(a.p*(a.b?1.1:1)),b:'bot',e:Math.max(a.e,n+8000)});c=1}});
+ op.forEach(a=>{if(a.b!='bot'&&Math.random()<Math.min(.22,3e4/(a.d||9e4))){upd(a,{p:Math.ceil(a.p*(a.b?11:10)/10),b:'bot',e:Math.max(a.e,n+8000)});c=1}});
  if(c){save();if(S.tab=='ven')render()}
 },6000);
 let SH2=[];
@@ -1870,7 +2339,7 @@ document.addEventListener('click',e=>{
  const a=t.dataset.a,i=+t.dataset.i,id=t.dataset.id;
  if(a=='cls'&&e.target!==t)return;
  const X={
-  tab(){S.tab=t.dataset.v;if(S.tab=='salon'&&!S.offers.length&&!S.gen){S.offers=mk();if(S.offers.length)S.gen=1}save();render();try{window.scrollTo({top:0})}catch(e){}},
+  tab(){S.tab=t.dataset.v;if(S.tab=='salon'&&!FBON&&!S.offers.length&&!S.gen){S.offers=mk();if(S.offers.length)S.gen=1}save();render();try{window.scrollTo({top:0})}catch(e){}},
   theme(){const dk=S.theme?S.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches;S.theme=dk?'light':'dark';document.documentElement.dataset.theme=S.theme;save();render()},
   open:openPack,
   flip(){flipCard(+t.dataset.k,t)},
@@ -1906,12 +2375,16 @@ const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}
 function fx(r,k,a,done){
  if(r<4){done&&done();return}
  if(r==4){
-  const d=document.createElement('div');d.className='fxl';
-  let h='<b class="lr"></b><b class="lg"></b>';
-  for(let i=0;i<18;i++)h+=`<s style="--x:${((Math.random()-.5)*300).toFixed(0)}px;--y:${(-140-Math.random()*220).toFixed(0)}px;--l:${(30+Math.random()*40).toFixed(0)}%;--d:${(.15+Math.random()*.7).toFixed(2)}s"></s>`;
-  h+=`<em>${k=='a'?'Peintre légendaire · Musée':'Œuvre légendaire'}</em>`;
+  const el=document.querySelector('.stk .sc.top')||document.querySelector('.stk .sc.on'),bx=el?el.getBoundingClientRect():null;
+  const cx=bx&&bx.width?(bx.left+bx.width/2)/innerWidth*100:50,cy=bx&&bx.height?(bx.top+bx.height/2)/innerHeight*100:42,R0=Math.min(innerWidth,innerHeight);
+  const d=document.createElement('div');d.className='fxL';d.style.setProperty('--cx',cx.toFixed(1)+'%');d.style.setProperty('--cy',cy.toFixed(1)+'%');
+  let h='<b class="fxLr"></b><b class="fxLp"></b><b class="fxLg"></b><b class="fxLg g2"></b>';
+  for(let i=0;i<42;i++){const an=Math.random()*Math.PI*2,ds=R0*(.18+Math.random()*.42);h+=`<s style="--x:${(Math.cos(an)*ds).toFixed(0)}px;--y:${(Math.sin(an)*ds-30).toFixed(0)}px;--d:${(.32+Math.random()*.3).toFixed(2)}s;--z:${(2+Math.random()*3.5).toFixed(1)}px"></s>`}
+  for(let i=0;i<18;i++)h+=`<u style="left:${(Math.max(4,Math.min(96,cx-30+Math.random()*60))).toFixed(1)}%;--d:${(.5+Math.random()*1.6).toFixed(2)}s;--y:${(-120-Math.random()*220).toFixed(0)}px"></u>`;
+  const w=k=='w'&&a,ar=w?A[a.a]:a;
+  h+=`<div class="fxLt"><em>${'Légendaire'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</em><hr><b>${a?a.n:''}</b><small>${a?(w?ar.n+(a.t?' · '+a.t:''):'Peintre · '+a.t):''}</small></div>`;
   d.innerHTML=h;document.body.appendChild(d);
-  setTimeout(()=>d.remove(),2500);done&&done();return;
+  setTimeout(()=>d.classList.add('out'),3000);setTimeout(()=>d.remove(),3550);done&&done();return;
  }
  const w=k=='w'&&a,ar=w?A[a.a]:a,dt=a?(w?(a.t||ar.t):a.t):'',
   lab=k=='a'?'Panthéon':'Ultra Légendaire';
@@ -1932,7 +2405,7 @@ function showTop(){
  const a=A[p.i],r=a.r,el=document.querySelector('.stk .sc.top');
  const news=()=>{};
  if(r<4){news();return}
- if(r==4){if(el)el.classList.add('pop','leg');fx(4,a.k,a);sfxChime(false);vib([20,40,20]);setTimeout(news,600);return}
+ if(r==4){if(el)el.classList.add('pop','leg');fx(4,a.k,a);sfxChime(false);setTimeout(()=>sfxChime(false),650);vib([25,45,25,45,90]);setTimeout(news,600);return}
  if(el)el.classList.remove('on');
  sfxDrone();fx(5,a.k,a,()=>{sfxChime(true);const e=document.querySelector('.stk .sc[data-k="'+S.pend.indexOf(p)+'"]');if(e){e.classList.add('on','popu','leg')}news()});
 }
@@ -1979,10 +2452,10 @@ function pcard(){
  return`<div class="pcard${P.bn==7||P.bn==4?' lt':''}" id="pcard" style="--bn:${bn[1]}"><div class="pbn"></div><div class="phd">${avHTML()}<div class="pid"><h2>${esc(pname())}</h2><span class="ptit">${ti}</span><small>${[P.ville&&esc(P.ville),P.mv&&esc(P.mv)].filter(Boolean).join(' · ')||'Collectionneur PANTHÉON'}</small></div><div class="plv"><b>${L.l}</b><small>niveau</small></div></div><i class="pbar"><u style="width:${Math.round(L.p*100)}%"></u></i>${P.bio?`<p class="pbio">« ${esc(P.bio)} »</p>`:''}${fp||fw?`<div class="pfav">${fp?`<span><small>Peintre favori</small><b>${fp.n}</b></span>`:''}${fw?`<span><small>Œuvre favorite</small><b>${fw.n}</b></span>`:''}</div>`:''}<div class="pvit">${vit}</div><div class="pst">${[[o.length,'cartes'],[o.filter(a=>a.k=='a').length,'peintres'],[o.filter(a=>a.k=='w').length,'œuvres'],[fmt(tpw()),'puissance'],[S.opened,'packs ouverts'],[S.trades,'échanges'],[S.fus,'fusions'],[fmt(S.$),'Dollart']].map(x=>`<span><b>${x[0]}</b><small>${x[1]}</small></span>`).join('')}</div><div class="pbd">${bad.map(b=>`<span class="${b[0]?'on':''}">${b[0]?'★':'☆'} ${b[1]}</span>`).join('')}</div></div>`;
 }
 function vProf(){
- const P=S.prof,o=own2(),pa=o.filter(a=>a.k=='a').sort((x,y)=>x.rk-y.rk),wk=o.filter(a=>a.k=='w').sort((x,y)=>y.r-x.r||x.n.localeCompare(y.n,'fr'));
+ const P=S.prof,o=own2(),pa=o.filter(a=>a.k=='a').sort((x,y)=>x.rk-y.rk),wk=o.filter(a=>a.k=='w').sort((x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr'));
  const opt=(l,v)=>l.map(a=>`<option value="${a.i}"${String(v)===String(a.i)?' selected':''}>${esc(a.n)}</option>`).join('');
  const lk=(L,cur,act)=>'<div class="chs">'+L.map((t,k)=>{const ok=t[1]();return`<button class="ch${cur==k?' on':''}" data-a="${act}" data-i="${k}"${ok?'':` disabled title="À débloquer : ${t[2]}"`}>${ok?'':'🔒 '}${t[0]}${ok||!t[2]?'':`<small> · ${t[2]}</small>`}</button>`}).join('')+'</div>';
- const pick=PV!=null?`<div class="pf"><h4>Vitrine · emplacement ${PV+1}</h4>${o.length?'<div class="chs">'+o.slice().sort((x,y)=>y.r-x.r||x.n.localeCompare(y.n,'fr')).slice(0,80)
+ const pick=PV!=null?`<div class="pf"><h4>Vitrine · emplacement ${PV+1}</h4>${o.length?'<div class="chs">'+o.slice().sort((x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr')).slice(0,400)
 .map(a=>`<button class="ch r${a.r}" data-a="pvp" data-i="${a.i}">${esc(a.n)}</button>`).join('')+'</div>':'<p class="mu">Aucune carte pour l’instant : ouvrez un pack.</p>'}<div class="bt" style="justify-content:flex-start"><button data-a="pvx">Vider l’emplacement</button><button data-a="pvc">Annuler</button></div></div>`:'';
  return`${pcard()}<div class="bt" style="justify-content:flex-start;margin:12px 0 4px"><button data-a="tab" data-v="gal">Voir ma galerie 3D</button><button data-a="pshare">Copier ma fiche</button></div>
 <h3>Personnaliser</h3>
@@ -2084,7 +2557,7 @@ function g3Plq(a){
  })});
 }
 function g3Build(R){
- const PI=Math.PI,N=S.gal.length,per=Math.ceil(N/2),SP=3.6,W=Math.max(11,per*SP+4),Dp=9,H=4.4;
+ const PI=Math.PI,N=GV.gal.length,per=Math.ceil(N/2),SP=3.6,W=Math.max(11,per*SP+4),Dp=9,H=4.4;
  const sc=new THREE.Scene();sc.background=new THREE.Color(0x0d0c0b);
  const std=o=>new THREE.MeshStandardMaterial(o),bas=o=>new THREE.MeshBasicMaterial(o);
  const add=(g,m,x,y,z,ry,rx,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(ry)o.rotation.y=ry;if(rx)o.rotation.x=rx;(par||sc).add(o);return o};
@@ -2093,7 +2566,7 @@ function g3Build(R){
  const ft=cvT(1024,1024,drParquet,[W/4,Dp/4]);ft.anisotropy=maxA;
  add(new THREE.PlaneGeometry(W,Dp),std({map:ft,roughness:.38,metalness:0}),0,0,0,0,-PI/2).receiveShadow=true;
  /* murs, plinthes, corniches, portes vers les salles voisines */
- const wc=G3C.wall[S.wall]||G3C.wall[0],dark=S.wall>0;
+ const wc=G3C.wall[GV.wall]||G3C.wall[0],dark=GV.wall>0;
  const mw=std({color:wc,map:cvT(512,512,drPlaster,[W/3,H/3]),roughness:.93});
  const bb=std({color:dark?0x1d1d20:0xf3f0ea,roughness:.55}),ao=bas({map:cvT(8,64,drAO),transparent:true,depthWrite:false}),ao2=bas({map:cvT(8,64,drAO2),transparent:true,depthWrite:false});
  [[0,-Dp/2,0,W],[0,Dp/2,PI,W]].forEach(w=>{
@@ -2131,12 +2604,12 @@ function g3Build(R){
  const trk=std({color:0x161616,roughness:.4,metalness:.6});
  [-1,1].forEach(c=>add(new THREE.BoxGeometry(W-1,.04,.06),trk,0,H-.12,c*(Dp/2-1.5)));
  /* œuvres */
- const lc=G3C.lt[S.lt]!=null?G3C.lt[S.lt]:G3C.lt[''],F=G3C.fr[S.fr]||G3C.fr[''];
- const fmM=std({color:F.c,metalness:F.m,roughness:F.r}),lip=std({color:S.fr=='f2'?0x8a6a32:0xd8c08a,metalness:.7,roughness:.35}),pp=std({color:0xf5f1e8,roughness:.95});
+ const lc=G3C.lt[GV.lt]!=null?G3C.lt[GV.lt]:G3C.lt[''],F=G3C.fr[GV.fr]||G3C.fr[''];
+ const fmM=std({color:F.c,metalness:F.m,roughness:F.r}),lip=std({color:GV.fr=='f2'?0x8a6a32:0xd8c08a,metalness:.7,roughness:.35}),pp=std({color:0xf5f1e8,roughness:.95});
  const shM=bas({map:cvT(128,128,drShadow),transparent:true,depthWrite:false}),emp=std({color:0x1c1a20,roughness:.9});
- const ow=S.ow,paints=[];
- S.gal.forEach((g,k)=>{
-  const a=g!=null&&q(g)?A[g]:null,side=k%2,x=((k>>1)-(per-1)/2)*SP,z=side?Dp/2:-Dp/2,n=side?-1:1;
+ const ow=GV.ow,paints=[];
+ GV.gal.forEach((g,k)=>{
+  const a=g!=null&&gq(g)?A[g]:null,side=k%2,x=((k>>1)-(per-1)/2)*SP,z=side?Dp/2:-Dp/2,n=side?-1:1;
   const gr=new THREE.Group();gr.position.set(x,1.72,z+n*.01);gr.rotation.y=side?PI:0;sc.add(gr);
   const pw=1.3,ph=1.66,mt=.16,fw=.1,ow2=pw+2*mt+2*fw,oh=ph+2*mt+2*fw,d=.09;
   add(new THREE.PlaneGeometry(ow2*1.5,oh*1.5),shM,0,-.06,.004,0,0,gr);
@@ -2201,17 +2674,17 @@ function open3d(tour){
  if(!window.THREE){toast('La galerie 3D n’a pas pu se charger (bibliothèque 3D indisponible).');return}
  if(G3)G3.stop();if(GP)GP.stop();auPiece('museum');
  const el=document.createElement('div');el.id='g3';
- const gn=esc((S.prof&&S.prof.n.trim())||'votre collection'),hn=S.gal.filter(g=>g!=null&&q(g)).length;
- el.innerHTML='<canvas></canvas><i class="g3v"></i><div class="g3hd"><span>Votre musée</span><b>Galerie de '+gn+'</b></div><div class="g3t"><button class="x3" data-a="q3">Quitter</button><button class="x3 g3tour" id="g3tour">Visite guidée</button></div><p class="hint">Glissez pour regarder · touchez un tableau pour l’approcher</p><div class="g3i" id="g3i" hidden></div><div class="pad"><b data-m="l" aria-label="Tourner à gauche">◄</b><b data-m="b" aria-label="Reculer">▼</b><b data-m="f" aria-label="Avancer">▲</b><b data-m="r" aria-label="Tourner à droite">►</b></div><div class="g3c"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M16 30a14 14 0 0 1 28 0M14 30h32M12 38l18-5 18 5zM12 39.5h36M16 41v9M23 41v9M30 41v9M37 41v9M44 41v9M10 51.5h40"/><circle cx="30" cy="14.5" r="1.6"/></svg><b>Galerie de '+gn+'</b><i>'+hn+' œuvre'+(hn>1?'s':'')+' exposée'+(hn>1?'s':'')+'</i></div>';
+ const gn=esc(G3V?G3V.n||'un collectionneur':(S.prof&&S.prof.n.trim())||'votre collection'),hn=GV.gal.filter(g=>g!=null&&gq(g)).length;
+ el.innerHTML='<canvas></canvas><i class="g3v"></i><div class="g3hd"><span>'+(G3V?'En visite':'Votre musée')+'</span><b>Galerie de '+gn+'</b></div><div class="g3t"><button class="x3" data-a="q3">Quitter</button><button class="x3 g3tour" id="g3tour">Visite guidée</button></div><p class="hint">Glissez pour regarder · touchez un tableau pour l’approcher</p><div class="g3i" id="g3i" hidden></div><div class="pad"><b data-m="l" aria-label="Tourner à gauche">◄</b><b data-m="b" aria-label="Reculer">▼</b><b data-m="f" aria-label="Avancer">▲</b><b data-m="r" aria-label="Tourner à droite">►</b></div><div class="g3c"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M16 30a14 14 0 0 1 28 0M14 30h32M12 38l18-5 18 5zM12 39.5h36M16 41v9M23 41v9M30 41v9M37 41v9M44 41v9M10 51.5h40"/><circle cx="30" cy="14.5" r="1.6"/></svg><b>Galerie de '+gn+'</b><i>'+hn+' œuvre'+(hn>1?'s':'')+' exposée'+(hn>1?'s':'')+'</i></div>';
  document.body.appendChild(el);
  let R;try{R=new THREE.WebGLRenderer({canvas:el.querySelector('canvas'),antialias:true,powerPreference:'high-performance'})}catch(e){el.remove();auPiece('main');toast('La 3D n’est pas disponible sur cet appareil.');return}
  g3R(R);
- if(!S.gal.some(g=>g!=null&&q(g))){const c=A.filter(a=>a.k=='w'&&q(a.i)).sort((x,y)=>y.r-x.r);if(c.length){S.gal=S.gal.map(()=>c.length?c.shift().i:null);save()}}
+ if(!G3V&&!S.gal.some(g=>g!=null&&q(g))){const c=A.filter(a=>a.k=='w'&&q(a.i)).sort((x,y)=>y.r-x.r);if(c.length){S.gal=S.gal.map(()=>c.length?c.shift().i:null);save()}}
  const B=g3Build(R),PI=Math.PI,cam=new THREE.PerspectiveCamera(62,1,.05,60),info=el.querySelector('#g3i'),tb=el.querySelector('#g3tour');
  const filled=B.paints.filter(p=>p.userData.a!=null);
  const WP=filled.map(m=>({m}));
  WP.push({x:-B.W/2+1.4,z:B.Dp/2-1.4,a:-.75,p:-.03,t:'La salle',s:'Parquet de chêne, verrière et éclairage d’exposition.'});
- if(!S.ow.d3)WP.push({x:0,z:1.75,a:0,p:-.12,t:'Le buste',s:'Un plâtre d’atelier veille sur la salle.'});
+ if(!GV.ow.d3)WP.push({x:0,z:1.75,a:0,p:-.12,t:'Le buste',s:'Un plâtre d’atelier veille sur la salle.'});
  if(!filled.length)WP.push({x:B.W/2-1.4,z:-B.Dp/2+1.4,a:Math.PI-.75,p:-.03,t:'Murs à garnir',s:'Accrochez vos œuvres depuis l’onglet Galerie : elles apparaîtront ici.'});
  const st={x:0,z:B.Dp/2-1.9,a:0,p:-.02,v:0,w:0,bob:0},kk={},km={ArrowUp:'f',w:'f',z:'f',ArrowDown:'b',s:'b',ArrowLeft:'l',a:'l',q:'l',ArrowRight:'r',d:'r'};
  let raf=0,last=performance.now(),dr=null,fo=null,tr=tour?0:-1,tt=0;
@@ -2263,7 +2736,7 @@ function open3d(tour){
  rs();addEventListener('resize',rs);addEventListener('keydown',kd);addEventListener('keyup',ku);el.addEventListener('pointerdown',pd);addEventListener('pointermove',pm);addEventListener('pointerup',pu);addEventListener('pointercancel',pu);
  raf=requestAnimationFrame(loop);
  if(tour)setTour(true);
- G3={stop(){auPiece('main');cancelAnimationFrame(raf);removeEventListener('resize',rs);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('pointermove',pm);removeEventListener('pointerup',pu);removeEventListener('pointercancel',pu);try{R.dispose();R.forceContextLoss&&R.forceContextLoss()}catch(e){}el.remove();G3=null;if(S.tab=='gal')render()},step,focus,tour:setTour,st,B};
+ G3={stop(){auPiece('main');cancelAnimationFrame(raf);removeEventListener('resize',rs);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('pointermove',pm);removeEventListener('pointerup',pu);removeEventListener('pointercancel',pu);try{R.dispose();R.forceContextLoss&&R.forceContextLoss()}catch(e){}el.remove();G3=null;const vv=!!G3V;G3V=null;if(S.tab=='gal'&&!vv)render()},step,focus,tour:setTour,st,B};
 }
 /* aperçu vivant dans l’onglet Galerie : lent travelling dans la salle */
 function mountPrev(){
@@ -2296,7 +2769,7 @@ function vGal(){
  const ws=A.filter(a=>a.k=='w'&&q(a.i)),hung=S.gal.filter(g=>g!=null&&q(g)).length,nm=(S.prof&&S.prof.n)||'votre collection';
  const fr=S.gal.map((g,s)=>{const id=g!=null&&q(g)?g:null;return`<div class="frm${GS==s?' sel':''}" data-a="gset" data-i="${s}"><div class="pic">${id!=null?art(A[id]):'+'}</div><small>${id!=null?A[id].n:'Emplacement vide'}</small></div>`}).join('');
  return`<div class="g3h"><canvas id="g3p" aria-hidden="true"></canvas><div class="g3o"><span class="kick">Votre musée · 3D</span><h2>Galerie de ${esc(nm)}</h2><p>${hung} / ${S.gal.length} œuvres accrochées · parquet de chêne, verrière, éclairage d’exposition</p><div class="bt"><button class="pri" data-a="v3">Entrer dans la galerie</button><button class="gl" data-a="v3t">Visite guidée</button></div></div></div>
-<div class="fb" style="margin-top:16px"><span class="mu">Accrochage</span><button data-a="gfill"${ws.length?'':' disabled'}>Remplir avec mes plus belles œuvres</button></div><div class="gal w${S.wall} ${S.fr} ${S.lt}"><div class="rail">${fr}</div><div class="flo"></div></div><div class="fb"><span class="mu">Mur</span>${['Craie','Anthracite','Bordeaux'].map((x,k)=>`<button data-a="wall" data-i="${k}"${S.wall==k?' class="pri"':''}>${x}</button>`).join('')}</div><p class="mu" style="font-size:12.5px">Cadres dorés ou noirs, lumière et décorations (lustre, tapis, plantes, sculptures, lampes de tableau) : voir la Boutique.</p>${GS!=null?`<h3>Emplacement ${GS+1}</h3>${ws.length?ws.sort((x,y)=>y.r-x.r).map(a=>`<button class="ch r${a.r}" data-a="gpick" data-i="${a.i}">${a.n}</button>`).join(''):'<p class="mu">Aucune œuvre possédée pour l’instant.</p>'}<div class="bt" style="justify-content:flex-start"><button data-a="gclr">Vider l’emplacement</button></div>`:'<p class="mu">Touchez un cadre pour y accrocher une œuvre.</p>'}`;
+<div class="fb" style="margin-top:16px"><span class="mu">Accrochage</span><button data-a="gfill"${ws.length?'':' disabled'}>Remplir avec mes plus belles œuvres</button></div><div class="gal w${S.wall} ${S.fr} ${S.lt}"><div class="rail">${fr}</div><div class="flo"></div></div><div class="fb"><span class="mu">Mur</span>${['Craie','Anthracite','Bordeaux'].map((x,k)=>`<button data-a="wall" data-i="${k}"${S.wall==k?' class="pri"':''}>${x}</button>`).join('')}</div><p class="mu" style="font-size:12.5px">Cadres dorés ou noirs, lumière et décorations (lustre, tapis, plantes, sculptures, lampes de tableau) : voir la Boutique.</p>${GS!=null?`<h3>Emplacement ${GS+1}</h3>${ws.length?ws.sort((x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr')).map(a=>`<button class="ch r${a.r}" data-a="gpick" data-i="${a.i}">${a.n}</button>`).join(''):'<p class="mu">Aucune œuvre possédée pour l’instant.</p>'}<div class="bt" style="justify-content:flex-start"><button data-a="gclr">Vider l’emplacement</button></div>`:'<p class="mu">Touchez un cadre pour y accrocher une œuvre.</p>'}`;
 }
 
 /* ===== Images automatiques : API REST de Wikipédia (résumé de page → thumbnail.source) ===== */
@@ -2311,6 +2784,23 @@ function wkTitles(a){
  const t=WKT[a.n]||a.n,l=[t];
  if(a.k=='w'){const ar=A[a.a];if(ar)l.push(t.replace(/ \([^)]*\)$/,'')+' ('+ar.n+')')}else l.push(t.replace(/ \([^)]*\)$/,'')+' (peintre)');
  return[...new Set(l)];
+}
+const WKSTOP=new Set(['les','des','une','dans','avec','sur','aux','par','pour','the','and','von','van','der','den','del','della','peintre','tableau']);
+const wkTok=s=>String(s).toLowerCase().replace(/’/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>2&&!WKSTOP.has(w));
+/* recherche plein texte : la première page dont le titre reprend l’essentiel du nom de la carte et qui a une image */
+async function wkSearch(a){
+ const ar=a.k=='w'?A[a.a]:null,want=wkTok(a.n);if(!want.length)return'';
+ const qy=(a.n.replace(/\([^)]*\)/g,' ')+' '+(ar?ar.n:'peintre')).replace(/\s+/g,' ').trim();
+ const r=await fetch('https://fr.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrlimit=5&prop=pageimages%7Cdescription&piprop=thumbnail&pithumbsize=500&gsrsearch='+encodeURIComponent(qy));
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ const j=await r.json(),P=((j.query||{}).pages||[]).slice().sort((x,y)=>(x.index||0)-(y.index||0));
+ for(const p of P){
+  if(!p.thumbnail||!p.thumbnail.source)continue;
+  if(ar&&wkTok(p.title).join(' ')==wkTok(ar.n).join(' '))continue;
+  const got=new Set(wkTok(p.title)),hit=want.filter(w=>got.has(w)).length,sur=ar?wkTok(ar.n).pop():'',ctx=wkTok(p.title+' '+(p.description||''));
+  if(hit/want.length>=.6&&(!sur||ctx.includes(sur)||(hit==want.length&&want.length>=3)))return p.thumbnail.source;
+ }
+ return'';
 }
 const wkUrl=t=>WK_API+encodeURIComponent(t.replace(/’/g,"'").replace(/ /g,'_'));
 function wkGet(a){const e=WK[wkKey(a)];if(!e||Date.now()-e[1]>WK_TTL[e[0]?1:0])return undefined;return e[0]}
@@ -2346,6 +2836,7 @@ async function wkFetch(a){
    if(j.thumbnail&&j.thumbnail.source)url=wkBig(j.thumbnail.source,j.originalimage&&j.originalimage.width,j.originalimage&&j.originalimage.source);
    break;
   }
+  if(!url)url=await wkSearch(a);
   WKOK++;WK[k]=[url,Date.now()];wkSave();delete WKP[k];wkPaint(k);
  }catch(e){
   delete WKP[k];WKS[k]=1;WKF++;
@@ -2414,7 +2905,7 @@ function dClaim(){
 }
 
 /* ===== Son : valse lente originale (Web Audio), bruits de cartes, vibrations ===== */
-const AU2={ctx:null,mg:null,fg:null,rv:null,nz:null,on:false,next:0,bar:0,timer:0};
+const AU2={ctx:null,mg:null,fg:null,fd:null,rv:null,nz:null,on:false,next:0,bar:0,timer:0};
 function sndS(){S.snd=Object.assign({mu:true,fx:true,vb:true,mv:30},S.snd||{});return S.snd}
 const muLvl=()=>.75*Math.pow((sndS().mv||0)/100,1.3);
 function vib(p){if(S.snd&&S.snd.vb===false)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
@@ -2428,8 +2919,9 @@ function auInit(){
   const rv=c.createConvolver();rv.buffer=ir;const rg=c.createGain();rg.gain.value=.6;rv.connect(rg);rg.connect(comp);
   const mg=c.createGain();mg.gain.value=0;mg.connect(comp);const ms=c.createGain();ms.gain.value=.45;mg.connect(ms);ms.connect(rv);
   const fg=c.createGain();fg.gain.value=.55;fg.connect(comp);const fs=c.createGain();fs.gain.value=.25;fg.connect(fs);fs.connect(rv);
+  const fd=c.createGain();fd.gain.value=.55;fd.connect(comp);const fds=c.createGain();fds.gain.value=.035;fd.connect(fds);fds.connect(rv);
   const nb=c.createBuffer(1,Math.floor(c.sampleRate*.5),c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-  Object.assign(AU2,{ctx:c,mg,fg,rv,nz:nb});return c;
+  Object.assign(AU2,{ctx:c,mg,fg,fd,rv,nz:nb});return c;
  }catch(e){return null}
 }
 const auHz=m=>440*Math.pow(2,(m-69)/12);
@@ -2517,7 +3009,7 @@ function sfxCard(sp){
   const src=c.createBufferSource(),hp=c.createBiquadFilter(),bp=c.createBiquadFilter(),lp=c.createBiquadFilter(),g=c.createGain();
   src.buffer=frBuf();hp.type='highpass';hp.frequency.value=650;bp.type='bandpass';bp.Q.value=q;lp.type='lowpass';lp.frequency.value=7500;
   bp.frequency.setValueAtTime(f0,t+dl);bp.frequency.exponentialRampToValueAtTime(f1,t+dl+dur);
-  src.connect(hp);hp.connect(bp);bp.connect(lp);lp.connect(g);g.connect(AU2.fg);
+  src.connect(hp);hp.connect(bp);bp.connect(lp);lp.connect(g);g.connect(AU2.fd||AU2.fg);
   g.gain.setValueAtTime(0,t+dl);g.gain.linearRampToValueAtTime(v,t+dl+.04);g.gain.setValueAtTime(v*.85,t+dl+dur*.55);g.gain.exponentialRampToValueAtTime(.0001,t+dl+dur);
   src.start(t+dl,off);src.stop(t+dl+dur+.05);
  };
@@ -2543,9 +3035,17 @@ const musHTML=()=>{const on=sndS().mu;return`<button class="mus${on?' on':''}" d
 function sndPanel(){const s=sndS(),row=(k,l,d)=>`<div class="of"><div><b>${l}</b><br><small>${d}</small></div><button data-a="sset" data-v="${k}"${s[k]?' class="pri"':''} aria-pressed="${!!s[k]}">${s[k]?'Activé':'Désactivé'}</button></div>`;return row('mu','Musique','Pizzicati minimalistes (composition originale) ; au musée, Prélude en do majeur de Bach.')+`<div class="of"><div><b>Volume de la musique</b><br><small>La musique reste discrète, en fond.</small></div><input class="vol" type="range" min="0" max="100" step="5" value="${s.mv}" data-snd="mv" aria-label="Volume de la musique"></div>`+row('fx','Effets sonores','Déchirure, cartes balayées, révélations.')+row('vb','Vibrations','Ouverture des packs et cartes (Android ; les iPhone ne vibrent pas depuis le web).')}
 
 /* ===== Comptes : e-mail + mot de passe (PBKDF2), une partie par compte ===== */
+/* ===== Comptes : en ligne avec Firebase (si disponible), sinon comptes locaux chiffrés ===== */
 const ACK='pantheon.acc',ASK='pantheon.sess';
 let LEGACY=null,AUM='up',AUBAD=0,AULOCK=0,ADELQ=false,AULAST='';
-try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&l.coll&&Object.keys(l.coll).length)LEGACY=l}catch(e){}
+/* collection déjà présente sur l’appareil (ancienne partie ou compte local) : proposée à la création du compte */
+function findLegacy(){
+ let best=null;
+ const chk=(k,v)=>{try{const s=JSON.parse(v);const n=s&&s.coll?Object.keys(s.coll).length:0;if(n&&(!best||n>best.n))best={k,s,n}}catch(e){}};
+ try{chk('pantheon.v2',localStorage.getItem('pantheon.v2'));if(FBON)for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^pantheon\.v2\.u\./.test(k))chk(k,localStorage.getItem(k))}}catch(e){}
+ return best;
+}
+LEGACY=findLegacy();
 function accLoad(){try{ACC.list=(JSON.parse(localStorage.getItem(ACK))||{}).list||[]}catch(e){ACC.list=[]}}
 accLoad();
 const accSave=()=>{try{localStorage.setItem(ACK,JSON.stringify({list:ACC.list}))}catch(e){}};
@@ -2558,20 +3058,21 @@ const mailOK=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m),pwOK=p=>p.length>=8&&/[A
 const accBy=m=>ACC.list.find(a=>a.email==m.trim().toLowerCase());
 function sessSet(id,rem){try{localStorage.removeItem(ASK)}catch(e){}try{sessionStorage.removeItem(ASK)}catch(e){}if(!id)return;try{(rem?localStorage:sessionStorage).setItem(ASK,id)}catch(e){}}
 function sessGet(){let v=null;try{v=sessionStorage.getItem(ASK)}catch(e){}if(!v)try{v=localStorage.getItem(ASK)}catch(e){}return v}
-function devTheme(){let t='';try{t=localStorage.getItem('pantheon.theme')||''}catch(e){}return t||(LEGACY&&LEGACY.theme)||''}
-/* entrer dans la partie d’un compte */
+function devTheme(){let t='';try{t=localStorage.getItem('pantheon.theme')||''}catch(e){}return t||(LEGACY&&LEGACY.s.theme)||''}
+function resetUI(){M=null;V={r:0,d:'',s:'own',c:'a'};SEL=[];F=[];SH2=[];K=0;PV=null;GS=null;RTAB=''}
+/* ---------- mode local ---------- */
 function accEnter(id,welcome){
  const a=ACC.list.find(x=>x.id==id);if(!a)return false;
  ACC.cur=id;KEY='pantheon.v2.u.'+id;
  let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  S=s&&s.coll?s:fresh();if(!S.theme)S.theme=devTheme();
- M=null;V={r:0,d:'',s:'own',c:'a'};SEL=[];F=[];SH2=[];K=0;PV=null;GS=null;RTAB='';
- if(S.theme)document.documentElement.dataset.theme=S.theme;
+ resetUI();if(S.theme)document.documentElement.dataset.theme=S.theme;
  pInit();save();render();
  if(welcome)toast(welcome);
  return true;
 }
 function accOut(){
+ if(FBON){fbOut();return}
  if(ACC.cur){save();const a=ACC.list.find(x=>x.id==ACC.cur);if(a)AULAST=a.email}
  sessSet(null);ACC.cur=null;AUM='in';ADELQ=false;
  if(G3)G3.stop();M=null;
@@ -2580,11 +3081,122 @@ function accOut(){
 }
 function accBoot(){
  const th=devTheme();if(th){S.theme=th;document.documentElement.dataset.theme=th}
+ if(FBON){fbBoot();return}
  const id=sessGet();
  if(id&&ACC.list.some(a=>a.id==id))accEnter(id);
  else{AUM=ACC.list.length?'in':'up';render()}
 }
-/* écran d’accueil : créer un compte / se connecter */
+/* ---------- mode en ligne (Firebase) ---------- */
+let FBU=null,CQT=0,LASTS='',LASTP='',LASTW=Promise.resolve(),NEWACC=null,FBERRT=0,FBDEL=false,AUERR='';
+const fbSeen=()=>{try{return!!localStorage.getItem('pantheon.fbseen')}catch(e){return false}};
+function fbErr(e){
+ const c=(e&&e.code)||'';
+ return({'auth/invalid-credential':'Adresse e-mail ou mot de passe incorrect.','auth/wrong-password':'Adresse e-mail ou mot de passe incorrect.','auth/user-not-found':'Adresse e-mail ou mot de passe incorrect.','auth/invalid-login-credentials':'Adresse e-mail ou mot de passe incorrect.','auth/email-already-in-use':'Un compte existe déjà avec cette adresse. Connectez-vous.','auth/invalid-email':'Saisissez une adresse e-mail valide.','auth/weak-password':'Mot de passe trop faible : 8 caractères minimum, avec une lettre et un chiffre.','auth/too-many-requests':'Trop d’essais. Patientez quelques minutes puis réessayez.','auth/network-request-failed':'Connexion impossible : vérifiez votre réseau.','auth/operation-not-allowed':'La connexion par e-mail n’est pas encore activée dans Firebase (Authentication → E-mail/Mot de passe).','auth/configuration-not-found':'La connexion par e-mail n’est pas encore activée dans Firebase (Authentication → E-mail/Mot de passe).','auth/requires-recent-login':'Par sécurité, reconnectez-vous puis réessayez.','auth/missing-password':'Saisissez votre mot de passe.','auth/unauthorized-domain':'Ce site n’est pas encore autorisé dans Firebase (Authentication → Paramètres → Domaines autorisés).'})[c]||('Erreur : '+(c||'inconnue'));
+}
+function fbBoot(){
+ AUM='load';render();
+ FA.onAuthStateChanged(u=>{
+  if(u){if(!FBU||FBU.uid!=u.uid)fbEnter(u);return}
+  FBU=null;
+  if(ACC.cur){ACC.cur=null;fbStopLive();socReset();if(G3)G3.stop();M=null;const th=S.theme;S=fresh();S.theme=th;KEY='pantheon.v2'}
+  if(AUM=='load'||AUM=='err')AUM=LEGACY&&!fbSeen()||!fbSeen()&&!AULAST?'up':'in';
+  authView(true);
+ });
+}
+async function fbEnter(u){
+ FBU=u;FBDEL=false;AUM='load';authView(true);
+ let st=null;
+ try{const d=await FS.collection('players').doc(u.uid).get();if(d.exists){const v=d.data();if(v&&typeof v.s=='string')st=JSON.parse(v.s)}}
+ catch(e){
+  if(FA.currentUser!==u)return;
+  const c=e&&e.code||'';FBU=null;
+  AUERR=c=='permission-denied'?'La base de données refuse l’accès : vérifiez que les règles de sécurité ont bien été publiées dans Firebase (Firestore → Règles).':c=='failed-precondition'||c=='not-found'?'La base de données Firestore n’est pas encore créée dans la console Firebase.':c=='resource-exhausted'?'Le quota gratuit du jour est atteint. Réessayez demain.':'Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.';
+  AUM='err';authView(true);return;
+ }
+ if(FA.currentUser!==u)return;
+ KEY='pantheon.v2.f.'+u.uid;
+ const nw=!st||!st.coll;
+ if(nw){st=NEWACC&&NEWACC.st||fresh();if(!st.theme)st.theme=devTheme()}
+ S=st;if(nw&&NEWACC&&NEWACC.nick)S.prof=Object.assign({},S.prof||{},{n:NEWACC.nick});
+ if(nw&&NEWACC&&NEWACC.from){try{localStorage.removeItem(NEWACC.from)}catch(_){}LEGACY=findLegacy()}
+ NEWACC=null;LASTS='';LASTP='';AUERR='';
+ try{localStorage.setItem('pantheon.fbseen','1')}catch(_){}
+ ACC.cur=u.uid;socReset();resetUI();if(S.theme)document.documentElement.dataset.theme=S.theme;
+ pInit();locSettle();save();cloudFlush();fbLive();render();
+ toast(nw?'Bienvenue au Panthéon, '+pname()+' !':'Bon retour, '+pname()+' !');
+}
+/* les ventes du mode hors ligne (collectionneurs simulés) sont soldées au passage en ligne */
+function locSettle(){
+ (S.loc||[]).forEach(a=>{
+  if(!S.d2[a.id]){
+   if(a.s=='me'){if(a.st=='sold')S.$+=a.p;else add(a.w)}
+   else if(a.b=='me'&&a.st=='sold')add(a.w);
+  }
+  if(S.hold[a.id]&&!(a.b=='me'&&a.st=='sold'))S.$+=S.hold[a.id];
+  delete S.hold[a.id];S.d2[a.id]=1;
+ });
+ S.loc=[];
+}
+async function fbOut(){
+ const p=cloudFlush();fbStopLive();ADELQ=false;AULAST=FBU&&FBU.email||AULAST;AUM='load';
+ if(G3)G3.stop();M=null;authView(true);
+ try{await Promise.race([p,new Promise(r=>setTimeout(r,4000))])}catch(e){}
+ FA.signOut().catch(()=>{});
+}
+/* sauvegarde dans le cloud : au plus une écriture toutes les 8 s, et à la fermeture de la page */
+function cloudQ(){if(!CQT)CQT=setTimeout(cloudFlush,8000)}
+function cloudFlush(){
+ clearTimeout(CQT);CQT=0;if(!FBON||!FBU||!ACC.cur||FBDEL)return LASTW;
+ const s=JSON.stringify(S),ts=firebase.firestore.FieldValue.serverTimestamp();
+ if(s!==LASTS){
+  LASTS=s;LASTW=FS.collection('players').doc(FBU.uid).set({s,t:ts});
+  LASTW.catch(e=>{LASTS='';if(Date.now()-FBERRT>6e4){FBERRT=Date.now();toast(e&&e.code=='resource-exhausted'?'Quota gratuit du jour atteint : sauvegarde en ligne suspendue':'Sauvegarde en ligne impossible pour l’instant')}});
+ }
+ try{
+  const P=S.prof||{},ti=PTI[P.ti]&&PTI[P.ti][1]()?PTI[P.ti][0]:PTI[0][0],pr={n:pname().slice(0,20),nl:pname().slice(0,20).toLowerCase(),ti,lv:plv().l,pw:tpw(),c:own2().length,col:+P.col||0,av:P.av=='e'?'e':'m',ic:+P.ic||0,fr:PFR[P.fr]&&PFR[P.fr][1]()?+P.fr||0:0},k=JSON.stringify(pr);
+  if(k!==LASTP){LASTP=k;pr.t=ts;FS.collection('profiles').doc(FBU.uid).set(pr).catch(()=>{LASTP=''})}
+ }catch(e){}
+ pubFlush();
+ return LASTW;
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudFlush()});
+addEventListener('pagehide',()=>cloudFlush());
+/* salle des ventes partagée : lots ouverts + mes ventes + mes offres gagnantes */
+let UNS=[],RQ={},HCK=0;const FLG={};
+function mergeAU(){AU=Object.values(Object.assign({},RQ.o,RQ.s,RQ.b))}
+function fbLive(){
+ fbStopLive();DB=FS;COL=FS.collection('auctions');ME=FBU.uid;RQ={};AU=[];HCK=0;
+ const L=(k,qy)=>qy.onSnapshot(sn=>{
+  const m={};sn.docs.forEach(x=>{const d=x.data();if(A[d.w]&&A[d.w].k=='w')m[x.id]=Object.assign(d,{id:x.id})});
+  if(k=='o')sn.docChanges().forEach(c=>{if(c.type=='removed'&&!SEEN[c.doc.id]){const d=c.doc.data();if(A[d.w]){SEEN[c.doc.id]=1;if(Date.now()-d.e<2e4)gv(Object.assign({},d,{st:d.b?'sold':'unsold'}))}}});
+  RQ[k]=m;RQ[k+'1']=1;mergeAU();sync();holdChk();if(S.tab=='ven')render();
+ },()=>{});
+ UNS=[L('o',COL.where('st','==','open').limit(80)),L('s',COL.where('s','==',ME).limit(40)),L('b',COL.where('b','==',ME).limit(40))];
+ socLive();
+}
+function fbStopLive(){UNS.forEach(f=>{try{f()}catch(e){}});UNS=[];DB=null;COL=null;ME='me';RQ={};AU=S.loc}
+/* mise remboursée si l’enchère a été perdue pendant l’absence du joueur */
+const HCKI={};
+function holdChk(){
+ if(!(RQ.o1&&RQ.s1&&RQ.b1)||!COL)return;const n=Date.now();
+ Object.keys(S.hold).forEach(id=>{
+  if(AU.some(a=>a.id==id)||n-(HCKI[id]||0)<5e3)return;HCKI[id]=n;
+  COL.doc(id).get().then(d=>{if(!S.hold[id]||!COL)return;const v=d.exists?d.data():null;if(!v||v.b!=ME){S.$+=S.hold[id];delete S.hold[id];commit()}}).catch(()=>{});
+ });
+}
+/* règlement : la partie est d’abord sauvegardée, puis la vente est marquée comme réglée (et effacée quand les deux côtés le sont) */
+function fbSettle(){
+ const n=Date.now();
+ AU.forEach(a=>{
+  if(a.st=='open'||!S.d2[a.id]||n-(FLG[a.id]||0)<9e3)return;
+  const r=COL.doc(a.id),done=a.ps&&(a.st=='unsold'||a.pb);
+  if(done&&(a.s==ME||a.b==ME)){FLG[a.id]=n;r.delete().catch(()=>{});return}
+  const sel=a.s==ME&&!a.ps,buy=a.b==ME&&a.st=='sold'&&!a.pb;if(!sel&&!buy)return;
+  FLG[a.id]=n;
+  cloudFlush().then(()=>sel?(a.st=='unsold'||a.pb?r.delete():r.update({ps:true})):(a.ps?r.delete():r.update({pb:true}))).catch(()=>{});
+ });
+}
+/* ---------- écran d’accueil ---------- */
 const DOME='<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M16 30a14 14 0 0 1 28 0M14 30h32M12 38l18-5 18 5zM12 39.5h36M16 41v9M23 41v9M30 41v9M37 41v9M44 41v9M10 51.5h40"/><circle cx="30" cy="14.5" r="1.6"/></svg>';
 const pwField=(n,l,ac,hint)=>`<label>${l}<span class="au-pw"><input type="password" name="${n}" autocomplete="${ac}" required><button type="button" class="au-eye" data-a="aueye" aria-label="Afficher le mot de passe">Afficher</button></span>${hint?`<small>${hint}</small>`:''}</label>`;
 function authView(force){
@@ -2592,28 +3204,72 @@ function authView(force){
  if(ex&&!force){const h=ex.querySelector('.hr');if(h)h.outerHTML=`<div class="hr">${musHTML()}${thmHTML()}</div>`;return}
  $('#md').innerHTML='';
  const em=(ex&&ex.querySelector('[name=email]')||{}).value||(AUM=='in'?AULAST:'');
+ const lg=LEGACY?`<label class="au-ck"><input type="checkbox" name="keep" checked><span>Reprendre la collection déjà présente sur cet appareil (${LEGACY.n} carte${LEGACY.n>1?'s':''})</span></label>`:'';
  let f;
- if(AUM=='up')f=`<form id="auf" data-m="up" novalidate><label>Adresse e-mail<input type="email" name="email" autocomplete="email" inputmode="email" required value="${esc(em)}" placeholder="vous@exemple.fr"></label>${pwField('pw','Mot de passe','new-password','8 caractères minimum, avec au moins une lettre et un chiffre.')}${pwField('pw2','Confirmer le mot de passe','new-password')}<label>Pseudo de collectionneur<input name="nick" maxlength="20" autocomplete="nickname" required placeholder="Le nom affiché sur votre profil"></label>${LEGACY?'<label class="au-ck"><input type="checkbox" name="keep" checked><span>Reprendre la collection déjà présente sur cet appareil</span></label>':''}<label class="au-ck"><input type="checkbox" name="rem" checked><span>Rester connecté sur cet appareil</span></label><p class="au-err" role="alert"></p><button class="pri" type="submit">Créer mon compte</button></form>`;
+ if(AUM=='load')f='<div class="au-load"><i></i><p>Ouverture du musée…</p></div>';
+ else if(AUM=='err')f=`<div class="au-fail"><p class="au-err" role="alert">${esc(AUERR)}</p><div class="bt"><button class="pri" data-a="aretry">Réessayer</button><button data-a="alog">Se déconnecter</button></div></div>`;
+ else if(AUM=='up')f=`<form id="auf" data-m="up" novalidate><label>Adresse e-mail<input type="email" name="email" autocomplete="email" inputmode="email" required value="${esc(em)}" placeholder="vous@exemple.fr"></label>${pwField('pw','Mot de passe','new-password','8 caractères minimum, avec au moins une lettre et un chiffre.')}${pwField('pw2','Confirmer le mot de passe','new-password')}<label>Pseudo de collectionneur<input name="nick" maxlength="20" autocomplete="nickname" required placeholder="Le nom affiché sur votre profil"></label>${lg}<label class="au-ck"><input type="checkbox" name="rem" checked><span>Rester connecté sur cet appareil</span></label><p class="au-err" role="alert"></p><button class="pri" type="submit">Créer mon compte</button></form>`;
  else if(AUM=='in')f=`<form id="auf" data-m="in" novalidate><label>Adresse e-mail<input type="email" name="email" autocomplete="username" inputmode="email" required value="${esc(em)}"></label>${pwField('pw','Mot de passe','current-password')}<label class="au-ck"><input type="checkbox" name="rem" checked><span>Rester connecté sur cet appareil</span></label><p class="au-err" role="alert"></p><button class="pri" type="submit">Se connecter</button><button type="button" class="lk au-lost" data-a="aum" data-v="lost">Mot de passe oublié ?</button></form>`;
+ else if(FBON)f=`<form id="auf" data-m="lost" novalidate><p class="au-txt">Saisissez l’adresse de votre compte : vous recevrez un e-mail pour choisir un nouveau mot de passe. Pensez à regarder dans les courriers indésirables.</p><label>Adresse e-mail du compte<input type="email" name="email" autocomplete="username" required value="${esc(em)}"></label><p class="au-err" role="alert"></p><p class="au-ok" role="status"></p><button class="pri" type="submit">Envoyer le lien</button><button type="button" class="lk au-lost" data-a="aum" data-v="in">Retour à la connexion</button></form>`;
  else f=`<form id="auf" data-m="lost" novalidate><p class="au-txt">Les comptes sont enregistrés sur cet appareil, sans serveur : aucun e-mail de réinitialisation ne peut être envoyé. Vous pouvez supprimer le compte de cet appareil pour en créer un nouveau. <b>La collection de ce compte sera perdue.</b></p><label>Adresse e-mail du compte<input type="email" name="email" autocomplete="username" required value="${esc(em)}"></label><label class="au-ck"><input type="checkbox" name="sure"><span>Je comprends que la collection de ce compte sera supprimée.</span></label><p class="au-err" role="alert"></p><button class="pri au-danger" type="submit">Supprimer ce compte de l’appareil</button><button type="button" class="lk au-lost" data-a="aum" data-v="in">Retour à la connexion</button></form>`;
- $('#app').innerHTML=`<div class="au" id="auth"><div class="hr">${musHTML()}${thmHTML()}</div><div class="au-in"><div class="au-brand">${DOME}<h1>PANTHÉON</h1><p class="au-tag">Musée imaginaire</p><p class="au-pitch">Ouvrez des packs, collectionnez les grands peintres et leurs chefs-d’œuvre, et exposez-les dans votre propre galerie.</p></div><div class="au-card">${AUM=='lost'?'<h2>Mot de passe oublié</h2>':`<div class="subnav au-tabs" role="tablist"><button type="button" data-a="aum" data-v="up" role="tab"${AUM=='up'?' class="on" aria-selected="true"':''}>Créer un compte</button><button type="button" data-a="aum" data-v="in" role="tab"${AUM=='in'?' class="on" aria-selected="true"':''}>Se connecter</button></div>`}${f}<p class="au-note">Le mot de passe est chiffré sur cet appareil et n’est jamais envoyé. Votre collection reste liée à ce navigateur.</p></div></div></div>`;
- if(force){const fi=em?$('#auf input[name=pw]')||$('#auf input'):$('#auf input');if(fi&&matchMedia('(pointer:fine)').matches)try{fi.focus({preventScroll:true})}catch(e){}}
+ const note=FBON?'Compte en ligne : retrouvez votre collection sur tous vos appareils.':'Le mot de passe est chiffré sur cet appareil et n’est jamais envoyé. Votre collection reste liée à ce navigateur.';
+ $('#app').innerHTML=`<div class="au" id="auth"><div class="hr">${musHTML()}${thmHTML()}</div><div class="au-in"><div class="au-brand">${DOME}<h1>PANTHÉON</h1><p class="au-tag">Musée imaginaire</p><p class="au-pitch">Ouvrez des packs, collectionnez les grands peintres et leurs chefs-d’œuvre, exposez-les dans votre galerie et affrontez les autres collectionneurs aux enchères.</p></div><div class="au-card">${AUM=='load'?'':AUM=='err'?'<h2>Connexion au serveur</h2>':AUM=='lost'?'<h2>Mot de passe oublié</h2>':`<div class="subnav au-tabs" role="tablist"><button type="button" data-a="aum" data-v="up" role="tab"${AUM=='up'?' class="on" aria-selected="true"':''}>Créer un compte</button><button type="button" data-a="aum" data-v="in" role="tab"${AUM=='in'?' class="on" aria-selected="true"':''}>Se connecter</button></div>`}${f}${AUM=='load'||AUM=='err'?'':`<p class="au-note">${note}</p>`}</div></div></div>`;
+ if(force&&AUM!='load'&&AUM!='err'){const fi=em?$('#auf input[name=pw]')||$('#auf input'):$('#auf input');if(fi&&matchMedia('(pointer:fine)').matches)try{fi.focus({preventScroll:true})}catch(e){}}
 }
 function auErr(m){const e=$('#auf .au-err');if(e){e.textContent=m;e.classList.remove('sh');void e.offsetWidth;e.classList.add('sh')}}
+function pwErr(m){const e=$('#apwf .au-err');if(e)e.textContent=m}
+function delErr(m){const e=$('#adelf .au-err');if(e)e.textContent=m}
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
  if(a=='aum'){AUM=t.dataset.v;authView(true)}
  else if(a=='aueye'){const i=t.previousElementSibling,h=i.type=='password';i.type=h?'text':'password';t.textContent=h?'Masquer':'Afficher';t.setAttribute('aria-label',h?'Masquer le mot de passe':'Afficher le mot de passe')}
  else if(a=='alog')accOut();
+ else if(a=='aretry'&&FBON&&FA.currentUser)fbEnter(FA.currentUser);
  else if(a=='adel'){ADELQ=true;render()}
  else if(a=='adelx'){ADELQ=false;render()}
- else if(a=='adel2'){accLoad();const id=ACC.cur;try{localStorage.removeItem('pantheon.v2.u.'+id)}catch(_){}ACC.list=ACC.list.filter(x=>x.id!=id);accSave();ACC.cur=null;accOut();AUM=ACC.list.length?'in':'up';authView(true);toast('Compte supprimé de cet appareil')}
+ else if(a=='aver'&&FBU){FBU.sendEmailVerification().then(()=>toast('E-mail de vérification envoyé')).catch(er=>toast(fbErr(er)))}
+ else if(a=='adel2'&&!FBON){accLoad();const id=ACC.cur;try{localStorage.removeItem('pantheon.v2.u.'+id)}catch(_){}ACC.list=ACC.list.filter(x=>x.id!=id);accSave();ACC.cur=null;accOut();AUM=ACC.list.length?'in':'up';authView(true);toast('Compte supprimé de cet appareil')}
 });
 document.addEventListener('submit',async e=>{
- const f=e.target;if(f.id!='auf'&&f.id!='apwf')return;e.preventDefault();accLoad();
+ const f=e.target;if(!['auf','apwf','adelf'].includes(f.id))return;e.preventDefault();accLoad();
  const v=n=>(f.elements[n]&&f.elements[n].value)||'',ck=n=>!!(f.elements[n]&&f.elements[n].checked),btn=f.querySelector('button[type=submit]');
- if(!window.crypto||!crypto.subtle){(f.id=='auf'?auErr:pwErr)('Ce navigateur ne permet pas de chiffrer le mot de passe.');return}
  const busy=b=>{if(btn){btn.disabled=b;btn.classList.toggle('ld',b)}};
+ if(FBON){
+  if(f.id=='apwf'){
+   if(!pwOK(v('npw')))return pwErr('Le nouveau mot de passe doit faire 8 caractères minimum, avec une lettre et un chiffre.');
+   if(v('npw')!==v('npw2'))return pwErr('Les deux nouveaux mots de passe ne correspondent pas.');
+   busy(true);try{await FBU.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(FBU.email,v('opw')));await FBU.updatePassword(v('npw'));f.reset();toast('Mot de passe modifié')}catch(er){pwErr(er&&/credential|password/.test(er.code||'')?'Mot de passe actuel incorrect.':fbErr(er))}busy(false);return;
+  }
+  if(f.id=='adelf'){
+   busy(true);
+   try{const u=FBU,uid=u.uid;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,v('dpw')));
+    FBDEL=true;clearTimeout(CQT);CQT=0;fbStopLive();
+    await Promise.all([FS.collection('players').doc(uid).delete(),FS.collection('profiles').doc(uid).delete()]).catch(()=>{});
+    try{localStorage.removeItem('pantheon.v2.f.'+uid)}catch(_){}
+    ADELQ=false;AUM='up';AULAST='';await u.delete();toast('Compte supprimé')}
+   catch(er){FBDEL=false;if(FBU&&!COL)fbLive();busy(false);delErr(er&&/credential|password/.test(er.code||'')?'Mot de passe incorrect.':fbErr(er))}
+   return;
+  }
+  const m=f.dataset.m,email=v('email').trim().toLowerCase();
+  if(!mailOK(email))return auErr('Saisissez une adresse e-mail valide.');
+  if(m=='lost'){busy(true);try{await FA.sendPasswordResetEmail(email);const o=$('#auf .au-ok');if(o)o.textContent='Si un compte existe pour cette adresse, un e-mail vient de partir. Suivez le lien pour choisir un nouveau mot de passe.';auErr('')}catch(er){auErr(fbErr(er))}busy(false);return}
+  const P=firebase.auth.Auth.Persistence;
+  if(m=='up'){
+   if(!pwOK(v('pw')))return auErr('Le mot de passe doit faire 8 caractères minimum, avec au moins une lettre et un chiffre.');
+   if(v('pw')!==v('pw2'))return auErr('Les deux mots de passe ne correspondent pas.');
+   const nick=v('nick').trim();if(nick.length<2)return auErr('Choisissez un pseudo (2 caractères minimum).');
+   busy(true);
+   let st=fresh(),from=null;if(LEGACY&&ck('keep')){st=LEGACY.s;from=LEGACY.k}
+   st.prof=Object.assign({},st.prof||{},{n:nick});NEWACC={st,nick,from};
+   try{await FA.setPersistence(ck('rem')?P.LOCAL:P.SESSION);const r=await FA.createUserWithEmailAndPassword(email,v('pw'));try{await r.user.updateProfile({displayName:nick})}catch(_){}r.user.sendEmailVerification().catch(()=>{})}
+   catch(er){NEWACC=null;busy(false);auErr(fbErr(er))}
+   return;
+  }
+  if(m=='in'){busy(true);try{await FA.setPersistence(ck('rem')?P.LOCAL:P.SESSION);await FA.signInWithEmailAndPassword(email,v('pw'))}catch(er){busy(false);auErr(fbErr(er))}return}
+  return;
+ }
+ /* --- mode local --- */
+ if(!window.crypto||!crypto.subtle){(f.id=='auf'?auErr:pwErr)('Ce navigateur ne permet pas de chiffrer le mot de passe.');return}
  if(f.id=='apwf'){
   const a=ACC.list.find(x=>x.id==ACC.cur);if(!a)return;
   if(!pwOK(v('npw')))return pwErr('Le nouveau mot de passe doit faire 8 caractères minimum, avec une lettre et un chiffre.');
@@ -2634,7 +3290,7 @@ document.addEventListener('submit',async e=>{
   const salt=crypto.getRandomValues(new Uint8Array(16)),id='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),it=150000;
   const hash=await pwHash(v('pw'),salt,it);
   ACC.list.push({id,email,salt:b64(salt),hash,it,c:Date.now()});accSave();
-  let st=fresh();if(LEGACY&&ck('keep')){st=LEGACY;LEGACY=null;try{localStorage.removeItem('pantheon.v2')}catch(_){}}
+  let st=fresh();if(LEGACY&&ck('keep')){st=LEGACY.s;try{localStorage.removeItem(LEGACY.k)}catch(_){}LEGACY=null}
   st.prof=Object.assign({},st.prof||{},{n:nick});
   try{localStorage.setItem('pantheon.v2.u.'+id,JSON.stringify(st))}catch(_){}
   sessSet(id,ck('rem'));accEnter(id,'Bienvenue au Panthéon, '+nick+' !');return;
@@ -2654,15 +3310,329 @@ document.addEventListener('submit',async e=>{
   AUM='up';authView(true);toast('Compte supprimé : vous pouvez en créer un nouveau');
  }
 });
-function pwErr(m){const e=$('#apwf .au-err');if(e)e.textContent=m}
 /* bloc « Compte » en bas du profil */
 function accPanel(){
- const a=ACC.list.find(x=>x.id==ACC.cur);if(!a)return'';
- return`<h3>Compte</h3><div class="pf acc"><p class="w2" style="margin:0">Connecté avec <b>${esc(a.email)}</b><br><small>Compte créé le ${new Date(a.c).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · enregistré sur cet appareil</small></p><div class="bt w2" style="justify-content:flex-start;margin:0"><button data-a="alog">Se déconnecter</button></div></div>
+ let em,since,where,extra='';
+ if(FBON){if(!FBU)return'';em=FBU.email;since=FBU.metadata&&FBU.metadata.creationTime?new Date(FBU.metadata.creationTime):null;where='compte en ligne';if(!FBU.emailVerified)extra='<br><small>Adresse non vérifiée · <button class="lk" data-a="aver">renvoyer l’e-mail de vérification</button></small>'}
+ else{const a=ACC.list.find(x=>x.id==ACC.cur);if(!a)return'';em=a.email;since=new Date(a.c);where='enregistré sur cet appareil'}
+ const del=FBON?(ADELQ?`<form id="adelf" class="w2" novalidate style="display:grid;gap:10px">${pwField('dpw','Mot de passe pour confirmer','current-password')}<p class="au-err" role="alert"></p><div class="bt" style="justify-content:flex-start;margin:0"><button class="pri au-danger" type="submit">Supprimer définitivement</button><button type="button" data-a="adelx">Annuler</button></div></form>`:'<div class="bt w2" style="justify-content:flex-start;margin:0"><button data-a="adel">Supprimer mon compte</button></div>')
+  :`<div class="bt w2" style="justify-content:flex-start;margin:0">${ADELQ?'<button class="pri au-danger" data-a="adel2">Confirmer la suppression</button><button data-a="adelx">Annuler</button>':'<button data-a="adel">Supprimer mon compte</button>'}</div>`;
+ return`<h3>Compte</h3><div class="pf acc"><p class="w2" style="margin:0">Connecté avec <b>${esc(em)}</b><br><small>${since?'Compte créé le '+since.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+' · ':''}${where}</small>${extra}</p><div class="bt w2" style="justify-content:flex-start;margin:0"><button data-a="alog">Se déconnecter</button>${FBON&&!isMod()?'<button data-a="mclaim">Accès modération</button>':''}</div></div>
 <div class="pf"><h4>Changer le mot de passe</h4><form id="apwf" class="w2" novalidate style="display:grid;gap:10px">${pwField('opw','Mot de passe actuel','current-password')}${pwField('npw','Nouveau mot de passe','new-password','8 caractères minimum, avec une lettre et un chiffre.')}${pwField('npw2','Confirmer le nouveau mot de passe','new-password')}<p class="au-err" role="alert"></p><div><button class="pri" type="submit">Enregistrer</button></div></form></div>
-<div class="pf"><h4>Supprimer le compte</h4><p class="w2" style="margin:0" >Le compte et sa collection seront effacés de cet appareil.</p><div class="bt w2" style="justify-content:flex-start;margin:0">${ADELQ?'<button class="pri au-danger" data-a="adel2">Confirmer la suppression</button><button data-a="adelx">Annuler</button>':'<button data-a="adel">Supprimer mon compte</button>'}</div></div>`;
+<div class="pf"><h4>Supprimer le compte</h4><p class="w2" style="margin:0">Le compte et sa collection seront effacés${FBON?' définitivement':' de cet appareil'}.</p>${del}</div>`;
 }
 const _vProf=vProf;vProf=function(){return _vProf()+accPanel()};
+/* classement des joueurs (en ligne) */
+let RKL=null,RKT=0,RKE='';
+function rankLoad(){
+ if(!FBON||!FBU)return;RKT=Date.now();
+ cloudFlush();FS.collection('profiles').orderBy('pw','desc').limit(50).get().then(s=>{RKL=s.docs.map(d=>Object.assign({id:d.id},d.data()));RKE='';if(S.tab=='rank')render()}).catch(()=>{RKE='Classement indisponible pour l’instant.';if(S.tab=='rank')render()});
+}
+function vRank(){
+ if(!FBON)return'<h3>Classement des joueurs</h3><p class="mu">Le classement est disponible sur la version en ligne du jeu.</p>';
+ if(Date.now()-RKT>6e4)rankLoad();
+ const n=x=>Math.max(0,Math.floor(+x||0));
+ const av=p=>{const c=PCOL[p.col]||PCOL[0],w=String(p.n||'?').split(/\s+/).filter(Boolean);return`<span class="pav fr${PFR[p.fr]?n(p.fr):0}" style="--a1:${c[0]};--a2:${c[1]}">${p.av=='e'?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${(PIC[p.ic]||PIC[0])[1]}</svg>`:`<b>${esc(((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase())}</b>`}</span>`};
+ const rows=RKL?RKL.length?RKL.map((p,k)=>`<div class="rk${p.id==ME?' me':''}" data-a="plo" data-id="${esc(p.id)}" role="button" tabindex="0"><span class="rkn">${k+1}</span>${av(p)}<span class="rki"><b>${esc(String(p.n||'Collectionneur').slice(0,20))}${p.id==ME?' <small>(vous)</small>':''}</b><small>${esc(String(p.ti||'').slice(0,40))} · niveau ${n(p.lv)||1} · ${n(p.c)} carte${n(p.c)>1?'s':''}</small></span><span class="rkp"><b>${fmt(n(p.pw))}</b><small>puissance</small></span></div>`).join(''):'<p class="mu">Aucun joueur classé pour le moment.</p>':'<p class="mu">Chargement du classement…</p>';
+ return`<h3>Classement des joueurs</h3><p class="mu">Les 50 collectionneurs les plus puissants. La puissance additionne celle de tous les peintres possédés.</p>${RKE?`<p class="mu">${RKE}</p>`:''}<div class="rkl">${rows}</div><div class="bt" style="justify-content:flex-start"><button data-a="rkr">Actualiser</button></div>`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a=rkr]');if(t){RKT=0;rankLoad()}});
+/* ===== Social en ligne : fiches publiques, amis, échanges, galeries des autres, modération ===== */
+let ROLE='',LKS=[],TRF={},TRT={},TRF1=0,PLV=null,TRD=null,FRQ=null,NEWS=null,BAN=null,MODL=null,TXCK=0;
+const isMod=()=>FBON&&(ROLE=='owner'||ROLE=='mod');
+const ts=()=>firebase.firestore.FieldValue.serverTimestamp();
+const b36=ids=>ids.map(i=>(+i).toString(36)).join(',');
+const unb36=s=>String(s||'').split(',').filter(Boolean).map(x=>parseInt(x,36)).filter(i=>A[i]);
+const okCard=i=>Number.isInteger(i)&&!!A[i];
+const okW=i=>okCard(i)&&A[i].k=='w';
+const BADGES=()=>{const o=own2();return[o.some(a=>a.r>=4),o.some(a=>a.r==5),o.some(a=>a.k=='a'&&a.r==5),S.trades>=1,S.fus>=1,o.length>=100,S.gal.filter(g=>g!=null&&q(g)).length>=6,S.opened>=20]};
+const BADGEN=['Première Légendaire','Ultra Légendaire','Peintre du Panthéon','Premier échange','Première fusion','Cent cartes','Galerie garnie','20 packs ouverts'];
+function navUpd(){const m=SEC.find(x=>x.k=='me');if(m)m.t=FBON?['prof','fr','rank','cab'].concat(isMod()?['mod']:[]):['prof','cab']}
+/* fiche publique complète (lue quand on visite un joueur) */
+function pubFull(){
+ const P=S.prof||{},o=own2(),okv=v=>v!=null&&q(v)?v:null,L=plv(),img=P.av=='p'&&typeof P.img=='string'&&P.img.length<45000?P.img:'';
+ return{n:pname().slice(0,20),ti:PTI[P.ti]&&PTI[P.ti][1]()?PTI[P.ti][0]:PTI[0][0],lv:L.l,lp:Math.round(L.p*100),pw:tpw(),c:o.length,pa:o.filter(a=>a.k=='a').length,wk:o.filter(a=>a.k=='w').length,
+  col:+P.col||0,av:img?'p':P.av=='e'?'e':'m',im:img,ic:+P.ic||0,fr:PFR[P.fr]&&PFR[P.fr][1]()?+P.fr||0:0,bn:+P.bn||0,
+  vl:String(P.ville||'').slice(0,28),mv:String(P.mv||'').slice(0,40),bio:String(P.bio||'').slice(0,140),
+  fp:P.fp!==''&&q(+P.fp)?+P.fp:-1,fw:P.fw!==''&&q(+P.fw)?+P.fw:-1,vit:(P.vit||[null,null,null]).slice(0,3).map(okv),
+  gal:S.gal.slice(0,12).map(okv),gf:S.fr||'',gl:S.lt||'',gw:+S.wall||0,gd:Object.keys(S.ow||{}).filter(k=>S.ow[k]).slice(0,16),
+  op:S.opened||0,tr:S.trades||0,fu:S.fus||0,bd:BADGES().reduce((m,b,k)=>m|(b?1<<k:0),0),cl:b36(Object.keys(S.coll).filter(k=>S.coll[k]>0))};
+}
+let LASTPUB='';
+function pubFlush(){
+ if(!FBON||!FBU||!ACC.cur||FBDEL)return;
+ try{const p=pubFull(),k=JSON.stringify(p);if(k!==LASTPUB){LASTPUB=k;p.t=ts();FS.collection('pub').doc(FBU.uid).set(p).catch(()=>{LASTPUB=''})}}catch(e){}
+}
+/* ---------- écouteurs ---------- */
+function socLive(){
+ const me=FBU.uid,L=(q,f)=>UNS.push(q.onSnapshot(f,()=>{}));
+ L(FS.collection('links').where('u','array-contains',me),s=>{LKS=s.docs.map(x=>Object.assign(x.data(),{id:x.id}));socLabels();if(['fr','pl','salon','trd','prof'].includes(S.tab))render()});
+ L(FS.collection('trades').where('f','==',me),s=>{TRF={};s.docs.forEach(x=>{TRF[x.id]=Object.assign(x.data(),{id:x.id})});TRF1=1;trSettle();socLabels();if(S.tab=='salon')render()});
+ L(FS.collection('trades').where('t','==',me),s=>{TRT={};s.docs.forEach(x=>{TRT[x.id]=Object.assign(x.data(),{id:x.id})});socLabels();if(S.tab=='salon')render()});
+ L(FS.collection('mail').where('to','==',me),s=>mailApply(s.docs.map(x=>Object.assign(x.data(),{id:x.id}))));
+ L(FS.collection('bans').doc(me),d=>{const b=d.exists?d.data():null;if(!!b!=!!BAN){BAN=b;render()}else BAN=b});
+ L(FS.collection('config').doc('news'),d=>{NEWS=d.exists?d.data():null;annPaint()});
+ FS.collection('roles').doc(me).get().then(d=>{ROLE=d.exists?d.data().r||'':'';navUpd();if(ROLE)render()}).catch(()=>{});
+}
+function socReset(){ROLE='';LKS=[];TRF={};TRT={};TRF1=0;PLV=null;TRD=null;FRQ=null;NEWS=null;BAN=null;MODL=null;LASTPUB='';navUpd();SUBL.fr='Amis';SUBL.salon='Échanges';for(const k in NDOT)delete NDOT[k]}
+const lkOther=l=>l.u[0]==ME?{id:l.u[1],n:l.nb}:{id:l.u[0],n:l.na};
+const lkWith=id=>LKS.find(l=>l.u.includes(id));
+const friends=()=>LKS.filter(l=>l.ok).map(lkOther).sort((a,b)=>a.n.localeCompare(b.n,'fr'));
+function socLabels(){
+ const fi=LKS.filter(l=>!l.ok&&l.by!=ME).length,ti=Object.values(TRT).filter(t=>t.st=='open').length;
+ SUBL.fr='Amis'+(fi?' ('+fi+')':'');SUBL.salon='Échanges'+(ti?' ('+ti+')':'');
+ NDOT.me=fi>0;NDOT.mkt=ti>0;
+ document.querySelectorAll('nav [data-k]').forEach(b=>b.classList.toggle('dot',!!NDOT[b.dataset.k]));
+}
+/* ---------- annonces et messages de la modération ---------- */
+function annHTML(){
+ if(!FBON||!FBU)return'';let h='';
+ const seen=(()=>{try{return+localStorage.getItem('pantheon.news')||0}catch(e){return 0}})(),nt=NEWS&&NEWS.t&&NEWS.t.toMillis?NEWS.t.toMillis():+(NEWS&&NEWS.t)||0;
+ if(NEWS&&NEWS.m&&nt!=seen)h+=`<div class="ann" role="status"><b>Annonce</b><p>${esc(String(NEWS.m).slice(0,280))}</p><button class="lk" data-a="annx" data-v="${nt}" aria-label="Masquer l’annonce">×</button></div>`;
+ const ib=(S.inbox||[]).filter(m=>!m.r);
+ if(ib.length){const m=ib[ib.length-1];h+=`<div class="ann msg" role="status"><b>Message de la modération</b><p>${esc(m.m)}</p><button class="lk" data-a="inbx" aria-label="Marquer comme lu">×</button></div>`}
+ return h;
+}
+function annPaint(){const m=document.querySelector('main.vw');if(!m)return;m.querySelectorAll(':scope>.ann').forEach(e=>e.remove());m.insertAdjacentHTML('afterbegin',annHTML())}
+function mailApply(L){
+ let ch=0;const done=[];
+ L.forEach(m=>{
+  const k='m'+m.id;done.push(m.id);if(S.d2[k])return;S.d2[k]=1;ch=1;
+  if(m.k=='gift'){
+   const d=Math.max(0,Math.min(1e6,Math.floor(+m.d||0))),pk=Math.max(0,Math.min(50,Math.floor(+m.pk||0))),cs=(Array.isArray(m.c)?m.c:[]).filter(okCard).slice(0,20);
+   S.$+=d;S.packs=Math.min(99,S.packs+pk);cs.forEach(i=>add(i));
+   const t=[d?fmt(d)+' Dollart':'',pk?pk+' pack'+(pk>1?'s':''):'',...cs.map(i=>A[i].n)].filter(Boolean).join(', ');
+   toast('Cadeau de la modération : '+(t||'—'));if(m.m)(S.inbox=S.inbox||[]).push({m:String(m.m).slice(0,200),t:Date.now()});
+  }else if(m.k=='rename'){
+   const n=String(m.n||'').trim().slice(0,20);if(n)S.prof.n=n;if(m.c){S.prof.bio='';S.prof.ville=''}
+   (S.inbox=S.inbox||[]).push({m:'Votre profil a été modifié par la modération'+(m.m?' : '+String(m.m).slice(0,160):'.'),t:Date.now()});
+  }else if(m.k=='msg')(S.inbox=S.inbox||[]).push({m:String(m.m||'').slice(0,200),t:Date.now()});
+ });
+ if(S.inbox&&S.inbox.length>10)S.inbox=S.inbox.slice(-10);
+ if(ch){commit();annPaint()}
+ if(done.length)cloudFlush().then(()=>done.forEach(id=>FS.collection('mail').doc(id).delete().catch(()=>{}))).catch(()=>{});
+}
+/* ---------- fiche d’un autre joueur ---------- */
+function openPlayer(id,back){
+ if(!FBON||!FBU||!id)return;if(id==ME){S.tab='prof';render();return}
+ PLV={id,d:null,st:'load',back:back||S.tab};S.tab='pl';render();try{window.scrollTo({top:0})}catch(e){}
+ Promise.all([FS.collection('pub').doc(id).get(),FS.collection('profiles').doc(id).get()]).then(([a,b])=>{
+  if(!PLV||PLV.id!=id)return;const d=Object.assign({},b.exists?b.data():{},a.exists?a.data():{});
+  PLV.d=a.exists||b.exists?d:null;PLV.st=PLV.d?'ok':'none';if(S.tab=='pl')render();
+ }).catch(()=>{if(PLV&&PLV.id==id){PLV.st='err';if(S.tab=='pl')render()}});
+ if(isMod())Promise.all([FS.collection('bans').doc(id).get(),FS.collection('roles').doc(id).get()]).then(([b,r])=>{if(PLV&&PLV.id==id){PLV.ban=b.exists?b.data():null;PLV.role=r.exists?r.data().r:'';if(S.tab=='pl')render()}}).catch(()=>{});
+}
+const IMOK=s=>typeof s=='string'&&s.length<45000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+function pavOf(D){
+ const c=PCOL[D.col]||PCOL[0],fr=PFR[D.fr]?Math.max(0,D.fr|0):0,w=String(D.n||'?').split(/\s+/).filter(Boolean);
+ const i=D.av=='p'&&IMOK(D.im)?`<img src="${D.im}" alt="">`:D.av=='e'?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${(PIC[D.ic]||PIC[0])[1]}</svg>`:`<b>${esc(((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase())}</b>`;
+ return`<div class="pav fr${fr}" style="--a1:${c[0]};--a2:${c[1]}">${i}</div>`;
+}
+function pcardOf(D){
+ const n=x=>Math.max(0,Math.floor(+x||0)),bn=PBN[D.bn]||PBN[0],fp=okCard(D.fp)?A[D.fp]:null,fw=okCard(D.fw)?A[D.fw]:null;
+ const vit=(Array.isArray(D.vit)?D.vit:[]).filter(okCard).map(v=>`<div class="c" data-a="insp" data-i="${v}">${face(A[v],0)}</div>`).join('')||'<p class="mu" style="grid-column:1/-1;margin:0">Vitrine vide.</p>';
+ return`<div class="pcard${D.bn==7||D.bn==4?' lt':''}" style="--bn:${bn[1]}"><div class="pbn"></div><div class="phd">${pavOf(D)}<div class="pid"><h2>${esc(String(D.n||'Collectionneur').slice(0,20))}</h2><span class="ptit">${esc(String(D.ti||'Amateur d’art').slice(0,40))}</span><small>${[D.vl&&esc(String(D.vl).slice(0,28)),D.mv&&esc(String(D.mv).slice(0,40))].filter(Boolean).join(' · ')||'Collectionneur PANTHÉON'}</small></div><div class="plv"><b>${n(D.lv)||1}</b><small>niveau</small></div></div><i class="pbar"><u style="width:${Math.min(100,n(D.lp))}%"></u></i>${D.bio?`<p class="pbio">« ${esc(String(D.bio).slice(0,140))} »</p>`:''}${fp||fw?`<div class="pfav">${fp?`<span><small>Peintre favori</small><b>${fp.n}</b></span>`:''}${fw?`<span><small>Œuvre favorite</small><b>${fw.n}</b></span>`:''}</div>`:''}<div class="pvit">${vit}</div><div class="pst">${[[n(D.c),'cartes'],[n(D.pa),'peintres'],[n(D.wk),'œuvres'],[fmt(n(D.pw)),'puissance'],[n(D.op),'packs ouverts'],[n(D.tr),'échanges'],[n(D.fu),'fusions']].map(x=>`<span><b>${x[0]}</b><small>${x[1]}</small></span>`).join('')}</div><div class="pbd">${BADGEN.map((b,k)=>{const on=(n(D.bd)>>k)&1;return`<span class="${on?'on':''}">${on?'★':'☆'} ${b}</span>`}).join('')}</div></div>`;
+}
+function vPlayer(){
+ const P=PLV,back=`<div class="bt" style="justify-content:flex-start;margin:0 0 12px"><button data-a="plb">← Retour</button></div>`;
+ if(!P)return back+'<p class="mu">Aucun joueur sélectionné.</p>';
+ if(P.st=='load')return back+'<div class="au-load"><i></i><p>Ouverture de la fiche…</p></div>';
+ if(P.st!='ok')return back+`<p class="mu">${P.st=='err'?'Fiche indisponible pour l’instant.':'Ce joueur n’a pas encore de fiche publique.'}</p>`;
+ const D=P.d,l=lkWith(P.id),gal=(Array.isArray(D.gal)?D.gal:[]).filter(okW),nm=esc(String(D.n||'ce joueur').slice(0,20));
+ let fa;
+ if(!l)fa=`<button class="pri" data-a="fra" data-id="${esc(P.id)}" data-n="${esc(String(D.n||'').slice(0,20))}">Ajouter en ami</button>`;
+ else if(l.ok)fa=`<button class="pri" data-a="trn" data-id="${esc(P.id)}">Proposer un échange</button><button data-a="frd" data-id="${esc(l.id)}" data-q="1">Retirer des amis</button>`;
+ else if(l.by==ME)fa=`<button disabled>Demande envoyée</button><button data-a="frd" data-id="${esc(l.id)}">Annuler la demande</button>`;
+ else fa=`<button class="pri" data-a="fro" data-id="${esc(l.id)}">Accepter la demande</button><button data-a="frd" data-id="${esc(l.id)}">Refuser</button>`;
+ const gw=gal.length?`<h3>Sa galerie</h3><p class="mu">${gal.length} œuvre${gal.length>1?'s':''} accrochée${gal.length>1?'s':''}.</p><div class="g">${gal.map(i=>`<div class="c" data-a="insp" data-i="${i}">${face(A[i],0)}</div>`).join('')}</div>`:'<h3>Sa galerie</h3><p class="mu">Aucune œuvre accrochée pour l’instant.</p>';
+ return`${back}${pcardOf(D)}<div class="bt" style="justify-content:flex-start;margin:12px 0 4px">${gal.length?'<button data-a="plg">Visiter sa galerie 3D</button>':''}${fa}</div>${gw}${isMod()?modPlayer(P):''}`;
+}
+/* ---------- amis ---------- */
+function vFriends(){
+ const inc=LKS.filter(l=>!l.ok&&l.by!=ME),out=LKS.filter(l=>!l.ok&&l.by==ME),fr=friends();
+ const row=(o,btn)=>`<div class="rk fl2"><span class="rki" data-a="plo" data-id="${esc(o.id)}"><b>${esc(o.n||'Collectionneur')}</b><small>${o.s||'Voir la fiche'}</small></span><span class="bt" style="margin:0;gap:6px">${btn}</span></div>`;
+ const res=FRQ==null?'':FRQ=='load'?'<p class="mu">Recherche…</p>':FRQ.length?FRQ.map(p=>{const l=lkWith(p.id);return row({id:p.id,n:p.n,s:esc(p.ti||'')+' · niveau '+(p.lv|0)},l?`<button disabled>${l.ok?'Ami':'En attente'}</button>`:`<button data-a="fra" data-id="${esc(p.id)}" data-n="${esc(p.n||'')}">Ajouter</button>`)}).join(''):'<p class="mu">Aucun joueur trouvé avec ce pseudo.</p>';
+ return`<h3>Trouver un joueur</h3><form id="frs" class="frs" autocomplete="off"><input name="q" maxlength="20" placeholder="Début du pseudo" aria-label="Pseudo"><button class="pri" type="submit">Chercher</button></form><div class="rkl">${res}</div>
+${inc.length?`<h3>Demandes reçues</h3><div class="rkl">${inc.map(l=>row(lkOther(l),`<button class="pri" data-a="fro" data-id="${esc(l.id)}">Accepter</button><button data-a="frd" data-id="${esc(l.id)}">Refuser</button>`)).join('')}</div>`:''}
+<h3>Mes amis</h3>${fr.length?`<div class="rkl">${fr.map(o=>row(o,`<button data-a="trn" data-id="${esc(o.id)}">Échanger</button>`)).join('')}</div>`:'<p class="mu">Pas encore d’amis : cherchez un pseudo ci-dessus ou ouvrez une fiche depuis le classement.</p>'}
+${out.length?`<h3>Demandes envoyées</h3><div class="rkl">${out.map(l=>row(lkOther(l),`<button data-a="frd" data-id="${esc(l.id)}">Annuler</button>`)).join('')}</div>`:''}`;
+}
+async function frAdd(id,n){
+ if(!FBU||!id||id==ME)return;const ex=lkWith(id);if(ex){if(!ex.ok&&ex.by!=ME)return frOk(ex.id);return}
+ const u=[ME,id].sort(),nm=String(n||'').slice(0,20),me=pname().slice(0,20);
+ try{await FS.collection('links').doc(u[0]+'_'+u[1]).set({u,by:ME,ok:false,na:u[0]==ME?me:nm,nb:u[0]==ME?nm:me,t:ts()});toast('Demande d’ami envoyée à '+(nm||'ce joueur'))}
+ catch(e){toast(e&&e.code=='permission-denied'?'Demande impossible (une demande existe peut-être déjà).':'Demande impossible pour l’instant')}
+}
+function frOk(id){FS.collection('links').doc(id).update({ok:true}).then(()=>toast('Vous êtes maintenant amis')).catch(()=>toast('Action impossible pour l’instant'))}
+function frDel(id){FS.collection('links').doc(id).delete().catch(()=>toast('Action impossible pour l’instant'))}
+function frSearch(v){
+ const s=String(v||'').trim().toLowerCase().slice(0,20);if(!s){FRQ=null;render();return}
+ FRQ='load';render();
+ FS.collection('profiles').orderBy('nl').startAt(s).endAt(s+'').limit(15).get().then(r=>{FRQ=r.docs.filter(d=>d.id!=ME).map(d=>Object.assign({id:d.id},d.data()));render()}).catch(()=>{FRQ=[];render()});
+}
+/* ---------- échanges entre amis ---------- */
+function trOpen(id){
+ const o=friends().find(f=>f.id==id);if(!o){toast('Vous devez être amis pour échanger');return}
+ TRD={to:id,tn:o.n,cl:null,g:[],w:[],gd:0,wd:0,back:S.tab};S.tab='trd';render();try{window.scrollTo({top:0})}catch(e){}
+ FS.collection('pub').doc(id).get().then(d=>{if(TRD&&TRD.to==id){TRD.cl=d.exists?unb36(d.data().cl):[];if(S.tab=='trd')render()}}).catch(()=>{if(TRD&&TRD.to==id){TRD.cl=[];render()}});
+}
+const byR=(x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr');
+const trChips=(ids,act,sel,mark)=>ids.map(i=>A[i]).sort(byR).map(a=>`<button class="ch r${a.r}${sel.includes(a.i)?' on':''}" data-a="${act}" data-i="${a.i}" data-nm="${esc(a.n.toLowerCase())}">${a.n}${mark?mark(a):''}</button>`).join('');
+function vTrade(){
+ const T=TRD,back=`<div class="bt" style="justify-content:flex-start;margin:0 0 12px"><button data-a="trb">← Retour</button></div>`;
+ if(!T)return back;
+ const mine=own2().map(a=>a.i),th=T.cl||[];
+ const box=(title,act,ids,sel,mark,dk,empty)=>`<div class="tdc"><h4>${title}</h4><div class="tdsel">${sel.length?sel.map(i=>`<button class="ch r${A[i].r} on" data-a="${act}" data-i="${i}">${A[i].n} ×</button>`).join(''):'<span class="mu">Rien pour l’instant.</span>'}</div><label class="tdd">Dollart<input type="number" min="0" max="1000000" step="10" inputmode="numeric" data-td="${dk}" value="${T[dk]||''}" placeholder="0"></label><input class="tdf" placeholder="Filtrer…" data-tf="${act}" aria-label="Filtrer"><div class="chs tdl" id="tl_${act}">${ids.length?trChips(ids,act,sel,mark):`<p class="mu">${empty}</p>`}</div></div>`;
+ const ok=(T.g.length||T.w.length||T.gd||T.wd)&&T.gd<=S.$;
+ return`${back}<h3>Échange avec ${esc(T.tn)}</h3><p class="mu">Jusqu’à 10 cartes de chaque côté. Vos cartes et vos Dollart sont mis de côté jusqu’à la réponse ; s’il refuse, tout vous revient.</p>
+${box('Vous donnez','tdg',mine,T.g,a=>q(a.i)>1?` <small>×${q(a.i)}</small>`:'','gd','Aucune carte dans votre collection.')}
+${box('Vous demandez','tdw',th,T.w,a=>q(a.i)?'':' <small class="nw2">manquante</small>','wd',T.cl==null?'Chargement de sa collection…':'Sa collection est vide.')}
+<div class="bt" style="justify-content:flex-start"><button class="pri" data-a="trs"${ok?'':' disabled'}>Envoyer la proposition</button></div>`;
+}
+async function trSend(){
+ const T=TRD;if(!T||!FBU)return;T.gd=Math.max(0,Math.floor(+T.gd||0));T.wd=Math.max(0,Math.floor(+T.wd||0));
+ if(!T.g.length&&!T.w.length&&!T.gd&&!T.wd)return;
+ for(const i of T.g)if(q(i)<1){toast('Vous ne possédez plus '+A[i].n);return}
+ if(S.$<T.gd){toast('Dollarts insuffisants');return}
+ const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={f:ME,t:T.to,fn:pname().slice(0,20),tn:String(T.tn).slice(0,20),g:T.g.slice(0,10),w:T.w.slice(0,10),gd:T.gd,wd:T.wd,st:'open'};
+ rm(d.g);S.$-=d.gd;(S.tx=S.tx||{})[id]={g:d.g,gd:d.gd};commit();
+ try{await cloudFlush();await FS.collection('trades').doc(id).set(d);toast('Proposition envoyée à '+d.tn);TRD=null;S.tab='salon';render()}
+ catch(e){d.g.forEach(i=>add(i));S.$+=d.gd;delete S.tx[id];commit();toast(e&&e.code=='permission-denied'?'Échange refusé : vous devez être amis.':'Envoi impossible pour l’instant')}
+}
+async function trAcc(id){
+ const d=TRT[id];if(!d||d.st!='open')return;
+ const w=(d.w||[]).filter(okCard),g=(d.g||[]).filter(okCard),need={};w.forEach(i=>need[i]=(need[i]||0)+1);
+ for(const i in need)if(q(+i)<need[i]){toast('Il vous manque '+A[i].n);return}
+ if(S.$<(d.wd|0)){toast('Dollarts insuffisants');return}
+ try{await FS.runTransaction(async tx=>{const r=FS.collection('trades').doc(id),x=await tx.get(r);if(!x.exists||x.data().st!='open')throw new Error('gone');tx.update(r,{st:'acc'})})}
+ catch(e){toast(e&&e.message=='gone'?'Cette proposition n’est plus disponible':'Échange impossible pour l’instant');return}
+ if(S.d2[id])return;S.d2[id]=1;rm(w);S.$-=d.wd|0;g.forEach(i=>add(i));S.$+=d.gd|0;S.trades++;commit();cloudFlush();toast('Échange conclu avec '+(d.fn||'votre ami'));
+}
+function trDec(id){FS.collection('trades').doc(id).update({st:'dec'}).then(()=>toast('Proposition refusée')).catch(()=>toast('Action impossible pour l’instant'))}
+async function trCancel(id){
+ const r=FS.collection('trades').doc(id);
+ try{await FS.runTransaction(async tx=>{const x=await tx.get(r);if(x.exists&&x.data().st!='open')throw new Error('late');if(x.exists)tx.delete(r)})}
+ catch(e){toast(e&&e.message=='late'?'Votre ami a déjà répondu':'Action impossible pour l’instant');return}
+ trRefund(id);toast('Proposition annulée');
+}
+function trRefund(id){const x=S.tx&&S.tx[id];if(!x)return;(x.g||[]).filter(okCard).forEach(i=>add(i));S.$+=x.gd|0;delete S.tx[id];commit()}
+/* l’auteur de la proposition règle l’échange quand son ami a répondu */
+function trSettle(){
+ S.tx=S.tx||{};
+ Object.values(TRF).forEach(d=>{
+  if(d.st=='open')return;const r=FS.collection('trades').doc(d.id);
+  if(S.tx[d.id]){
+   if(d.st=='acc'){(d.w||[]).filter(okCard).forEach(i=>add(i));S.$+=d.wd|0;S.trades++;delete S.tx[d.id];commit();toast((d.tn||'Votre ami')+' a accepté votre échange')}
+   else{trRefund(d.id);toast((d.tn||'Votre ami')+' a refusé votre échange : tout vous est rendu')}
+  }
+  cloudFlush().then(()=>r.delete()).catch(()=>{});
+ });
+ if(TRF1&&Date.now()-TXCK>2e4){TXCK=Date.now();Object.keys(S.tx).forEach(id=>{if(TRF[id])return;FS.collection('trades').doc(id).get().then(x=>{if(!x.exists&&S.tx[id])trRefund(id)}).catch(()=>{})})}
+}
+function vTrades(){
+ const inc=Object.values(TRT).filter(t=>t.st=='open'),out=Object.values(TRF).filter(t=>t.st=='open'),fr=friends();
+ const L=ids=>(ids||[]).filter(okCard).map(i=>`<b>${A[i].n}</b> <em class="r${A[i].r}">${lvTag(A[i])}</em>`).join(' + ');
+ const side=(c,d)=>[L(c),d?`<b>${fmt(d|0)} Dollart</b>`:''].filter(Boolean).join(' + ')||'rien';
+ const can=t=>(t.w||[]).filter(okCard).every(i=>q(i)>=(t.w||[]).filter(x=>x==i).length)&&S.$>=(t.wd|0);
+ return`<h3>Échanges entre amis</h3>${inc.length?inc.map(t=>`<div class="of"><div><span class="mu">De ${esc(t.fn||'un ami')}</span><br>Vous recevez : ${side(t.g,t.gd)}<br>En échange de : ${side(t.w,t.wd)}</div><span><button class="pri" data-a="tra" data-id="${esc(t.id)}"${can(t)?'':' disabled title="Il vous manque des cartes ou des Dollart"'}>Accepter</button> <button data-a="trx" data-id="${esc(t.id)}">Refuser</button></span></div>`).join(''):'<p class="mu">Aucune proposition reçue.</p>'}
+${out.length?`<h4>En attente de réponse</h4>${out.map(t=>`<div class="of"><div><span class="mu">À ${esc(t.tn||'un ami')}</span><br>Vous donnez : ${side(t.g,t.gd)}<br>Vous demandez : ${side(t.w,t.wd)}</div><button data-a="trc" data-id="${esc(t.id)}">Annuler</button></div>`).join('')}`:''}
+<div class="bt" style="justify-content:flex-start">${fr.length?fr.slice(0,8).map(o=>`<button data-a="trn" data-id="${esc(o.id)}">Échanger avec ${esc(o.n)}</button>`).join(''):'<button data-a="tab" data-v="fr">Ajouter des amis pour échanger</button>'}</div>`;
+}
+/* ---------- visite d’une galerie ---------- */
+function visitGal(){
+ const D=PLV&&PLV.d;if(!D)return;
+ G3V={gal:(Array.isArray(D.gal)?D.gal:[]).map(g=>okW(g)?g:null),fr:['f1','f2'].includes(D.gf)?D.gf:'',lt:['l1','l2'].includes(D.gl)?D.gl:'',wall:[0,1,2].includes(D.gw)?D.gw:0,ow:Object.fromEntries((Array.isArray(D.gd)?D.gd:[]).filter(k=>typeof k=='string'&&k.length<4).map(k=>[k,1])),n:String(D.n||'').slice(0,20)};
+ if(!G3V.gal.length)G3V.gal=[null,null,null,null,null,null];
+ open3d(false);if(!G3)G3V=null;
+}
+/* ---------- modération ---------- */
+async function modClaim(){
+ if(!FBU)return;
+ try{await FBU.reload();await FBU.getIdToken(true)}catch(e){}
+ try{const d=await FS.collection('roles').doc(FBU.uid).get();if(d.exists){ROLE=d.data().r||'';navUpd();toast('Accès modération actif');render();return}}catch(e){}
+ if(!FBU.emailVerified){toast('Vérifiez d’abord votre adresse e-mail (lien reçu à l’inscription), puis réessayez.');return}
+ try{await FS.collection('roles').doc(FBU.uid).set({r:'owner',n:pname().slice(0,20),t:ts()});ROLE='owner';navUpd();toast('Vous êtes propriétaire du jeu : l’onglet Modération est ouvert');S.tab='mod';render()}
+ catch(e){toast('Aucun droit de modération sur ce compte.')}
+}
+function modLoad(){
+ MODL={st:'load'};
+ Promise.all([FS.collection('roles').get(),FS.collection('bans').limit(50).get()]).then(([r,b])=>{MODL={st:'ok',roles:r.docs.map(d=>Object.assign({id:d.id},d.data())),bans:b.docs.map(d=>Object.assign({id:d.id},d.data()))};if(S.tab=='mod')render()}).catch(()=>{MODL={st:'err'};if(S.tab=='mod')render()});
+}
+function vMod(){
+ if(!isMod())return'<p class="mu">Réservé aux modérateurs.</p>';
+ if(!MODL)modLoad();
+ const lots=AU.filter(a=>a.st=='open');
+ const list=MODL&&MODL.st=='ok'?MODL:null;
+ return`<h3>Modération</h3><p class="mu">Vous êtes ${ROLE=='owner'?'<b>propriétaire</b> du jeu : vous pouvez aussi nommer des modérateurs':'<b>modérateur</b>'}. Ouvrez la fiche d’un joueur pour lui envoyer un cadeau, un message, le renommer ou le suspendre.</p>
+<div class="pf"><h4>Annonce à tous les joueurs</h4><form id="mnews" class="w2" style="display:grid;gap:10px"><textarea name="m" maxlength="280" rows="3" placeholder="Ex. : Double Dollart ce week-end !">${esc(NEWS&&NEWS.m||'')}</textarea><div class="bt" style="justify-content:flex-start;margin:0"><button class="pri" type="submit">Publier</button>${NEWS&&NEWS.m?'<button type="button" data-a="mnx">Retirer l’annonce</button>':''}</div></form></div>
+<div class="pf"><h4>Trouver un joueur</h4><form id="frs" class="frs w2" autocomplete="off"><input name="q" maxlength="20" placeholder="Début du pseudo"><button class="pri" type="submit">Chercher</button></form><div class="rkl w2">${FRQ&&FRQ!='load'?FRQ.map(p=>`<div class="rk fl2"><span class="rki" data-a="plo" data-id="${esc(p.id)}"><b>${esc(p.n||'')}</b><small>niveau ${p.lv|0} · ${p.c|0} cartes</small></span><button data-a="plo" data-id="${esc(p.id)}">Gérer</button></div>`).join('')||'<p class="mu">Aucun joueur trouvé.</p>':''}</div></div>
+<div class="pf"><h4>Salle des ventes</h4>${lots.length?`<div class="w2">${lots.map(a=>`<div class="of"><div><b>${A[a.w].n}</b><br><small>lot de ${esc(a.sn||'?')} · ${a.p} Dollart · ${esc(who(a))}</small></div><button data-a="mcan" data-id="${esc(a.id)}">Retirer le lot</button></div>`).join('')}</div>`:'<p class="mu w2" style="margin:0">Aucun lot en cours.</p>'}</div>
+<div class="pf"><h4>Équipe de modération</h4>${list?`<div class="w2">${list.roles.map(r=>`<div class="of"><div><b>${esc(r.n||r.id)}</b> <small>${r.r=='owner'?'propriétaire':'modérateur'}</small></div>${ROLE=='owner'&&r.r!='owner'?`<button data-a="mrx" data-id="${esc(r.id)}">Retirer</button>`:''}</div>`).join('')}</div>`:'<p class="mu w2" style="margin:0">Chargement…</p>'}</div>
+<div class="pf"><h4>Joueurs suspendus</h4>${list?list.bans.length?`<div class="w2">${list.bans.map(b=>`<div class="of"><div><b>${esc(b.n||b.id)}</b><br><small>${esc(b.m||'sans motif')}</small></div><button data-a="mbx" data-id="${esc(b.id)}">Lever</button></div>`).join('')}</div>`:'<p class="mu w2" style="margin:0">Aucun.</p>':'<p class="mu w2" style="margin:0">Chargement…</p>'}<div class="bt w2" style="justify-content:flex-start;margin:0"><button data-a="mrl">Actualiser</button></div></div>`;
+}
+function modPlayer(P){
+ const nm=esc(String(P.d&&P.d.n||'').slice(0,20)),own=ROLE=='owner',isM=P.role=='mod',isO=P.role=='owner';
+ return`<h3>Modération</h3>
+<div class="pf"><h4>Cadeau</h4><form id="mgift" class="w2 mfm" data-id="${esc(P.id)}"><label>Dollart<input name="d" type="number" min="0" max="1000000" inputmode="numeric" placeholder="0"></label><label>Packs<input name="pk" type="number" min="0" max="50" inputmode="numeric" placeholder="0"></label><label class="w2">Carte (nom exact)<input name="c" list="mcards" placeholder="Ex. : La Joconde" autocomplete="off"></label><datalist id="mcards">${A.map(a=>`<option value="${esc(a.n)}">`).join('')}</datalist><label class="w2">Mot joint (facultatif)<input name="m" maxlength="200"></label><div class="bt w2" style="justify-content:flex-start;margin:0"><button class="pri" type="submit">Envoyer le cadeau</button></div></form></div>
+<div class="pf"><h4>Message privé</h4><form id="mmsg" class="w2 mfm" data-id="${esc(P.id)}"><label class="w2">Message<input name="m" maxlength="200" required></label><div class="bt w2" style="justify-content:flex-start;margin:0"><button type="submit">Envoyer</button></div></form></div>
+<div class="pf"><h4>Renommer</h4><form id="mren" class="w2 mfm" data-id="${esc(P.id)}"><label class="w2">Nouveau pseudo<input name="n" maxlength="20" value="${nm}"></label><label class="au-ck w2"><input type="checkbox" name="c"><span>Effacer aussi la bio et la ville</span></label><div class="bt w2" style="justify-content:flex-start;margin:0"><button type="submit">Renommer</button></div></form></div>
+<div class="pf"><h4>Suspension</h4>${isO||isM?'<p class="mu w2" style="margin:0">Un membre de l’équipe ne peut pas être suspendu.</p>':P.ban?`<p class="w2" style="margin:0">Suspendu : ${esc(P.ban.m||'sans motif')}</p><div class="bt w2" style="justify-content:flex-start;margin:0"><button data-a="mbx" data-id="${esc(P.id)}">Lever la suspension</button></div>`:`<form id="mban" class="w2 mfm" data-id="${esc(P.id)}"><label class="w2">Motif<input name="m" maxlength="120" placeholder="Ex. : pseudo insultant"></label><div class="bt w2" style="justify-content:flex-start;margin:0"><button class="au-danger pri" type="submit">Suspendre le compte</button></div></form>`}</div>
+${own&&!isO?`<div class="pf"><h4>Rôle</h4><div class="bt w2" style="justify-content:flex-start;margin:0">${isM?`<button data-a="mrx" data-id="${esc(P.id)}">Retirer le rôle de modérateur</button>`:`<button data-a="mrm" data-id="${esc(P.id)}">Nommer modérateur</button>`}</div></div>`:''}`;
+}
+function mailSend(to,o,ok){FS.collection('mail').add(Object.assign({to,from:ME,fn:pname().slice(0,20),t:ts()},o)).then(()=>toast(ok)).catch(()=>toast('Envoi impossible (droits de modération ?)'))}
+document.addEventListener('submit',e=>{
+ const f=e.target;if(!['frs','mnews','mgift','mmsg','mren','mban'].includes(f.id))return;e.preventDefault();
+ const v=n=>(f.elements[n]&&f.elements[n].value||'').trim(),id=f.dataset.id;
+ if(f.id=='frs')return frSearch(v('q'));
+ if(!isMod())return;
+ if(f.id=='mnews'){const m=v('m').slice(0,280);FS.collection('config').doc('news').set({m,n:pname().slice(0,20),t:ts()}).then(()=>{try{localStorage.removeItem('pantheon.news')}catch(_){}toast(m?'Annonce publiée':'Annonce retirée')}).catch(()=>toast('Publication impossible'));return}
+ if(f.id=='mgift'){
+  const d=Math.max(0,Math.min(1e6,Math.floor(+v('d')||0))),pk=Math.max(0,Math.min(50,Math.floor(+v('pk')||0))),cn=v('c').toLowerCase(),c=cn?A.find(a=>a.n.toLowerCase()==cn):null;
+  if(cn&&!c){toast('Carte introuvable : choisissez un nom dans la liste');return}
+  if(!d&&!pk&&!c){toast('Indiquez des Dollart, des packs ou une carte');return}
+  mailSend(id,{k:'gift',d,pk,c:c?[c.i]:[],m:v('m').slice(0,200)},'Cadeau envoyé');f.reset();return;
+ }
+ if(f.id=='mmsg'){if(!v('m'))return;mailSend(id,{k:'msg',m:v('m').slice(0,200)},'Message envoyé');f.reset();return}
+ if(f.id=='mren'){const n=v('n').slice(0,20);if(n.length<2){toast('Pseudo trop court');return}mailSend(id,{k:'rename',n,c:!!(f.elements.c&&f.elements.c.checked),m:''},'Renommage envoyé : appliqué à la prochaine connexion du joueur');return}
+ if(f.id=='mban'){FS.collection('bans').doc(id).set({m:v('m').slice(0,120),by:ME,n:String(PLV&&PLV.d&&PLV.d.n||'').slice(0,20),t:ts()}).then(()=>{if(PLV&&PLV.id==id){PLV.ban={m:v('m')};render()}MODL=null;toast('Compte suspendu')}).catch(()=>toast('Suspension impossible'))}
+});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');if(!t||!FBON)return;const a=t.dataset.a,id=t.dataset.id;
+ if(a=='plo'){openPlayer(id);return}
+ if(a=='plb'){S.tab=PLV&&PLV.back&&PLV.back!='pl'?PLV.back:'rank';PLV=null;render();return}
+ if(a=='plg'){visitGal();return}
+ if(a=='fra'){frAdd(id,t.dataset.n);return}
+ if(a=='fro'){frOk(id);return}
+ if(a=='frd'){if(t.dataset.q&&!confirmTwice(t))return;frDel(id);return}
+ if(a=='trn'){trOpen(id);return}
+ if(a=='trb'){S.tab=TRD&&TRD.back&&TRD.back!='trd'?TRD.back:'salon';TRD=null;render();return}
+ if(a=='tdg'||a=='tdw'){if(!TRD)return;const k=a=='tdg'?'g':'w',i=+t.dataset.i,L=TRD[k],j=L.indexOf(i);if(j>=0)L.splice(j,1);else if(L.length<10){if(k=='g'&&L.filter(x=>x==i).length>=q(i))return;L.push(i)}else toast('10 cartes au plus');const sy=scrollY;render();try{window.scrollTo({top:sy})}catch(_){}return}
+ if(a=='trs'){trSend();return}
+ if(a=='tra'){trAcc(id);return}
+ if(a=='trx'){trDec(id);return}
+ if(a=='trc'){trCancel(id);return}
+ if(a=='annx'){try{localStorage.setItem('pantheon.news',t.dataset.v)}catch(_){}annPaint();return}
+ if(a=='inbx'){(S.inbox||[]).forEach(m=>m.r=1);save();annPaint();return}
+ if(a=='mclaim'){modClaim();return}
+ if(!isMod())return;
+ if(a=='mnx'){FS.collection('config').doc('news').set({m:'',n:pname().slice(0,20),t:ts()}).then(()=>toast('Annonce retirée')).catch(()=>{});return}
+ if(a=='mcan'){COL&&COL.doc(id).update({st:'unsold',b:null,bn:''}).then(()=>toast('Lot retiré : l’œuvre revient au vendeur')).catch(()=>toast('Retrait impossible'));return}
+ if(a=='mbx'){FS.collection('bans').doc(id).delete().then(()=>{if(PLV&&PLV.id==id){PLV.ban=null;render()}MODL=null;if(S.tab=='mod')render();toast('Suspension levée')}).catch(()=>toast('Action impossible'));return}
+ if(a=='mrm'&&ROLE=='owner'){FS.collection('roles').doc(id).set({r:'mod',n:String(PLV&&PLV.d&&PLV.d.n||'').slice(0,20),t:ts()}).then(()=>{if(PLV)PLV.role='mod';MODL=null;render();toast('Modérateur nommé')}).catch(()=>toast('Action impossible'));return}
+ if(a=='mrx'&&ROLE=='owner'){FS.collection('roles').doc(id).delete().then(()=>{if(PLV&&PLV.id==id)PLV.role='';MODL=null;render();toast('Rôle retiré')}).catch(()=>toast('Action impossible'));return}
+ if(a=='mrl'){MODL=null;render();return}
+});
+function confirmTwice(b){if(b.dataset.c){return true}b.dataset.c=1;b.textContent='Confirmer ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Retirer des amis'}},3000);return false}
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset&&t.dataset.td&&TRD){TRD[t.dataset.td]=Math.max(0,Math.floor(+t.value||0));const b=document.querySelector('[data-a=trs]');if(b)b.disabled=!((TRD.g.length||TRD.w.length||TRD.gd||TRD.wd)&&TRD.gd<=S.$);return}
+ if(t.dataset&&t.dataset.tf){const s=t.value.trim().toLowerCase(),l=document.getElementById('tl_'+t.dataset.tf);if(l)l.querySelectorAll('[data-nm]').forEach(b=>{b.hidden=!!s&&!b.dataset.nm.includes(s)})}
+});
+/* compte suspendu */
+function banView(){
+ $('#md').innerHTML='';
+ $('#app').innerHTML=`<div class="au" id="auth"><div class="hr">${musHTML()}${thmHTML()}</div><div class="au-in"><div class="au-brand">${DOME}<h1>PANTHÉON</h1><p class="au-tag">Musée imaginaire</p></div><div class="au-card"><h2>Compte suspendu</h2><p class="au-txt">Votre compte a été suspendu par la modération${BAN&&BAN.m?' : « '+esc(String(BAN.m).slice(0,120))+' »':'.'}</p><div class="bt" style="justify-content:flex-start"><button data-a="alog">Se déconnecter</button></div></div></div></div>`;
+}
 
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.snd;if(!k)return;const s=sndS();s[k]=+e.target.value;save();if(AU2.ctx&&AU2.on){const g=AU2.mg.gain,c=AU2.ctx;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(muLvl(),c.currentTime+.2)}});
 accBoot();locLoad();
