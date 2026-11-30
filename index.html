@@ -2300,7 +2300,7 @@ function vGal(){
 }
 
 /* ===== Images automatiques : API REST de Wikipédia (résumé de page → thumbnail.source) ===== */
-const WK_KEY='pantheon.wimg',WK_API='https://fr.wikipedia.org/api/rest_v1/page/summary/',WK_TTL=[7*864e5,30*864e5];
+const WK_KEY='pantheon.wimg2',WK_API='https://fr.wikipedia.org/api/rest_v1/page/summary/',WK_TTL=[7*864e5,30*864e5];
 let WK={};try{WK=JSON.parse(localStorage.getItem(WK_KEY))||{}}catch(e){WK={}}
 const WKQ=[],WKP={},WKS={},WKL={},WKC={};let WKA=0,WKF=0,WKOK=0,WKOFF=false;
 /* titres d’article quand le nom de la carte ne suffit pas */
@@ -2320,7 +2320,13 @@ function wkSave(){
  catch(e){for(const k in WK)if(!WK[k][0])delete WK[k];try{localStorage.setItem(WK_KEY,JSON.stringify(WK))}catch(_){}}
 }
 /* vignette plus nette pour les cartes : même fichier, largeur 640 px au plus */
-function wkBig(s,w){const m=s.match(/\/(\d+)px-([^/]+)$/);if(!m||+m[1]>=640||(w&&w<=+m[1]))return s;return s.replace(/\/\d+px-([^/]+)$/,'/'+Math.min(640,w||640)+'px-$1')}
+const WK_STEPS=[120,250,330,500];
+function wkBig(s,w,o){
+ const m=s.match(/\/(\d+)px-([^/]+)$/);if(!m)return s;
+ if(w&&w<=500&&o&&/\.(jpe?g|png|gif|webp)$/i.test(o))return o;
+ const svg=/\.svg\.png$/i.test(m[2]),max=svg||!w?500:Math.min(500,w),st=WK_STEPS.filter(x=>x<=max).pop()||120;
+ return s.replace(/\/\d+px-([^/]+)$/,'/'+st+'px-$1');
+}
 function wkNeed(a){
  if(!a||WKOFF)return;const k=wkKey(a);
  if(wkGet(a)!==undefined||WKP[k]||WKS[k])return;
@@ -2337,7 +2343,7 @@ async function wkFetch(a){
    if(!r.ok)throw new Error('HTTP '+r.status);
    const j=await r.json();
    if(j.type=='disambiguation')continue;
-   if(j.thumbnail&&j.thumbnail.source)url=wkBig(j.thumbnail.source,j.originalimage&&j.originalimage.width);
+   if(j.thumbnail&&j.thumbnail.source)url=wkBig(j.thumbnail.source,j.originalimage&&j.originalimage.width,j.originalimage&&j.originalimage.source);
    break;
   }
   WKOK++;WK[k]=[url,Date.now()];wkSave();delete WKP[k];wkPaint(k);
@@ -2356,7 +2362,9 @@ function wkPaint(k){
 }
 document.addEventListener('error',e=>{
  const t=e.target;if(!t||t.tagName!='IMG'||!t.dataset.wi)return;
- const k=t.dataset.wi,a=wkCard(k);WKS[k]=1;WK[k]=['',Date.now()];wkSave();
+ const k=t.dataset.wi,a=wkCard(k),src=t.getAttribute('src')||'';
+ if(/\/500px-/.test(src)&&!t.dataset.r){t.dataset.r=1;const n=src.replace('/500px-','/330px-');t.src=n;if(WK[k]){WK[k][0]=n;wkSave()}return}
+ WKS[k]=1;WK[k]=['',Date.now()];wkSave();
  if(a&&t.parentElement)t.parentElement.innerHTML=art0(a);
 },true);
 /* image d’une carte : import ancien s’il existe, sinon Wikipédia, sinon visuel SVG généré */
