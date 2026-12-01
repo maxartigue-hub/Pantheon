@@ -5646,6 +5646,9 @@ function ntcSur(n){const t=ntcTok(n);return t.length?t[t.length-1]:''}
 /* vérifie que l’article parle bien de cette œuvre (nom du peintre + vocabulaire de la peinture) ou de ce peintre */
 /* titre comparable : sans accents, sans précision entre parenthèses, sans article initial */
 const ntT=s=>nrm(String(s||'').replace(/’/g,"'")).replace(/\(.*?\)/g,' ').replace(/^\s*(le |la |les |l'|the |a |an |un |une )/,'').replace(/[^a-z0-9œ]+/g,' ').trim();
+/* précision entre parenthèses de l’article : seulement le nom du peintre ou « tableau » (sinon c’est une autre version : « Bosch, Madrid »…) */
+function ntPar(t,a){const m=String(t).match(/\(([^()]*)\)\s*$/);if(!m)return true;const ok=new Set(ntcTok(a.k=='w'?A[a.a]&&A[a.a].n:a.n).concat(ntcTok(a.n)));
+ return !/,/.test(m[1])&&nrm(m[1]).split(/[^a-z0-9œ]+/).filter(Boolean).every(w=>ok.has(w)||/^(tableau|peinture|painting|peintre|painter|de|du|des|d|l|le|la|van|von|der|da|di)$/.test(w))}
 function ntcOk(a,pg,trust){
  if(!pg||pg.missing||!pg.extract||(pg.pageprops&&'disambiguation' in pg.pageprops))return false;
  if(trust)return true;/* article relié à l’œuvre par Wikidata */
@@ -5678,7 +5681,7 @@ async function ntcSearch(a,l){
  const s=a.k=='w'?`intitle:"${a.n.replace(/"/g,'')}" ${ntcTok(A[a.a]&&A[a.a].n).join(' ')}`:`"${a.n.replace(/"/g,'')}" ${l=='fr'?'peintre':'painter'}`;
  const j=await ntcJ(WPQ(l,'generator=search&gsrlimit=4&gsrsearch='+encodeURIComponent(s)));
  const P=((j.query&&j.query.pages)||[]).sort((x,y)=>(x.index||0)-(y.index||0));
- for(const pg of P)if(ntcOk(a,pg)&&ntT(pg.title)==ntT(a.n))return{l,t:pg.title,x:pg.extract};/* recherche : même titre exactement, sinon rien (une autre œuvre du même nom ne convient pas) */
+ for(const pg of P)if(ntcOk(a,pg)&&ntT(pg.title)==ntT(a.n)&&ntPar(pg.title,a))return{l,t:pg.title,x:pg.extract};/* recherche : même titre exactement, sinon rien (une autre œuvre du même nom ne convient pas) */
  return null;
 }
 async function ntcFind(a){
