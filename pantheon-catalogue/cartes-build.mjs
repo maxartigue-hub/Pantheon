@@ -21,7 +21,11 @@ const t0 = Date.now(), log = m => console.log(`[${Math.round((Date.now() - t0) /
 const UA = 'PantheonCartes/1.0 (https://pantheonpack.com; construction hebdomadaire des cartes) ' + (process.env.CONTACT || '');
 const CORE = JSON.parse(fs.readFileSync(path.join(HERE, 'amorce-cartes.json'), 'utf8'));
 const { WKT, W3AL } = JSON.parse(fs.readFileSync(path.join(HERE, 'cartes-jeu.json'), 'utf8'));
-const CFG = { worksUL: 30, worksL: 300, worksE: 1500, worksR: 4000, paintUL: 10, paintL: 80, paintE: 300, paintR: 1000, maxNew: +(A0.max || 1e9) };
+// raretés : quelques Légendaires et Ultra Légendaires de plus à mesure que le jeu grandit (≈ 0,37 % des œuvres)
+// nouvelles cartes : seulement des œuvres dont l’image s’affiche (ou très célèbres), au plus « maxNew » par construction et
+// « plafond » au total, pour que le jeu reste fluide sur téléphone ; les autres restent consultables dans le Musée universel
+const CFG = { worksUL: 32, worksL: 320, worksE: 1600, worksR: 4300, paintUL: 10, paintL: 85, paintE: 320, paintR: 1050,
+  maxNew: +(A0.max || 20000), plafond: +(A0.plafond || 160000), celebre: 4 };
 
 // ---------------------------------------------------------------- réseau poli
 const gap = { 'fr.wikipedia.org': 150, 'en.wikipedia.org': 150, 'commons.wikimedia.org': 150, 'www.wikidata.org': 150, 'query.wikidata.org': 1100 }, next = {};
@@ -224,7 +228,11 @@ async function main() {
   const PFX = ['https://api.nga.gov/iiif/', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/', 'https://upload.wikimedia.org/wikipedia/commons/thumb/', 'https://upload.wikimedia.org/wikipedia/commons/', 'https://art.thewalters.org/images/raw/', 'https://images.nypl.org/index.php?id=', 'https://images.metmuseum.org/CRDImages/', 'https://iiif.micr.io/', 'https://www.artic.edu/iiif/2/', 'https://openaccess-cdn.clevelandart.org/'];
   const SUF = '/full/!500,500/0/default.jpg';
   const enc = u => { if (!u) return ''; u = String(u).replace(/\?utm_[^#]*$/, ''); const k = PFX.findIndex(p => u.startsWith(p)); if (k >= 0) u = '^' + k + u.slice(PFX[k].length); return u.split(SUF).join('~'); };
-  const fresh = MP.filter(m => !dupe.has(m) && !have.has(m.key)).sort((x, y) => x.k - y.k).slice(0, Math.max(0, CFG.maxNew - add.filter(c => c[0] === 'w').length));
+  const shows = m => !!(m.u || (m.file && CI.get(m.file)));
+  const room = Math.max(0, Math.min(CFG.maxNew, CFG.plafond - base - add.length));
+  const cand = MP.filter(m => !dupe.has(m) && !have.has(m.key) && (shows(m) || (m.sl || 0) >= CFG.celebre));
+  const fresh = cand.sort((x, y) => (shows(y) - shows(x)) || ((y.sl || 0) - (x.sl || 0)) || (x.k - y.k)).slice(0, room);
+  log(`nouvelles cartes possibles : ${cand.length} (avec image ou célèbres), ajoutées cette fois : ${fresh.length} (place : ${room})`);
   const slOf = new Map();
   for (const m of fresh) {
     let pi = painterIdx(m.a), attr = null;

@@ -17,10 +17,11 @@ import { met, aic, cma, europeana, si, loc } from './sources/museums.mjs';
 import pantheon from './sources/pantheon.mjs';
 import { nga, metDump, moma, aicDump, walters, tate, nypl, joconde } from './sources/dumps.mjs';
 import { rijks, vam, smk } from './sources/more.mjs';
+import parismusees from './sources/parismusees.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DUMPSRC = new Set(['nga', 'metd', 'moma', 'aicd', 'walters', 'tate', 'nypl', 'joconde']);
-const SOURCES = { pantheon, ia, iab, imgfind, imgcheck, wikidata, commons, met, aic, cma, europeana, si, loc, nga, metd: metDump, moma, aicd: aicDump, walters, tate, nypl, joconde, rijks, vam, smk };
+const SOURCES = { pantheon, ia, iab, imgfind, imgcheck, wikidata, commons, met, aic, cma, europeana, si, loc, nga, metd: metDump, moma, aicd: aicDump, walters, tate, nypl, joconde, rijks, vam, smk, parismusees };
 
 export async function run(argv = process.argv.slice(2), opts = {}) {
   const A = {}; for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) { const k = argv[i].slice(2); A[k] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true; }
