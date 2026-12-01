@@ -1,0 +1,27 @@
+# Diagnostic ponctuel : accès aux sources Artvee et Paris Musées depuis GitHub (robots.txt, plans du site, API)
+name: Diagnostic sources (Artvee, Paris Musées)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Requêtes
+        run: |
+          UA="PantheonCatalogue/1.0 (https://pantheonpack.com; jeu de cartes d'art, collecte d'oeuvres du domaine public)"
+          get(){ echo "===== $1"; curl -sS -L -A "$UA" -m 40 -o /tmp/b -D /tmp/h -w "HTTP %{http_code} · %{size_download} octets · %{content_type}\n" "$1" || true; grep -iE "^(server|cf-|x-robots|content-type|location|retry-after):" /tmp/h | head -8; head -c ${2:-1500} /tmp/b | tr -d '\000'; echo; }
+          get https://artvee.com/robots.txt 3000
+          get https://artvee.com/sitemap_index.xml 4000
+          get https://artvee.com/sitemap.xml 2000
+          get https://artvee.com/dl/the-starry-night/ 600
+          get "https://artvee.com/wp-json/wp/v2/types" 1500
+          get https://www.parismuseescollections.paris.fr/robots.txt 3000
+          get https://www.parismuseescollections.paris.fr/sitemap.xml 3000
+          get "https://www.parismuseescollections.paris.fr/fr/recherche/type/oeuvre/ayant/image-libre-de-droits" 800
+          echo "===== API Paris Musées sans clé"
+          curl -sS -m 30 -A "$UA" -H 'Content-Type: application/json' -d '{"query":"{ nodeQuery(limit: 1) { count } }"}' https://apicollections.parismusees.paris.fr/graphql | head -c 800; echo
+          get "https://commons.wikimedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Paris_Mus%C3%A9es&cmlimit=50&format=json" 2500
+          get "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=%22Paris+Mus%C3%A9es%22+CC0+huile+sur+toile&srnamespace=6&srlimit=5&format=json&srinfo=totalhits" 1500
