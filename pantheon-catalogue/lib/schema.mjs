@@ -72,7 +72,7 @@ export function keys(r) {
 /** identité d’une image : nom de fichier Commons, identifiant IIIF ou Internet Archive */
 export function imgId(u) {
   if (!u) return null;
-  let m = String(u).match(/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/);
+  let m = String(u).match(/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/);
   if (m) return 'commons:' + decodeURIComponent(m[1]).replace(/ /g, '_').toLowerCase();
   m = String(u).match(/Special:FilePath\/([^?#]+)/); if (m) return 'commons:' + decodeURIComponent(m[1]).replace(/ /g, '_').toLowerCase();
   m = String(u).match(/archive\.org\/(?:download|services\/img|details)\/([^/?#]+)/); if (m) return 'ia:' + m[1].toLowerCase();

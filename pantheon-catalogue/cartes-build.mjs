@@ -6,7 +6,7 @@
 //  3. Toutes les peintures du musée universel deviennent des cartes, à la suite des cartes existantes, dans un ordre
 //     qui ne change jamais (les collections des joueurs restent valables) ; les peintres qui manquent sont créés.
 //  4. Raretés réévaluées d’après la célébrité, pour un nombre de Légendaires et d’Ultra Légendaires choisi.
-// Sorties : cartes/peintures.json (cartes ajoutées et raretés), img/cartes.json (images des cartes d’origine), cartes/rapport.json
+// Sorties : cartes/cartes.json (cartes ajoutées, raretés, ordre des peintres), img/cartes.json (images des cartes d’origine), cartes/rapport.json
 // Usage : node cartes-build.mjs --root . --catalog catalog [--minutes 50]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -136,7 +136,7 @@ async function commonsInfo(files) {
     if (!j || !j.query) continue;
     const map = {}; for (const x of j.query.normalized || []) map[x.from] = x.to;
     const P = {}; for (const p of j.query.pages || []) P[p.title] = p;
-    for (const f of part) { const p = P[map['File:' + f] || 'File:' + f], ii = p && p.imageinfo && p.imageinfo[0]; if (ii && /^image\/(jpeg|png|webp|tiff|gif)/.test(ii.mime || '') && /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//.test(ii.thumburl || ii.url)) M.set(f, { u: ii.thumburl || ii.url, o: ii.url, w: ii.width || 0, h: ii.height || 0 }); }
+    for (const f of part) { const p = P[map['File:' + f] || 'File:' + f], ii = p && p.imageinfo && p.imageinfo[0]; if (ii && /^image\/(jpeg|png|webp|tiff|gif)/.test(ii.mime || '') && /^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//.test(ii.thumburl || ii.url)) M.set(f, { u: ii.thumburl || ii.url, o: ii.url, w: ii.width || 0, h: ii.height || 0 }); }
   }
   return M;
 }
@@ -197,63 +197,63 @@ async function main() {
   const dupe = new Set(); for (const m of MP) if (m.q && coreQ.has(m.q)) { dupe.add(m); const i = coreQ.get(m.q); if (!R[i].file && m.u) R[i].direct = { u: m.u, w: m.w, h: m.h }; }
   // images Commons (cartes d’origine + peintures du musée sans image libre)
   const CI = await commonsInfo([...Object.values(R).map(x => x.file), ...MP.map(m => m.file)]);
-  // fichier existant : l’ordre des cartes ajoutées ne change jamais
-  const prevPath = path.join(OUTC, 'peintures.json');
-  let prev = null; try { prev = JSON.parse(fs.readFileSync(prevPath, 'utf8')); } catch { }
+  // fichier existant : l’ordre des cartes ajoutées ne change jamais (les collections des joueurs restent valables)
+  const prevPath = path.join(OUTC, 'cartes.json');
+  let prev = null; try { prev = JSON.parse(fs.readFileSync(prevPath, 'utf8')); if (prev.v !== 2) prev = null; } catch { }
   const base = CORE.length, add = prev && prev.base === base ? prev.cartes.slice() : [];
-  const have = new Map(add.map((c, j) => [c[0] === 'w' ? c[7] : 'a:' + N(c[1]), j]));
+  const INST = prev && prev.inst ? prev.inst.slice() : [], instIdx = s => { if (!s) return -1; let k = INST.indexOf(s); if (k < 0) { INST.push(s); k = INST.length - 1; } return k; };
+  const have = new Map(add.map((c, j) => [c[0] === 'w' ? c[6] : 'a:' + N(c[1]), j]));
   const coreP = new Map(CORE.filter(a => a.k === 'a').map(a => [N(a.n), a.i]));
   for (const a of CORE.filter(a => a.k === 'a')) for (const al of W3AL[a.n] || []) if (!coreP.has(N(al))) coreP.set(N(al), a.i);
   // un peintre déjà en carte, écrit autrement (« Rembrandt » / « Rembrandt Harmensz. van Rijn », « Titien » / « Titian »)
   const aliasSets = []; for (const a of CORE.filter(a => a.k === 'a')) { aliasSets.push([tok(a.n), a.i]); for (const al of W3AL[a.n] || []) aliasSets.push([tok(al), a.i]); }
   const fuzzy = name => { const T = new Set(tok(name)); const hit = new Set(aliasSets.filter(([s]) => s.length && s.every(w => T.has(w))).map(([, i]) => i)); return hit.size === 1 ? [...hit][0] : null; };
+  // attributions (« atelier de », « d’après », « école française du XVIIIe siècle »…) et anonymes : carte « Anonyme », le texte d’origine reste sur l’œuvre
+  const ANON = /\b(unknown|anonymous|anonyme|inconnu|unidentified|workshop|studio|atelier|circle|cercle|follower|suiveur|school|ecole|style|manner|maniere|after|d'apres|attributed|attribue|copy|copie|imitator|entourage|century|siecle|master of|maitre de|artist|artiste)\b/;
   const painterIdx = name => {
-    const n = N(name || 'Artiste anonyme');
+    const n = N(name || '');
+    if (!name || ANON.test(n) || n.length < 3) return null;
     if (coreP.has(n)) return coreP.get(n);
-    const fz = name ? fuzzy(name) : null; if (fz != null) { coreP.set(n, fz); return fz; }
+    const fz = fuzzy(name); if (fz != null) { coreP.set(n, fz); return fz; }
     if (have.has('a:' + n)) return base + have.get('a:' + n);
-    add.push(['a', name || 'Artiste anonyme', '', 1, hue(name || 'anonyme'), '', 0]); have.set('a:' + n, add.length - 1);
+    add.push(['a', name, 1, hue(name)]); have.set('a:' + n, add.length - 1);
     return base + add.length - 1;
   };
-  const fresh = MP.filter(m => !dupe.has(m) && !have.has(m.key)).sort((x, y) => (y.u || y.file ? 1 : 0) - (x.u || x.file ? 1 : 0) || (y.sl || 0) - (x.sl || 0) || x.k - y.k).slice(0, Math.max(0, CFG.maxNew - add.filter(c => c[0] === 'w').length));
-  fresh.sort((x, y) => x.k - y.k);
+  const anonIdx = () => { const n = 'a:' + N('Anonyme'); if (have.has(n)) return base + have.get(n); add.push(['a', 'Anonyme', 1, 40]); have.set(n, add.length - 1); return base + add.length - 1; };
+  // adresses d’images raccourcies (préfixes connus, taille standard) : fichier plus léger pour les téléphones
+  const PFX = ['https://api.nga.gov/iiif/', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/', 'https://upload.wikimedia.org/wikipedia/commons/thumb/', 'https://upload.wikimedia.org/wikipedia/commons/', 'https://art.thewalters.org/images/raw/', 'https://images.nypl.org/index.php?id=', 'https://images.metmuseum.org/CRDImages/', 'https://iiif.micr.io/', 'https://www.artic.edu/iiif/2/', 'https://openaccess-cdn.clevelandart.org/'];
+  const SUF = '/full/!500,500/0/default.jpg';
+  const enc = u => { if (!u) return ''; u = String(u).replace(/\?utm_[^#]*$/, ''); const k = PFX.findIndex(p => u.startsWith(p)); if (k >= 0) u = '^' + k + u.slice(PFX[k].length); return u.split(SUF).join('~'); };
+  const fresh = MP.filter(m => !dupe.has(m) && !have.has(m.key)).sort((x, y) => x.k - y.k).slice(0, Math.max(0, CFG.maxNew - add.filter(c => c[0] === 'w').length));
+  const slOf = new Map();
   for (const m of fresh) {
-    const pi = painterIdx(m.a);
+    let pi = painterIdx(m.a), attr = null;
+    if (pi == null) { pi = anonIdx(); attr = m.a || 'Artiste inconnu'; }
     const ci = m.file ? CI.get(m.file) : null, useC = ci && (!m.u || !m.rs);
-    const u = useC ? ci.u : m.u || '', w = useC ? ci.w : m.w || 0, h = useC ? ci.h : m.h || 0;
-    if (useC) m.U = ci.w > 1100 && /\/500px-/.test(ci.u) ? ci.u.replace(/\/500px-/, '/1100px-') : ci.o;
-    // [type, titre, peintre (indice), date, rareté, image, image grande, clé du musée, institution, largeur, hauteur, Wikidata, célébrité, page source]
-    add.push(['w', m.t, pi, m.d || '', 1, u, m.U || '', m.key, m.inst || '', w, h, m.q || '', m.sl || 0, m.src || '']);
-    have.set(m.key, add.length - 1);
+    const u = useC ? ci.u : m.u || '';
+    // [type, titre, peintre (indice), date, rareté, image, clé du musée, institution (indice), attribution d’origine si anonyme]
+    const c = ['w', m.t, pi, m.d || '', 1, enc(u), m.key, instIdx(m.inst)]; if (attr) c.push(attr);
+    add.push(c); have.set(m.key, add.length - 1); slOf.set(add.length - 1, m.sl || 0);
   }
   // célébrité et raretés (cartes d’origine + cartes ajoutées), œuvres et peintres séparément
   const W = [], P = [];
   for (const a of CORE) (a.k === 'w' ? W : P).push({ i: a.i, sl: R[a.i]?.sl ?? 0, old: a.r });
-  add.forEach((c, j) => { if (c[0] === 'w') W.push({ i: base + j, sl: c[12] || 0, old: 1 }); });
+  add.forEach((c, j) => { if (c[0] === 'w') W.push({ i: base + j, sl: slOf.get(j) || 0, old: c[4] || 1 }); });
   // un peintre ajouté vaut sa peinture la plus célèbre
-  const pScore = new Map(); add.forEach((c, j) => { if (c[0] === 'w' && c[2] >= base) pScore.set(c[2], Math.max(pScore.get(c[2]) || 0, c[12] || 0)); });
-  add.forEach((c, j) => { if (c[0] === 'a') P.push({ i: base + j, sl: pScore.get(base + j) || 0, old: 1 }); });
+  const pScore = new Map(); add.forEach((c, j) => { if (c[0] === 'w' && c[2] >= base) pScore.set(c[2], Math.max(pScore.get(c[2]) || 0, slOf.get(j) || 0)); });
+  add.forEach((c, j) => { if (c[0] === 'a') P.push({ i: base + j, sl: c[1] === 'Anonyme' ? -1 : pScore.get(base + j) || 0, old: c[2] || 1 }); });
   const sc = x => x.sl * 10 + x.old;   // à célébrité égale, l’ancienne rareté départage
   const TW = tiers(W, sc, [CFG.worksUL, CFG.worksL, CFG.worksE, CFG.worksR]), TP = tiers(P, sc, [CFG.paintUL, CFG.paintL, CFG.paintE, CFG.paintR]);
-  // première fois (ou --reevaluer) : raretés par rang ; ensuite, les raretés déjà attribuées ne bougent plus et les nouvelles cartes
-  // sont placées d’après les seuils de célébrité retenus la première fois
-  const re = !prev || A0.reevaluer;
-  const seuil = (T, list) => [5, 4, 3, 2].map(r => Math.min(...list.filter(x => T.get(x) === r).map(sc), Infinity));
-  const SW = re ? seuil(TW, W) : prev.seuils.w, SP = re ? seuil(TP, P) : prev.seuils.p;
-  const byS = (S, x) => { for (let k = 0; k < 4; k++) if (sc(x) >= S[k] && S[k] !== Infinity) return 5 - k; return 1; };
-  const rar = {}; const nAdd0 = prev && prev.base === base ? prev.cartes.length : 0;
-  const WS = new Set(W);
-  for (const x of [...W, ...P]) {
-    const isW = WS.has(x);
-    let r = re ? (TW.get(x) ?? TP.get(x)) : x.i < base ? prev.raretes[x.i] : x.i - base < nAdd0 ? add[x.i - base][isW ? 4 : 3] : byS(isW ? SW : SP, x);
-    if (x.i < base && re && !R[x.i]?.q) r = CORE[x.i].r;                         // carte d’origine non retrouvée : rareté inchangée
-    if (x.i < base) rar[x.i] = r; else add[x.i - base][isW ? 4 : 3] = r;
-  }
+  const rar = {};
+  for (const x of W) { let r = TW.get(x); if (x.i < base && !R[x.i]?.q) r = Math.max(CORE[x.i].r, r); if (x.i < base) rar[x.i] = r; else add[x.i - base][4] = r; }
+  for (const x of P) { const r = TP.get(x); if (x.i < base) rar[x.i] = r; else add[x.i - base][2] = r; }
+  // ordre de célébrité de tous les peintres : le jeu en déduit niveau et puissance
+  const pf = P.slice().sort((x, y) => sc(y) - sc(x) || x.i - y.i).map(x => x.i);
   // images des cartes d’origine
   const img = {};
-  for (const a of CORE) { const x = R[a.i]; if (!x) continue; const ci = x.file ? CI.get(x.file) : null; const v = ci || x.direct; if (v && v.u) img[slug(a.n)] = [v.u, v.w || 0, v.h || 0]; }
-  const count = (arr, f) => arr.reduce((o, x) => (o[f(x)] = (o[f(x)] || 0) + 1, o), {});
-  const out = { v: 1, genere: new Date().toISOString(), base, cartes: add, raretes: rar, seuils: { w: SW, p: SP }, regles: CFG };
+  for (const a of CORE) { const x = R[a.i]; if (!x) continue; const ci = x.file ? CI.get(x.file) : null; const v = ci || x.direct; if (v && v.u) img[slug(a.n)] = [String(v.u).replace(/\?utm_[^#]*$/, ''), v.w || 0, v.h || 0]; }
+  const count = (arr, T) => arr.reduce((o, x) => (o[T.get(x)] = (o[T.get(x)] || 0) + 1, o), {});
+  const out = { v: 2, genere: new Date().toISOString(), base, pfx: PFX, suf: SUF, inst: INST, cartes: add, raretes: rar, peintres: pf, regles: CFG };
   fs.writeFileSync(prevPath, JSON.stringify(out));
   fs.writeFileSync(path.join(OUTI, 'cartes.json'), JSON.stringify({ genere: out.genere, cartes: CORE.length, avec_image: Object.keys(img).length, sans_image: CORE.length - Object.keys(img).length, images: img }));
   const rep = {
@@ -261,15 +261,16 @@ async function main() {
     sans_image: CORE.filter(a => !img[slug(a.n)]).map(a => a.n).slice(0, 400),
     peintures_musee: MP.length, doublons_avec_cartes_origine: dupe.size, cartes_ajoutees: add.length,
     oeuvres_ajoutees: add.filter(c => c[0] === 'w').length, peintres_ajoutes: add.filter(c => c[0] === 'a').length,
-    oeuvres_ajoutees_avec_image: add.filter(c => c[0] === 'w' && c[5]).length,
-    raretes_oeuvres: count(W, x => TW.get(x)), raretes_peintres: count(P, x => TP.get(x)),
+    oeuvres_ajoutees_avec_image: add.filter(c => c[0] === 'w' && c[5]).length, oeuvres_anonymes: add.filter(c => c[0] === 'w' && c[8]).length,
+    taille_octets: fs.statSync(prevPath).size,
+    raretes_oeuvres: count(W, TW), raretes_peintres: count(P, TP),
     ultra_legendaires: W.filter(x => TW.get(x) === 5).sort((a, b) => b.sl - a.sl).map(x => (x.i < base ? CORE[x.i].n : add[x.i - base][1]) + ' (' + x.sl + ')'),
-    legendaires_exemples: W.filter(x => TW.get(x) === 4).sort((a, b) => b.sl - a.sl).slice(0, 60).map(x => (x.i < base ? CORE[x.i].n : add[x.i - base][1]) + ' (' + x.sl + ')'),
+    legendaires_exemples: W.filter(x => TW.get(x) === 4).sort((a, b) => b.sl - a.sl).slice(0, 80).map(x => (x.i < base ? CORE[x.i].n : add[x.i - base][1]) + ' (' + x.sl + ')'),
     peintres_ul_l: P.filter(x => TP.get(x) >= 4).sort((a, b) => b.sl - a.sl).map(x => (x.i < base ? CORE[x.i].n : add[x.i - base][1]) + ' ' + TP.get(x)),
     reseau: stats, secondes: Math.round((Date.now() - t0) / 1000)
   };
   fs.writeFileSync(path.join(OUTC, 'rapport.json'), JSON.stringify(rep, null, 1));
-  log(`terminé : ${rep.cartes_origine_avec_image}/${CORE.length} cartes d’origine avec image ; ${rep.oeuvres_ajoutees} peintures et ${rep.peintres_ajoutes} peintres ajoutés (${rep.oeuvres_ajoutees_avec_image} peintures avec image)`);
+  log(`terminé : ${rep.cartes_origine_avec_image}/${CORE.length} cartes d’origine avec image ; ${rep.oeuvres_ajoutees} peintures et ${rep.peintres_ajoutes} peintres ajoutés (${rep.oeuvres_ajoutees_avec_image} peintures avec image) ; fichier ${(rep.taille_octets / 1e6).toFixed(1)} Mo`);
   log('réseau : ' + JSON.stringify(stats));
 }
 await main();
