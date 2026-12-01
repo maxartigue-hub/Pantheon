@@ -1,0 +1,61 @@
+# PANTHÉON — cartes du jeu : images des cartes, peintures du musée devenues cartes, raretés.
+# Chaque lundi, ou à la demande. « publier = non » : résultat déposé sur la branche « labo » pour vérification.
+name: Cartes PANTHÉON
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      publier:
+        description: 'Publier sur le site (oui) ou seulement sur la branche labo (non)'
+        default: 'oui'
+      options:
+        description: 'Options du script (ex. --reevaluer)'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cartes-pantheon
+  cancel-in-progress: false
+
+jobs:
+  cartes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Catalogue le plus récent (branche catalogue-data, sinon dossier catalog/)
+        run: |
+          if git fetch -q --depth 1 origin catalogue-data 2>/dev/null; then git worktree add -q --detach data FETCH_HEAD; echo "CAT=data/catalog" >> "$GITHUB_ENV"; else echo "CAT=catalog" >> "$GITHUB_ENV"; fi
+
+      - name: Construction des cartes
+        env:
+          CONTACT: ${{ vars.CONTACT }}
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node pantheon-catalogue/cartes-build.mjs --root . --catalog "$CAT" ${{ github.event.inputs.options }}
+
+      - name: Publication
+        env:
+          PUBLIER: ${{ github.event.inputs.publier || 'oui' }}
+        run: |
+          git config user.name "pantheon-cartes"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ "$PUBLIER" = "oui" ]; then
+            git add cartes img
+            git commit -q -m "Cartes — $(date -u +'%Y-%m-%d')" || { echo "rien de nouveau"; exit 0; }
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+          else
+            mkdir -p /tmp/labo && cp -r cartes img /tmp/labo/
+            cd /tmp/labo && git init -q && git checkout -q -b labo && git add -A && git -c user.name=pantheon-cartes -c user.email=a@b commit -q -m "labo" \
+              && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" labo
+          fi
+          node -e "const r=require('./cartes/rapport.json');console.log('### Cartes\n- cartes d’origine avec image : '+r.cartes_origine_avec_image+' / '+r.cartes_origine+'\n- peintures ajoutées : '+r.oeuvres_ajoutees+' (avec image : '+r.oeuvres_ajoutees_avec_image+'), peintres ajoutés : '+r.peintres_ajoutes)" >> "$GITHUB_STEP_SUMMARY"
