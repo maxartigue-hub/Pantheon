@@ -52,8 +52,8 @@ for (const [i, kind] of ids) {
     catch (e) { return { k, wd, err: String(e && e.message || e) }; }
   }, i);
   if (r.err) { stat.err++; if (old[r.k]) out[r.k] = old[r.k]; }
-  else seen.add(r.k);
   else {
+    seen.add(r.k);
     stat[kind][1]++; if (r.wd) stat.wikidata[1]++;
     if (r.f) { out[r.k] = r.f; stat[kind][0]++; if (r.wd) stat.wikidata[0]++; if (ex.length < 12 && (ex.length < 6 || kind == 'ajout')) ex.push(`${r.n} (${r.p}) → ${r.f[0]}:${r.f[1]} — ${r.f[2].slice(0, 110)}…`); }
   }
