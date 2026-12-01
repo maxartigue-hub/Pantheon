@@ -50,6 +50,8 @@ const res = await page.evaluate(() => {
   return { images: o, y, n };
 });
 await browser.close();
+// les images trouvées lors des passages précédents (ou par la construction des cartes) restent, si celle-ci n’en a pas trouvé
+try { const old = JSON.parse(fs.readFileSync(path.join(out, 'cartes.json'), 'utf8')).images || {}; for (const [k, v] of Object.entries(old)) if (v && v[0] && !res.images[k]) { res.images[k] = v; res.y++; res.n--; } } catch { }
 fs.writeFileSync(path.join(out, 'cartes.json'), JSON.stringify({ genere: new Date().toISOString(), cartes: total, avec_image: res.y, sans_image: res.n, images: res.images }));
 log(`cartes : ${res.y} avec image, ${res.n} sans (œuvres protégées ou introuvables) | réponses : ${JSON.stringify(ST)}`);
 

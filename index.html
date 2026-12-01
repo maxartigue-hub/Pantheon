@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PANTHÉON</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14120f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PANTHÉON">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
@@ -1240,6 +1249,36 @@ body.cx-on{overflow:hidden}
 
 .uni .uh4{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--mu,#7c746a);margin:16px 0 8px}
 .mi.ud .uwarn{font:500 12.5px/1.45 var(--f);background:rgba(216,180,106,.16);border:1px solid rgba(216,180,106,.45);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+
+/* ===== v23 : chargement des cartes, didacticiel, application ===== */
+#c23l{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--bg,#f4efe6);color:var(--fg,#181613);font:500 15px var(--f,Inter,system-ui,sans-serif)}
+#c23l>div{display:grid;justify-items:center;gap:8px}
+#c23l b{font:600 30px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em}
+#c23l span{opacity:.7}
+#c23l i{width:140px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#d8b46a,transparent) 0 0/60% 100% no-repeat,rgba(127,127,127,.18);animation:c23l 1.1s linear infinite}
+@keyframes c23l{from{background-position:-90px 0,0 0}to{background-position:150px 0,0 0}}
+#tuto{position:fixed;inset:0;z-index:250;display:grid;align-items:end;justify-items:center;padding:16px 14px calc(96px + env(safe-area-inset-bottom));background:rgba(12,10,8,.42);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:tuin .25s ease-out}
+@keyframes tuin{from{opacity:0}to{opacity:1}}
+#tuto .tub{width:min(440px,100%);background:var(--cd,#fbf8f2);color:var(--fg,#181613);border:1px solid var(--ln,rgba(0,0,0,.12));border-radius:22px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.28);position:relative}
+#tuto .tul{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#tuto .tul small{font:600 12px var(--f,Inter,sans-serif);opacity:.6;letter-spacing:.04em}
+#tuto h2{font:600 26px/1.1 'Cormorant Garamond',Georgia,serif;margin:6px 0 6px}
+#tuto p{font:400 15px/1.5 var(--f,Inter,sans-serif);margin:0 0 12px;opacity:.88}
+#tuto p b{font-weight:600}
+#tuto .tun{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#tuto .tun span{display:flex;gap:8px}
+#tuto button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ln,rgba(0,0,0,.16));background:transparent;color:inherit;font:600 14px var(--f,Inter,sans-serif);cursor:pointer}
+#tuto .tuo{background:#181613;color:#f4efe6;border-color:#181613}
+:root[data-theme=dark] #tuto .tuo{background:#d8b46a;color:#181613;border-color:#d8b46a}
+#tuto .tuq{border-color:transparent;opacity:.7;padding:0 6px}
+#tuto .tui{width:100%;margin:0 0 12px;background:#d8b46a;border-color:#d8b46a;color:#181613}
+#tuto .tud{display:flex;justify-content:center;gap:5px;margin-top:10px}
+#tuto .tud u{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.2}
+#tuto .tud u.on{opacity:.85;width:16px;border-radius:4px}
+nav .tuhl{position:relative;z-index:260;box-shadow:0 0 0 3px #d8b46a;border-radius:14px;animation:tuhl 1.2s ease-in-out infinite}
+@keyframes tuhl{50%{box-shadow:0 0 0 6px rgba(216,180,106,.35)}}
+.plogo{display:block;border-radius:10px}
+@media (prefers-reduced-motion:reduce){#tuto,nav .tuhl,#c23l i{animation:none}}
 </style>
 </head>
 <body>
@@ -2367,7 +2406,7 @@ let G3=null,G3V=null,GRm=0;const NDOT={};
 const GV={get gal(){return(G3V||S).gal},get lt(){return(G3V||S).lt||''},get fr(){return(G3V||S).fr||''},get ow(){return(G3V||S).ow||{}},get wall(){return+(G3V||S).wall||0}},gq=g=>G3V?!!A[g]:q(g);
 let IMG={},AS=null;
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const imgSrc=a=>{const s=slug(a.n);return IMG[s]?'/_blob/'+IMG[s]:LOC[s]||''},hasImg=a=>!!imgSrc(a);
+const imgSrc=a=>{if(a.x)return a.u||'';const s=slug(a.n);return IMG[s]?'/_blob/'+IMG[s]:LOC[s]||''},hasImg=a=>!!imgSrc(a);
 function art(a){const u=imgSrc(a);return u?`<img class="ph${isP(a)?' pt':''}" src="${u}" alt="${a.n}" decoding="async">`:art0(a)}
 function pick(m,cb){const e=document.createElement('input');e.type='file';e.accept='image/*';e.multiple=m;e.onchange=()=>cb([...e.files]);e.click()}
 async function shrink(f){
@@ -2496,7 +2535,7 @@ function vCat(){
   ib=`<div class="ib"><span>${A.filter(hasImg).length} / ${A.length} cartes illustrées</span><span><button data-a="imgs">Importer des images</button> <button data-a="tab" data-v="cab">Liste</button></span></div>`;
  if(c=='lb'){
   const R=A.filter(isP).sort((x,y)=>x.rk-y.rk);
-  return`${head}${pwr}<p class="mu">Les ${R.length} peintres du jeu, classés par puissance (popularité estimée). Ceux que vous possédez sont en pleine couleur.</p>${[5,4,3,2,1].map(r=>{const g=R.filter(a=>a.r==r);return`<div class="rh r${r}"><i class="dot"></i><span>Niveau ${r} · ${LV[r-1]}</span><small>${g.filter(a=>q(a.i)).length}/${g.length}</small></div>${g.map(a=>`<div class="lb r${a.r}${q(a.i)?' own':''}"${q(a.i)?` data-a="insp" data-i="${a.i}"`:''}><span class="k">${a.rk}</span><span>${a.n}<br><small>${a.t}</small></span><b>${fmt(a.pw)}</b><span class="ck">${q(a.i)?'✓':''}</span></div>`).join('')}`}).join('')}`;
+  return`${head}${pwr}<p class="mu">Les ${R.length} peintres du jeu, classés par puissance (popularité estimée). Ceux que vous possédez sont en pleine couleur.</p>${[5,4,3,2,1].map(r=>{const g=R.filter(a=>a.r==r);return`<div class="rh r${r}"><i class="dot"></i><span>Niveau ${r} · ${LV[r-1]}</span><small>${g.filter(a=>q(a.i)).length}/${g.length}</small></div>${c23Cap(g).map(a=>`<div class="lb r${a.r}${q(a.i)?' own':''}"${q(a.i)?` data-a="insp" data-i="${a.i}"`:''}><span class="k">${a.rk}</span><span>${a.n}<br><small>${a.t}</small></span><b>${fmt(a.pw)}</b><span class="ck">${q(a.i)?'✓':''}</span></div>`).join('')}${g.length>c23Cap(g).length?`<p class="mu">… et ${fmt(g.length-c23Cap(g).length)} autres peintres de ce niveau.</p>`:''}`}).join('')}`;
  }
  const l=mine.filter(a=>(!V.r||a.r==V.r)&&(V.s!='dup'||q(a.i)>1)).sort(P?(x,y)=>x.rk-y.rk:(x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr')),
   nm=r=>P?'Niveau '+r+' · '+LV[r-1]:RN[r-1],
@@ -2587,7 +2626,7 @@ const face=(a,n,m)=>{
 };
 function vModal(){
  const a=A[M],w=a.k=='w',ar=w?A[a.a]:a,u=hasImg(a);
- return`<div class="ov" data-a="cls"><div class="mi" role="dialog" aria-modal="true"><button class="mx" data-a="cls" aria-label="Fermer"><span data-a="cls">×</span></button><div class="c">${face(a,q(M))}</div><div class="tx"><h2>${a.n}</h2><span class="mu">${w?'Œuvre de '+ar.n+(a.t?' · '+a.t:''):a.t+' · Peintre'} · </span><em class="r${a.r}">${lvTag(a)}</em>${w?'':`<div class="ps r${a.r}"><div><small>Niveau</small><b>${a.r}</b><span>${LV[a.r-1]}</span></div><div><small>Puissance</small><b>${fmt(a.pw)}</b><span>sur 10 000</span></div><div><small>Classement</small><b>n° ${a.rk}</b><span>sur ${A.filter(isP).length}</span></div></div><h4>Notice</h4>${a.p}<h4>Œuvre majeure</h4>${a.w}`}<h4>${w?'À propos':'Impact sur l’humanité'}</h4>${w?'Peinture de '+ar.n+', à retrouver dans sa fiche de peintre.':IM[a.r-1]}<h4>Pour en savoir plus</h4><a href="https://fr.wikipedia.org/wiki/${encodeURIComponent(a.n.replace(/ /g,'_').replace(/’/g,"'"))}" target="_blank" rel="noopener">Article Wikipédia</a><h4>Image</h4><p class="mu" style="margin:0">${imgSrc(a)?'Image importée.':wkSrc(a)?'Image principale de l’article Wikipédia (Wikimedia Commons).':wkGet(a)===''?'Pas d’image sur Wikipédia : visuel généré automatiquement.':WKOFF?'Wikipédia est injoignable ici : visuel généré automatiquement.':'Image en cours de récupération sur Wikipédia…'}</p><div class="bt" style="justify-content:flex-start">${q(M)>1?`<button data-a="sell" data-i="${M}">Vendre un doublon (+${VAL[a.r-1]} Dollart)</button>`:''}${w&&q(M)?`<button data-a="hang" data-i="${M}">Accrocher dans ma galerie</button>`:''}<button data-a="img">${imgSrc(a)?'Remplacer l’import':'Importer une image'}</button>${imgSrc(a)?'<button data-a="imgx">Retirer l’import</button>':''}<button data-a="cls">Fermer</button></div></div></div></div>`;
+ return`<div class="ov" data-a="cls"><div class="mi" role="dialog" aria-modal="true"><button class="mx" data-a="cls" aria-label="Fermer"><span data-a="cls">×</span></button><div class="c">${face(a,q(M))}</div><div class="tx"><h2>${a.n}</h2><span class="mu">${w?'Œuvre de '+ar.n+(a.t?' · '+a.t:''):a.t+' · Peintre'} · </span><em class="r${a.r}">${lvTag(a)}</em>${w?'':`<div class="ps r${a.r}"><div><small>Niveau</small><b>${a.r}</b><span>${LV[a.r-1]}</span></div><div><small>Puissance</small><b>${fmt(a.pw)}</b><span>sur 10 000</span></div><div><small>Classement</small><b>n° ${a.rk}</b><span>sur ${A.filter(isP).length}</span></div></div>${a.x?`<h4>Œuvres dans le jeu</h4>${fmt(A.filter(x=>x.k=='w'&&x.a==a.i).length)}`:`<h4>Notice</h4>${a.p}<h4>Œuvre majeure</h4>${a.w}`}`}<h4>${w?'À propos':'Impact sur l’humanité'}</h4>${w?(a.x?'Peinture '+(a.at?'attribuée à « '+esc(a.at)+' »':'de '+ar.n)+(a.s?', conservée à '+esc(a.s):'')+'.':'Peinture de '+ar.n+', à retrouver dans sa fiche de peintre.'):IM[a.r-1]}<h4>Pour en savoir plus</h4>${a.x?`<a href="${esc(c23Link(a))}" target="_blank" rel="noopener">${w?'Fiche de l’œuvre':'Recherche sur Wikipédia'}</a>`:`<a href="https://fr.wikipedia.org/wiki/${encodeURIComponent(a.n.replace(/ /g,'_').replace(/’/g,"'"))}" target="_blank" rel="noopener">Article Wikipédia</a>`}<h4>Image</h4><p class="mu" style="margin:0">${a.x?(a.u?'Image libre, fournie par '+esc(a.s||'l’institution')+'.':'Aucune image libre connue pour cette œuvre : cartel affiché.'):imgSrc(a)?'Image importée.':wkSrc(a)?'Image principale de l’article Wikipédia (Wikimedia Commons).':wkGet(a)===''?'Pas d’image sur Wikipédia : visuel généré automatiquement.':WKOFF?'Wikipédia est injoignable ici : visuel généré automatiquement.':'Image en cours de récupération sur Wikipédia…'}</p><div class="bt" style="justify-content:flex-start">${q(M)>1?`<button data-a="sell" data-i="${M}">Vendre un doublon (+${VAL[a.r-1]} Dollart)</button>`:''}${w&&q(M)?`<button data-a="hang" data-i="${M}">Accrocher dans ma galerie</button>`:''}<button data-a="img">${imgSrc(a)?'Remplacer l’import':'Importer une image'}</button>${imgSrc(a)?'<button data-a="imgx">Retirer l’import</button>':''}<button data-a="cls">Fermer</button></div></div></div></div>`;
 }
 function pal(){const n=own().length;PL.forEach(p=>{if(n>=p[0]&&!S.pal[p[0]]){S.pal[p[0]]=1;S.$+=p[1];earn(p[1]);toast('Palier '+p[0]+' atteint : +'+p[1]+' Dollart')}})}
 function vShop(){
@@ -3119,7 +3158,7 @@ function vProf(){
  const opt=(l,v)=>l.map(a=>`<option value="${a.i}"${String(v)===String(a.i)?' selected':''}>${esc(a.n)}</option>`).join('');
  const lk=(L,cur,act)=>'<div class="chs">'+L.map((t,k)=>{const ok=t[1]();return`<button class="ch${cur==k?' on':''}" data-a="${act}" data-i="${k}"${ok?'':` disabled title="À débloquer : ${t[2]}"`}>${ok?'':'🔒 '}${t[0]}${ok||!t[2]?'':`<small> · ${t[2]}</small>`}</button>`}).join('')+'</div>';
  const pick=PV!=null?`<div class="pf"><h4>Vitrine · emplacement ${PV+1}</h4>${cpk('vit',o.map(a=>a.i),{act:'pvp',sel:[S.prof.vit[PV]].filter(x=>x!=null),av:a=>q(a.i),empty:'Aucune carte pour l’instant : ouvrez un pack.'})}<div class="bt" style="justify-content:flex-start"><button data-a="pvx">Vider l’emplacement</button><button data-a="pvc">Annuler</button></div></div>`:'';
- return`${pcard()}<div class="bt" style="justify-content:flex-start;margin:12px 0 4px"><button data-a="tab" data-v="gal">Voir ma galerie 3D</button><button data-a="pshare">Copier ma fiche</button></div>
+ return`${pcard()}<div class="bt" style="justify-content:flex-start;margin:12px 0 4px"><button data-a="tab" data-v="gal">Voir ma galerie 3D</button><button data-a="pshare">Copier ma fiche</button><button data-a="tuto">Revoir le didacticiel</button>${pwaBtn()}</div>
 <h3>Personnaliser</h3>
 <div class="pf"><label>Pseudo<input data-pf="n" maxlength="20" placeholder="Votre nom de collectionneur" value="${esc(P.n)}"></label><label>Ville<input data-pf="ville" maxlength="28" placeholder="Paris, Lyon, Montréal…" value="${esc(P.ville)}"></label><label class="w2">Devise<textarea data-pf="bio" maxlength="140" rows="2" placeholder="« L’art lave notre âme de la poussière du quotidien. »">${esc(P.bio)}</textarea></label></div>
 <div class="pf"><h4>Avatar</h4><div class="seg">${[['m','Initiales'],['e','Emblème'],['p','Photo']].map(x=>`<button data-a="pav" data-v="${x[0]}"${P.av==x[0]?' class="on"':''}>${x[1]}</button>`).join('')}</div>
@@ -3492,7 +3531,7 @@ const WKQ=[],WKP={},WKS={},WKL={},WKC={};let WKA=0,WKF=0,WKOK=0,WKOFF=false;
 /* titres d’article quand le nom de la carte ne suffit pas */
 const WKT={'La Descente de croix (Van der Weyden)':'La Descente de croix (Rogier van der Weyden)','Adam et Ève (Cranach)':'Adam et Ève (Cranach l’Ancien)','Caravage':'Le Caravage','Raphaël':'Raphaël (peintre)','Titien':'Titien','Giotto':'Giotto di Bondone','Le Greco':'Le Greco','Rembrandt':'Rembrandt','Hokusai':'Hokusai'};
 const wkKey=a=>slug(a.n);
-function wkCard(k){if(!WKC._){A.forEach(a=>{WKC[slug(a.n)]=a});WKC._=1}return WKC[k]}
+function wkCard(k){if(!WKC._){A.forEach(a=>{if(!a.x&&!WKC[slug(a.n)])WKC[slug(a.n)]=a});WKC._=1}return WKC[k]}
 function wkTitles(a){
  const t=WKT[a.n]||a.n,l=[t];
  if(a.k=='w'){const ar=A[a.a];if(ar)l.push(t.replace(/ \([^)]*\)$/,'')+' ('+ar.n+')')}else l.push(t.replace(/ \([^)]*\)$/,'')+' (peintre)');
@@ -4612,7 +4651,8 @@ function w3Ok(a,desc,ext){
 /* titres d’articles quand le nom de la carte désigne autre chose (ville, film…) */
 Object.assign(WKT,{'Guernica':'Guernica (tableau)','La Danse':'La Danse (Matisse)','Le Rêve':'Le Rêve (Henri Rousseau)','Les Iris':'Les Iris (Van Gogh)','Le Baiser':'Le Baiser (Klimt)','La Vague':'La Grande Vague de Kanagawa','Olympia':'Olympia (Manet)','La Liseuse (Renoir)':'La Liseuse (Renoir)'});
 /* Wikipédia en anglais héberge des images non libres : on ne garde que Commons */
-const w3Free=u=>/^https:\/\/upload\.wikimedia\.org\//.test(u||'')&&!/\/wikipedia\/en\//.test(u);
+/* depuis 2026, Wikimédia sert les vignettes depuis thumb.wikimedia.org (les originaux restent sur upload.wikimedia.org) */
+const w3Free=u=>/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(u||'')&&!/\/wikipedia\/en\//.test(u);
 async function w3Json(u){const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function w3File(f){
  const j=await w3Json('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url%7Csize%7Cmime&iiurlwidth=500&titles='+encodeURIComponent('File:'+String(f).replace(/^File:/,'')));
@@ -4704,7 +4744,7 @@ const W3ST=[250,330,500,960,1280];
 function w3Sz(u,w,h,need){
  if(!u||!/\/thumb\//.test(u))return u;
  if(w&&need>=w){
-  const orig=u.replace('/thumb/','/').replace(/\/[^/]*$/,'');
+  const orig=u.replace(/^https:\/\/thumb\.wikimedia\.org\//,'https://upload.wikimedia.org/').replace(/\?.*$/,'').replace('/thumb/','/').replace(/\/[^/]*$/,'');
   if(/\.(jpe?g|png|webp)$/i.test(orig)&&w<=2600)return orig;
   need=W3ST.filter(s=>s<w).pop()||250;
  }
@@ -4762,6 +4802,8 @@ function art1(a){
 let ARTCTX='';
 function art(a,ctx){
  ctx=ctx||ARTCTX;
+ /* œuvre ajoutée depuis le musée : son image vient de l’institution ; sans image libre, le cartel reste affiché */
+ if(a.x){if(!a.u)return art1(a);const p=[50,42],u=ctx=='L'?c23Big(a.u):a.u;return`<img class="ph" src="${esc(u)}" alt="${esc(a.n)}" decoding="async"${ctx=='L'?'':' loading="lazy"'} referrerpolicy="no-referrer" data-x="${a.i}" style="object-position:${p[0]}% ${p[1]}%">`}
  const own=imgSrc(a);if(own){const p=w3Pos(a);return`<img class="ph${isP(a)?' pt':''}" src="${own}" alt="${esc(a.n)}" decoding="async" style="object-position:${p[0]}% ${p[1]}%">`}
  const u=wkSrc(a);if(u)return w3Img(a,u,ctx);
  if(WKOFF||WKS[wkKey(a)]||wkGet(a)!==undefined)return art1(a);
@@ -4802,7 +4844,7 @@ function imgPanel(){
 
 /* ---------- import de toutes les images : en arrière-plan, après celles qui sont à l’écran ---------- */
 const W3BG={on:false,q:[],fast:false};
-const w3Todo=()=>A.filter(a=>!imgSrc(a)&&wkGet(a)===undefined&&!WKS[wkKey(a)]&&!WKP[wkKey(a)]);
+const w3Todo=()=>A.filter(a=>!a.x&&!imgSrc(a)&&wkGet(a)===undefined&&!WKS[wkKey(a)]&&!WKP[wkKey(a)]);
 function w3All(fast){
  if(WKOFF)return;W3BG.q=w3Todo().sort((x,y)=>(q(y.i)?1:0)-(q(x.i)?1:0)||y.r-x.r);W3BG.fast=W3BG.fast||!!fast;
  if(!W3BG.on){W3BG.on=true;w3BgStep()}w3BgUi();
@@ -4858,7 +4900,7 @@ function fitScan(){FTSC=0;
 }
 try{new MutationObserver(()=>{if(!FTSC)FTSC=requestAnimationFrame(fitScan)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 addEventListener('resize',()=>{document.querySelectorAll('.nm[data-ft]').forEach(n=>{delete n.dataset.ft;n.style.fontSize=''});if(!FTSC)FTSC=requestAnimationFrame(fitScan)},{passive:true});
-const subOf=a=>{const w=a.k=='w',ar=w?A[a.a]:a;return w?ar.n+(a.t?', '+a.t:''):a.t+' · Peintre'};
+const subOf=a=>{const w=a.k=='w',ar=w?A[a.a]:a;return w?(a.at||ar.n)+(a.t?', '+a.t:''):(a.t?a.t+' · ':'')+'Peintre'};
 
 /* ===== v22 — Ouverture des packs : révélation par rareté, Légendaire (trésor de musée), Ultra-Légendaire (relique divine) ===== */
 /* ---------- sons ---------- */
@@ -5181,7 +5223,7 @@ function vSellQ(){
  return`<div class="ov" data-a="selx"><div class="mi fuq" role="dialog" aria-modal="true" aria-label="Confirmer la mise en vente"><button class="mx" data-a="selx" aria-label="Fermer"><span data-a="selx">×</span></button><div class="tx"><span class="kick">Salle des ventes</span><h2>Mettre en vente</h2><p class="mu">Enchère de ${h}, mise à prix ${VAL[a.r-1]*2} Dollart. ${q(a.i)>1?'Il vous en restera '+(q(a.i)-1)+' exemplaire'+(q(a.i)>2?'s':'')+'.':'C’est votre seul exemplaire.'}</p></div><div class="fuqv one"><div class="c">${face(a,0)}</div></div><div class="bt"><button data-a="selx">Annuler</button><button class="pri" data-a="sellw" data-i="${a.i}">Mettre en vente</button></div></div></div>`;
 }
 
-/* ===== v22.3 — Musée universel : le catalogue patrimonial, lu par morceaux (jamais en entier) ===== */
+/* ===== v23 — Musée universel : le catalogue patrimonial, lu par morceaux (jamais en entier) ===== */
 /* deux copies possibles : celle que la collecte automatique publie sur GitHub, et celle livrée avec la page ; on lit la plus récente */
 const UNIB=['https://raw.githubusercontent.com/maxartigue-hub/Pantheon/catalogue-data/catalog/','catalog/'];
 const UCAT={peinture:'Peinture',dessin:'Dessin et aquarelle',estampe:'Estampe et gravure',photographie:'Photographie',sculpture:'Sculpture',manuscrit:'Manuscrit et enluminure',livre:'Livre et document',carte:'Carte et globe',affiche:'Affiche',textile:'Textile, tapisserie et costume',orfevrerie:'Orfèvrerie, bijou et métal',ceramique:'Céramique et verre',mobilier:'Mobilier et objet décoratif',monnaie:'Monnaie, médaille et sceau',arme:'Arme et armure',instrument:'Instrument scientifique ou de musique',archeologie:'Objet archéologique',rituel:'Objet rituel et ethnographique',architecture:'Architecture et monument',nature:'Spécimen naturel et fossile',mosaique:'Mosaïque et vitrail',autre:'Autre objet patrimonial'};
@@ -5342,7 +5384,135 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&U.det!=null){U.det=n
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a=tab]');if(t&&U.det!=null){U.det=null;U.detR=null}},true);
 document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('ufd'))U.fo=e.target.open},true);
 
-accBoot();locLoad();
+/* ===== v23 — Toutes les peintures du musée deviennent des cartes, raretés réévaluées =====
+   Les cartes ajoutées sont construites chaque semaine sur GitHub (cartes/cartes.json) à partir du musée universel :
+   leur ordre ne change jamais, les collections restent donc valables. Chargées avant l’ouverture du jeu. */
+const C23={ok:false,n:0,base:0,err:'',t:0};
+function c23Dec(u,j){if(!u)return'';if(u[0]=='^')u=j.pfx[+u[1]]+u.slice(2);return u.split('~').join(j.suf)}
+/* liens vers la fiche de l’œuvre chez son institution, d’après la clé du musée universel */
+const C23L={nga:i=>'https://www.nga.gov/collection/art-object-page.'+i+'.html',walters:i=>'https://art.thewalters.org/detail/'+i,met:i=>'https://www.metmuseum.org/art/collection/search/'+i,aic:i=>'https://www.artic.edu/artworks/'+i,
+ wikidata:i=>'https://www.wikidata.org/wiki/'+i,joconde:i=>'https://pop.culture.gouv.fr/notice/joconde/'+i,nypl:i=>'https://digitalcollections.nypl.org/items/'+i,vam:i=>'https://collections.vam.ac.uk/item/'+i+'/',
+ rijks:i=>'https://id.rijksmuseum.nl/'+i,smk:i=>'https://open.smk.dk/artwork/image/'+String(i).toLowerCase(),ia:i=>'https://archive.org/details/'+i,cma:i=>'https://www.clevelandart.org/art/'+i,moma:i=>'https://www.moma.org/collection/works/'+i};
+function c23Link(a){const m=String(a.m||''),k=m.indexOf(':'),s=m.slice(0,k),i=m.slice(k+1);return C23L[s]?C23L[s](i):'https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(a.n+' '+(A[a.a]?A[a.a].n:''))}
+/* grande image : même fichier, taille supérieure */
+function c23Big(u){
+ if(!u)return u;
+ if(/\/full\/!500,500\//.test(u))return u.replace('/full/!500,500/','/full/!1100,1100/');
+ if(/wikimedia\.org\/.*\/thumb\//.test(u))return u.replace(/\/(\d+)px-([^/]+)$/,'/1280px-$2');
+ if(/images\.nypl\.org/.test(u))return u.replace(/&t=[a-z]$/,'&t=w');
+ return u;
+}
+function c23Apply(j){
+ if(!j||j.v!==2||!Array.isArray(j.cartes))throw new Error('format inconnu');
+ if(j.base!==A.length)throw new Error('cartes d’origine différentes ('+A.length+' au lieu de '+j.base+')');
+ C23.base=A.length;
+ for(const k in j.raretes){const a=A[+k];if(a&&a.k=='w'&&j.raretes[k]>=1&&j.raretes[k]<=5)a.r=j.raretes[k]}
+ for(const c of j.cartes){
+  const i=A.length;
+  if(c[0]=='w'){const p=A[c[2]];A.push({i,k:'w',a:c[2],n:c[1],t:c[3]||'',d:'P',r:c[4]||1,h:p?p.h:40,w:'',p:'',u:c23Dec(c[5],j),m:c[6]||'',s:j.inst[c[7]]||'',at:c[8]||'',x:1})}
+  else A.push({i,k:'a',n:c[1],t:'',d:'P',r:c[2]||1,h:c[3]||40,w:'',p:'',x:1});
+ }
+ /* niveaux des peintres : ordre de célébrité calculé avec les nouvelles cartes */
+ const R=j.regles||{},P=A.filter(isP),N=P.length,u=R.paintUL||10,l=R.paintL||80,e=R.paintE||300,r=R.paintR||1000;
+ const B=[[u,10000,9400],[l,9300,7500],[e,7400,4200],[r,4100,1100],[Math.max(1,N-u-l-e-r),1000,100]];
+ P.forEach(a=>{a.f=1e7+a.i});(j.peintres||[]).forEach((i,k)=>{if(A[i]&&isP(A[i]))A[i].f=k+1});
+ P.sort((x,y)=>x.f-y.f).forEach((a,k)=>{let q=k,b=0;while(b<4&&q>=B[b][0]){q-=B[b][0];b++}const c=B[b];a.rk=k+1;a.pw=Math.round(c[1]-(c[1]-c[2])*(c[0]>1?Math.min(1,q/(c[0]-1)):0));a.r=LT.filter(t=>a.pw>=t).length+1});
+ C23.ok=true;C23.n=A.length-C23.base;
+}
+function c23Loader(on){
+ let el=document.getElementById('c23l');
+ if(!on){if(el)el.remove();return}
+ if(el)return;
+ el=document.createElement('div');el.id='c23l';el.innerHTML='<div><b>PANTHÉON</b><span>Chargement des cartes…</span><i></i></div>';document.body.appendChild(el);
+}
+async function c23Boot(){
+ const go=()=>{c23Loader(false);accBoot();locLoad();setTimeout(()=>{try{if(typeof tuto23Start=='function')tuto23Start()}catch(e){}},900)};
+ if(!/^https?:$/.test(location.protocol)){go();return}
+ c23Loader(true);const t0=Date.now();
+ for(let k=0;k<2&&!C23.ok;k++){
+  try{
+   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+   const r=await fetch('cartes/cartes.json',{signal:ac.signal});clearTimeout(to);
+   if(r.status==404)break;
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   c23Apply(await r.json());
+  }catch(e){C23.err=String(e.message||e)}
+ }
+ C23.t=Date.now()-t0;
+ go();
+}
+/* une image d’œuvre ajoutée qui ne répond pas : retour au cartel */
+document.addEventListener('error',e=>{
+ const t=e.target;if(!t||t.tagName!='IMG'||!t.dataset.x)return;
+ const a=A[+t.dataset.x];if(!a)return;a.u='';const p=t.parentElement;if(!p)return;t.insertAdjacentHTML('beforebegin',art1(a));t.remove();
+},true);
+
+/* ===== v23 — Didacticiel des nouveaux joueurs et application installable ===== */
+const TUTO_K='pantheon.tuto1';
+let TUTO=null;          /* étape en cours, ou null */
+const tutoSeen=()=>{try{return!!localStorage.getItem(TUTO_K)}catch(e){return true}};
+function tutoSteps(){
+ const nw=A.filter(a=>a.k=='w').length,np=A.filter(a=>a.k=='a').length,nl=A.filter(a=>a.r==4).length,nu=A.filter(a=>a.r==5).length;
+ return[
+  {t:'Bienvenue au PANTHÉON',p:`Collectionnez ${fmt(np)} peintres et ${fmt(nw)} œuvres, du chef-d’œuvre célèbre au tableau oublié d’un petit musée. Cette courte visite vous montre l’essentiel.`,s:null},
+  {t:'Les packs',p:'Un pack gratuit arrive toutes les 10 minutes (jusqu’à 10 en réserve). Ouvrez-le, puis balayez les cartes une à une pour les découvrir.',s:'packs'},
+  {t:'Les raretés',p:`Chaque carte a une rareté : ${RN.map((x,k)=>`<b class="r${k+1}">${x}</b>`).join(', ')}. Il existe ${fmt(nl)} Légendaires et seulement ${fmt(nu)} Ultra Légendaires : les tirer donne droit à une animation spéciale.`,s:null},
+  {t:'Votre collection',p:'Retrouvez toutes vos cartes, classées de la plus rare à la plus commune. Les peintres ont une puissance : plus ils sont célèbres, plus elle est élevée. Touchez une carte pour lire sa notice.',s:'cat'},
+  {t:'Le Salon',p:'Vos doublons servent à échanger avec d’autres collectionneurs, à faire du troc, ou à fusionner trois cartes en une carte de rareté supérieure. Les ventes rapportent des Dollart.',s:'mkt'},
+  {t:'Galerie et Musée universel',p:'Accrochez vos plus belles œuvres dans votre galerie, puis visitez-la en 3D. Le Musée universel permet de parcourir des centaines de milliers d’objets d’art et de patrimoine.',s:'gal'},
+  {t:'Missions et niveaux',p:'Les missions rapportent des Dollart et des packs. Vous gagnez un niveau toutes les 50 cartes, et une salle de galerie supplémentaire tous les 20 niveaux.',s:null},
+  {t:'Installez PANTHÉON',p:pwaHow(),s:null,inst:true}
+ ];
+}
+function tuto23Start(force){
+ if(!force&&tutoSeen())return;
+ if(!document.querySelector('nav [data-a="tab"]'))return;     /* écran de connexion : la visite attendra l’entrée dans le jeu */
+ TUTO=0;tutoPaint();
+}
+function tutoEnd(){TUTO=null;try{localStorage.setItem(TUTO_K,'1')}catch(e){}const el=document.getElementById('tuto');if(el)el.remove();document.querySelectorAll('.tuhl').forEach(x=>x.classList.remove('tuhl'))}
+function tutoPaint(){
+ const L=tutoSteps();if(TUTO==null||TUTO>=L.length){tutoEnd();return}
+ const st=L[TUTO];
+ document.querySelectorAll('.tuhl').forEach(x=>x.classList.remove('tuhl'));
+ if(st.s){const b=document.querySelector(`nav [data-k="${st.s}"]`);if(b)b.classList.add('tuhl')}
+ let el=document.getElementById('tuto');
+ if(!el){el=document.createElement('div');el.id='tuto';document.body.appendChild(el)}
+ el.innerHTML=`<div class="tub" role="dialog" aria-modal="true" aria-labelledby="tuT"><div class="tul">${pwaLogo(44)}<small>${TUTO+1} / ${L.length}</small></div><h2 id="tuT">${st.t}</h2><p>${st.p}</p>${st.inst&&PWA.can?`<button class="tui" data-a="pwainst">Installer l’application</button>`:''}<div class="tun"><button data-a="tuskip" class="tuq">Passer</button><span>${TUTO?`<button data-a="tuprev">Retour</button>`:''}<button data-a="tunext" class="tuo">${TUTO==L.length-1?'C’est parti':'Suivant'}</button></span></div><i class="tud">${L.map((_,k)=>`<u${k==TUTO?' class="on"':''}></u>`).join('')}</i></div>`;
+}
+/* ---------- application installable (PWA) ---------- */
+const PWA={ev:null,can:false,ios:/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent),std:false};
+try{PWA.std=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWA.ev=e;PWA.can=true;if(TUTO!=null)tutoPaint()});
+window.addEventListener('appinstalled',()=>{PWA.ev=null;PWA.can=false;PWA.std=true;toast('PANTHÉON est installé sur votre appareil')});
+function pwaHow(){
+ if(PWA.std)return'L’application PANTHÉON est déjà installée sur cet appareil. Bonne collection !';
+ if(PWA.ios)return'Sur iPhone ou iPad : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil ». PANTHÉON s’ouvrira comme une application, avec son logo.';
+ return'Ajoutez PANTHÉON à votre écran d’accueil : il s’ouvrira comme une application, en plein écran, avec son logo.'+(PWA.can?'':' Dans le menu du navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».');
+}
+const pwaBtn=()=>PWA.std?'':`<button data-a="pwainst">Installer l’application</button>`;
+function pwaLogo(s){return`<svg class="plogo" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#181613"/><g fill="#d8b46a"><path d="M32 11 54 23H10z"/><rect x="11" y="25" width="42" height="3" rx="1"/><rect x="14" y="30" width="5" height="18" rx="1"/><rect x="24" y="30" width="5" height="18" rx="1"/><rect x="35" y="30" width="5" height="18" rx="1"/><rect x="45" y="30" width="5" height="18" rx="1"/><rect x="10" y="49" width="44" height="3" rx="1"/><rect x="7" y="53" width="50" height="3" rx="1"/></g></svg>`}
+async function pwaInstall(){
+ if(PWA.ev){PWA.ev.prompt();try{const r=await PWA.ev.userChoice;if(r&&r.outcome=='accepted'){PWA.can=false;PWA.ev=null}}catch(e){}return}
+ toast(PWA.ios?'Safari : bouton Partager → « Sur l’écran d’accueil »':'Menu du navigateur → « Installer l’application »');
+}
+if('serviceWorker' in navigator&&/^https:$|^http:$/.test(location.protocol)&&(location.protocol=='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a=='tunext'){e.stopPropagation();TUTO++;const L=tutoSteps();if(TUTO>=L.length){tutoEnd();try{S.tab='packs';render()}catch(_){}}else tutoPaint()}
+ else if(a=='tuprev'){e.stopPropagation();TUTO=Math.max(0,TUTO-1);tutoPaint()}
+ else if(a=='tuskip'){e.stopPropagation();tutoEnd()}
+ else if(a=='tuto'){e.stopPropagation();tuto23Start(true)}
+ else if(a=='pwainst'){e.stopPropagation();pwaInstall()}
+},true);
+document.addEventListener('keydown',e=>{if(TUTO==null)return;if(e.key=='Escape')tutoEnd();else if(e.key=='ArrowRight'){TUTO++;tutoPaint()}else if(e.key=='ArrowLeft'&&TUTO>0){TUTO--;tutoPaint()}});
+/* la visite démarre dès l’entrée dans le jeu (après création du compte ou connexion) */
+setInterval(()=>{if(TUTO==null&&!tutoSeen()&&document.querySelector('nav [data-a="tab"]'))tuto23Start()},2500);
+
+const c23Cap=g=>g.length<=400?g:g.filter((a,k)=>k<300||q(a.i));
+
+c23Boot();
 </script>
 </body>
 </html>

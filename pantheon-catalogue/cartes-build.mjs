@@ -255,6 +255,8 @@ async function main() {
   const count = (arr, T) => arr.reduce((o, x) => (o[T.get(x)] = (o[T.get(x)] || 0) + 1, o), {});
   const out = { v: 2, genere: new Date().toISOString(), base, pfx: PFX, suf: SUF, inst: INST, cartes: add, raretes: rar, peintres: pf, regles: CFG };
   fs.writeFileSync(prevPath, JSON.stringify(out));
+  // images déjà trouvées par la recherche du jeu (workflow « Images des cartes ») : gardées, complétées par celles-ci
+  try { const old = JSON.parse(fs.readFileSync(path.join(OUTI, 'cartes.json'), 'utf8')).images || {}; for (const [k, v] of Object.entries(old)) if (v && v[0] && !img[k]) img[k] = v; } catch { }
   fs.writeFileSync(path.join(OUTI, 'cartes.json'), JSON.stringify({ genere: out.genere, cartes: CORE.length, avec_image: Object.keys(img).length, sans_image: CORE.length - Object.keys(img).length, images: img }));
   const rep = {
     genere: out.genere, cartes_origine: CORE.length, cartes_origine_avec_image: Object.keys(img).length,
