@@ -1,4 +1,4 @@
-# PANTHÉON — notifications envoyées appli fermée (10 packs pleins, annonces), toutes les 10 minutes.
+# PANTHÉON — notifications envoyées appli fermée (packs pleins, annonces) et abonnements Mécène, toutes les 10 minutes.
 # Nécessite le secret FIREBASE_SA (clé de compte de service Firebase) ; sans lui, le passage ne fait rien.
 name: Notifications PANTHÉON
 
@@ -21,7 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: pantheon-catalogue/notifs.mjs
+          sparse-checkout: |
+            pantheon-catalogue/notifs.mjs
+            pantheon-catalogue/mecenes.mjs
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -44,3 +46,12 @@ jobs:
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
         run: node pantheon-catalogue/notifs.mjs --modules /tmp/nm
+
+      - name: Abonnements Mécène (Stripe)
+        if: always()
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
+          MECENE_LIEN: ${{ vars.MECENE_LIEN }}
+          MECENE_PORTAIL: ${{ vars.MECENE_PORTAIL }}
+        run: node pantheon-catalogue/mecenes.mjs --modules /tmp/nm

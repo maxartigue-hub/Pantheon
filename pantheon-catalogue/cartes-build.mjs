@@ -231,7 +231,10 @@ async function main() {
   const shows = m => !!(m.u || (m.file && CI.get(m.file)));
   const room = Math.max(0, Math.min(CFG.maxNew, CFG.plafond - base - add.length));
   const cand = MP.filter(m => !dupe.has(m) && !have.has(m.key) && (shows(m) || (m.sl || 0) >= CFG.celebre));
-  const fresh = cand.sort((x, y) => (shows(y) - shows(x)) || ((y.sl || 0) - (x.sl || 0)) || (x.k - y.k)).slice(0, room);
+  // musées de la Ville de Paris (Paris Musées, images libres) : ajoutés en priorité parmi les œuvres illustrées
+  const PMI = /Petit Palais|Ville de Paris|Carnavalet|Victor Hugo|Cognacq|Vie romantique|Maison de Balzac|Art moderne de Paris|Cernuschi|Zadkine/i, pmP = m => PMI.test(m.inst || '') ? 1 : 0;
+  const fresh = cand.sort((x, y) => (shows(y) - shows(x)) || (pmP(y) - pmP(x)) || ((y.sl || 0) - (x.sl || 0)) || (x.k - y.k)).slice(0, room);
+  log(`dont musées de la Ville de Paris : ${fresh.filter(pmP).length} (sur ${cand.filter(m => pmP(m) && shows(m)).length} illustrées possibles)`);
   log(`nouvelles cartes possibles : ${cand.length} (avec image ou célèbres), ajoutées cette fois : ${fresh.length} (place : ${room})`);
   const slOf = new Map();
   for (const m of fresh) {

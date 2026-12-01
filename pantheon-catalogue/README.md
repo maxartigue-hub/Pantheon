@@ -74,6 +74,22 @@ Au premier passage, le script publie la clé publique d’envoi (`config/push`, 
 et ajoute aux règles Firestore publiées l’autorisation `match /push/{uid}` (le reste des règles est inchangé). S’il n’en a pas le droit,
 le résumé du passage donne le bloc à coller à la main dans Firestore → Règles.
 
+## Abonnement Mécène (`mecenes.mjs`, avec les notifications)
+
+4,99 € par mois, encaissés par Stripe ; aucun serveur : le passage automatique lit les paiements et écrit `subs/{uid}`.
+
+1. Stripe → Catalogue de produits : produit « PANTHÉON — Mécène », prix récurrent 4,99 € par mois.
+2. Stripe → Liens de paiement : lien vers ce prix ; après paiement, rediriger vers `https://pantheonpack.com/?mecene=merci`.
+   Le jeu ajoute lui-même l’identifiant du joueur au lien (`client_reference_id`).
+3. Stripe → Paramètres → Portail client : l’activer (résiliation, moyen de paiement), copier son lien de connexion.
+4. Stripe → Développeurs → Clés API → Clé restreinte : lecture seule sur « Checkout Sessions » et « Subscriptions ».
+5. GitHub → Settings → Secrets and variables → Actions :
+   - secret `STRIPE_KEY` = la clé restreinte (`rk_live_…`) — à ne jamais coller ailleurs ;
+   - variables `MECENE_LIEN` (lien de paiement `https://buy.stripe.com/…`) et `MECENE_PORTAIL` (`https://billing.stripe.com/…`).
+
+Le passage suivant publie les liens (`config/mecene`), ajoute la règle de lecture de `subs/{uid}` et active les abonnements payés
+(fin de période + 2 jours de grâce). Les modérateurs ont les avantages sans abonnement.
+
 ## Fichiers publiés (`catalog/`)
 
 - `f/N.json.gz` : fiches complètes, 500 par lot, compressées ; `s/N.json.gz` : résumés pour la grille. Environ 240 octets par objet au total : 1 Go ≈ 4 millions d’objets.

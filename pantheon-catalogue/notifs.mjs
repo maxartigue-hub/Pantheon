@@ -67,7 +67,7 @@ if (!rulesOk) {
 
 // 3. envois
 const PAYLOAD = {
-  packs: { title: 'PANTHÉON · vos 10 packs sont prêts', body: 'Votre stock est plein : venez les ouvrir pour ne pas perdre de packs.', tag: 'packs', url: 'https://pantheonpack.com/' },
+  packs: { title: 'PANTHÉON · votre stock de packs est plein', body: 'Venez ouvrir vos packs pour ne pas en perdre.', tag: 'packs', url: 'https://pantheonpack.com/' },
 };
 let sent = 0, gone = 0, fail = 0;
 async function send(doc, p, ttl) {
