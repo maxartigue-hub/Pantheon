@@ -1291,6 +1291,51 @@ nav .tuhl{position:relative;z-index:260;box-shadow:0 0 0 3px #d8b46a;border-radi
 .nt24.ld p{font-style:italic}
 .nt24 small{display:block;font-size:.78rem;line-height:1.4}
 .nt24 small a{color:inherit}
+
+/* ===== v25 — doublons, défis de collection, packs spéciaux ===== */
+.dsl{display:grid;gap:8px;margin:10px 0}
+.dsr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dsr>div{display:flex;flex-direction:column;gap:2px}
+.dsr small{font-size:12.5px;opacity:.75}
+.dsr.zero{opacity:.55}
+.dsb{white-space:nowrap}
+.g>.c>.cq{position:absolute;top:-7px;left:-7px;z-index:4;min-width:26px;height:26px;padding:0 6px;border-radius:13px;display:grid;place-items:center;background:#1d1a15;color:#f3ead7;font:600 12.5px var(--f,inherit);box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none}
+.sbt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+.sbt>div{display:flex;flex-direction:column;gap:3px}
+.sbt small{opacity:.75;font-size:12.5px}
+.sbg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin:12px 0}
+.sbc{border-radius:18px;padding:16px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);background:color-mix(in srgb,currentColor 3%,transparent);position:relative;overflow:hidden}
+.sbc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--rc,#999)}
+.sbc.r2{--rc:#80ae9a}.sbc.r3{--rc:#a585d6}.sbc.r4{--rc:#d2a461}.sbc.r5{--rc:#dd675e}
+.sbc.full{opacity:.6}
+.sbh{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.sbh h4{margin:2px 0 4px;font-size:1.15rem}
+.sbh p{margin:0;font-size:13px}
+.sbr{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;width:64px}
+.sbr .c.mc{width:58px}
+.sbr small{font-size:11px;text-align:center;line-height:1.2}
+.sbl{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px;font-size:13.5px}
+.sbl li{display:flex;align-items:center;gap:8px}
+.sbl:not(.ck) li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rc,#999);flex:none}
+.sbl.ck li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);flex:none}
+.sbl.ck li.ok i{background:#2f8f5b;border-color:#2f8f5b;color:#fff}
+.sbl.ck li small{margin-left:auto;opacity:.7}
+.sbq{margin-bottom:12px}
+.sbw{border-color:#c0563f}
+.sbw>div{display:flex;flex-direction:column;gap:3px}
+.sbw small{opacity:.8}
+.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+.spkb{margin-top:22px}
+.spkl{display:flex;gap:10px;flex-wrap:wrap}
+.spki{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);background:transparent;color:inherit;font:inherit;cursor:pointer;width:104px}
+.spki .c.mc{width:56px}
+.spki b{font-size:12.5px;line-height:1.2;text-align:center}
+.spki small{font-size:11px;opacity:.7}
+.spki.on{border-color:var(--rc,#999);box-shadow:0 0 0 2px var(--rc,#999)}
+.spki.r2{--rc:#80ae9a}.spki.r3{--rc:#a585d6}.spki.r4{--rc:#d2a461}.spki.r5{--rc:#dd675e}
+.pk3.spk{--gl:#999}.pk3.spk2{--gl:#80ae9a}.pk3.spk3{--gl:#a585d6}.pk3.spk4{--gl:#e2b45f}.pk3.spk5{--gl:#ff6f63}
+.pk3.spk .pfl{filter:drop-shadow(0 0 22px var(--gl)) drop-shadow(0 0 6px var(--gl))}
+.pk3.spk .t2{color:var(--gl);letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -2491,7 +2536,7 @@ let V={r:0,d:'',s:'own',c:'a'},SEL=[],F=[],CF=false,M=null;
 const save=()=>{if(!ACC.cur)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(FBON)cloudQ()};
 const $=s=>document.querySelector(s),q=i=>S.coll[i]||0,own=()=>A.filter(a=>q(a.i)),pad=n=>String(n).padStart(2,'0'),rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,c)=>p[0]-c[0]).map(x=>x[1]);
 const mono=n=>{const w=n.split(' ');return w.length>1?w[0][0]+w[w.length-1][0]:w[0][0]};
-const O=[['Réunir 5 peintres',()=>own().filter(a=>a.k=='a').length>=5],['Obtenir votre première carte Légendaire',()=>own().some(a=>a.r>=4)],['Réaliser 3 échanges',()=>S.trades>=3],['Découvrir 15 peintres',()=>own().filter(a=>a.k=='a').length>=15],['Réaliser une fusion',()=>S.fus>=1],['Obtenir un peintre de niveau Académie',()=>own().some(a=>a.k=='a'&&a.r>=3)],['Atteindre 5 000 de puissance cumulée',()=>tpw()>=5000]];
+const O=[['Réunir 5 peintres',()=>own().filter(a=>a.k=='a').length>=5],['Obtenir votre première carte Légendaire',()=>own().some(a=>a.r>=4)],['Réaliser 3 échanges',()=>S.trades>=3],['Découvrir 15 peintres',()=>own().filter(a=>a.k=='a').length>=15],['Réussir un défi de collection',()=>sbTot()>=1||S.fus>=1],['Obtenir un peintre de niveau Académie',()=>own().some(a=>a.k=='a'&&a.r>=3)],['Atteindre 5 000 de puissance cumulée',()=>tpw()>=5000]];
 
 function toast(m){const b=$('#ts');b.innerHTML='';const d=document.createElement('div');d.className='ts';d.textContent=m;b.appendChild(d);setTimeout(()=>d.remove(),3200)}
 function chk(){O.forEach((o,k)=>{if(!S.done[k]&&o[1]()){S.done[k]=1;if(S.packs<10)S.packs++;else{S.$+=100;earn(100)}toast('Objectif accompli : '+o[0]+' (+1 pack)')}})}
@@ -2575,16 +2620,16 @@ const SEC=[
  {k:'packs',l:'Packs',t:['packs','mis'],i:NI('<rect x="5.5" y="3" width="13" height="18" rx="3"/><path d="M5.5 8l2.2-1.1 2.1 1.1 2.2-1.1 2.2 1.1 2.1-1.1 2.2 1.1"/><path d="M10 14.5l2-2 2 2-2 2z"/>')},
  {k:'cat',l:'Collection',t:['cat'],i:NI('<rect x="8" y="3.5" width="11.5" height="16" rx="2.5"/><path d="M5 6.5v11.5a2.5 2.5 0 0 0 2.5 2.5h8"/>')},
  {k:'gal',l:'Galerie',t:['gal','uni'],i:NI('<path d="M4 9l8-5 8 5"/><path d="M5 9h14M6.5 9v8M10 9v8M14 9v8M17.5 9v8M4 17.5h16M3 20.5h18"/>')},
- {k:'mkt',l:'Marché',t:['salon','ven','shop'],i:NI('<path d="M5.5 8.5h13l-1.1 11a1.5 1.5 0 0 1-1.5 1.4H8.1a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>')},
+ {k:'mkt',l:'Marché',t:['salon','sbc','ven','shop'],i:NI('<path d="M5.5 8.5h13l-1.1 11a1.5 1.5 0 0 1-1.5 1.4H8.1a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>')},
  {k:'me',l:'Profil',t:FBON?['prof','fr','rank','cab']:['prof','cab'],i:''}];
-const SUBL={gal:'Ma galerie',uni:'Musée universel',packs:'Packs',mis:'Missions',salon:'Échanges',ven:'Enchères',shop:'Boutique',prof:'Ma fiche',fr:'Amis',rank:'Classement',cab:'Cabinet',mod:'Modération'},SUB={};
+const SUBL={gal:'Ma galerie',uni:'Musée universel',packs:'Packs',mis:'Missions',salon:'Échanges',sbc:'Défis',ven:'Enchères',shop:'Boutique',prof:'Ma fiche',fr:'Amis',rank:'Classement',cab:'Cabinet',mod:'Modération'},SUB={};
 function subnav(){const x=SEC.find(x=>x.t.includes(S.tab));if(!x||x.t.length<2)return'';SUB[x.k]=S.tab;return`<div class="subnav" role="tablist">${x.t.map(k=>`<button data-a="tab" data-v="${k}" role="tab"${S.tab==k?' class="on" aria-selected="true"':''}>${SUBL[k]}</button>`).join('')}</div>`}
 function render(){
  if(!ACC.cur){authView();return}
  if(FBON&&BAN){banView();return}
  if(pkBusy()){RDEF=1;return}RDEF=0;
  misLabel();
- pInit();const T={packs:['Packs',vPacks],cat:['Collection',vCat],gal:['Galerie',vGal],salon:['Échanges',vSalon],ven:['Enchères',vVen],shop:['Boutique',vShop],cab:['Cabinet',vCab],prof:['Profil',vProf],mis:['Missions',vMis],uni:['Musée universel',vUni]};if(FBON){T.rank=['Classement',vRank];T.fr=['Amis',vFriends];T.pl=['Joueur',vPlayer];T.trd=['Échange',vTrade];if(isMod())T.mod=['Modération',vMod]}if(!T[S.tab])S.tab='packs';
+ pInit();const T={packs:['Packs',vPacks],cat:['Collection',vCat],gal:['Galerie',vGal],salon:['Échanges',vSalon],ven:['Enchères',vVen],shop:['Boutique',vShop],cab:['Cabinet',vCab],prof:['Profil',vProf],mis:['Missions',vMis],uni:['Musée universel',vUni],sbc:['Défis',vSbc]};if(FBON){T.rank=['Classement',vRank];T.fr=['Amis',vFriends];T.pl=['Joueur',vPlayer];T.trd=['Échange',vTrade];if(isMod())T.mod=['Modération',vMod]}if(!T[S.tab])S.tab='packs';
  $('#app').innerHTML=`<div class="w"><header><div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M16 30a14 14 0 0 1 28 0M14 30h32M12 38l18-5 18 5zM12 39.5h36M16 41v9M23 41v9M30 41v9M37 41v9M44 41v9M10 51.5h40"/><circle cx="30" cy="14.5" r="1.6"/></svg><div><h1>PANTHÉON</h1><small>Musée imaginaire</small></div></div><div class="hr">${musHTML()}${thmHTML()}</div></header><nav aria-label="Salles">${SEC.map(x=>{const on=x.t.includes(S.tab),v=on?S.tab:(SUB[x.k]&&x.t.includes(SUB[x.k])?SUB[x.k]:x.t[0]);return x.k=='me'?`<button data-a="tab" data-v="${v}" data-k="me" class="np${on?' on':''}${NDOT.me?' dot':''}" aria-label="Profil">${avHTML().replace('<div','<span').replace(/<\/div>$/,'</span>')}<span>Profil</span></button>`:`<button data-a="tab" data-v="${v}" data-k="${x.k}" class="${on?'on':''}${NDOT[x.k]?' dot':''}">${x.i}<span>${x.l}</span></button>`}).join('')}</nav><main class="vw${S.tab!=RTAB?' in':''}">${FBON?annHTML():''}${subnav()}${T[S.tab][1]()}</main></div>`;RTAB=S.tab;
  if(S.tab!='gal')GPK=null;if(S.tab!='shop')SHP=null;
  $('#md').innerHTML=M!=null?vModal():GPK?vPick():SHP?vShopPrev():FUQ!=null?vFusQ():SELW!=null?vSellQ():U.det!=null&&S.tab=='uni'?vUniD():'';
@@ -2609,7 +2654,7 @@ function fx(r,k){
  document.body.appendChild(d);
  setTimeout(()=>{d.remove();document.body.classList.remove('sk')},u?3300:1700);
 }
-const PL=[[5,50],[10,80],[20,120],[30,200],[45,300],[60,450],[75,700],[90,1200],[120,1600],[160,2200],[220,3000],[300,4200],[400,6000],[520,9000],[650,14000]],VAL=[10,25,60,150,400];
+const PL=[[5,50],[10,80],[20,120],[30,200],[45,300],[60,450],[75,700],[90,1200],[120,1600],[160,2200],[220,3000],[300,4200],[400,6000],[520,9000],[650,14000]],VAL=[20,50,140,380,1000];
 let GS=null;
 const hs=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7),fm=ms=>{const s=Math.max(0,Math.ceil(ms/1000));const m=Math.floor(s/60);return(m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
 const RT=[[208,10],[147,30],[272,42],[40,52],[358,56]],tone=(a,l,o)=>{const t=RT[a.r-1];return o==null?'hsl('+t[0]+','+t[1]+'%,'+l+'%)':'hsla('+t[0]+','+t[1]+'%,'+l+'%,'+o+')'};
@@ -2723,7 +2768,7 @@ function shp(i){
 }
 function vShop(){
  const n=own().length;
- return`${sol()}<h3>Boutique</h3><p class="mu">Cours : 1 Dollart = 1 USD ≈ ${EUR.toFixed(2).replace('.',',')} € <small>(taux de repli fixe)</small></p><div class="of"><div>1 pack · <b>150</b> Dollart <small>(≈ ${Math.round(150*EUR)} € · stock ${S.packs}/10)</small></div><button class="pri" data-a="buy"${S.$<150||S.packs>=10?' disabled':''}>Acheter</button></div><h3>Galerie</h3>${SH.map((t,i)=>{const o=S.ow[t[0]],e=S.fr==t[0]||S.lt==t[0];return`<div class="of"><div>${t[1]} <small>· ${t[2].toLocaleString('fr-FR')} Dollart</small></div><button data-a="shp" data-i="${i}"${t[0]=='x'&&S.gal.length>=12||t[0][0]=='d'&&o?' disabled':''}>${t[0]=='x'?'Acheter':o?(t[0][0]=='d'?'Possédé':e?'Équipé':'Équiper'):'Acheter'}</button></div>`}).join('')}<h3>Paliers de collection</h3><p class="mu">${n} cartes distinctes · une récompense à chaque palier</p>${PL.map(p=>`<div class="of${S.pal[p[0]]?' ok':''}"><span>${S.pal[p[0]]?'✓':'○'} ${p[0]} cartes</span><b>+${p[1]} Dollart</b></div>`).join('')}`;
+ return`${sol()}<h3>Boutique</h3><div class="of"><div>1 pack · <b>150</b> Dollart <small>(stock ${S.packs}/10)</small></div><button class="pri" data-a="buy"${S.$<150||S.packs>=10?' disabled':''}>Acheter</button></div><h3>Galerie</h3>${SH.map((t,i)=>{const o=S.ow[t[0]],e=S.fr==t[0]||S.lt==t[0];return`<div class="of"><div>${t[1]} <small>· ${t[2].toLocaleString('fr-FR')} Dollart</small></div><button data-a="shp" data-i="${i}"${t[0]=='x'&&S.gal.length>=12||t[0][0]=='d'&&o?' disabled':''}>${t[0]=='x'?'Acheter':o?(t[0][0]=='d'?'Possédé':e?'Équipé':'Équiper'):'Acheter'}</button></div>`}).join('')}<h3>Paliers de collection</h3><p class="mu">${n} cartes distinctes · une récompense à chaque palier</p>${PL.map(p=>`<div class="of${S.pal[p[0]]?' ok':''}"><span>${S.pal[p[0]]?'✓':'○'} ${p[0]} cartes</span><b>+${p[1]} Dollart</b></div>`).join('')}`;
 }
 function vVen(){
  const op=AU.filter(a=>a.st=='open').sort((x,y)=>x.e-y.e),mine=A.filter(a=>a.k=='w'&&q(a.i)).sort((x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr'));
@@ -2793,7 +2838,7 @@ const cBody=()=>P2(EG(0,PW,0).concat([[PW,PH],[0,PH]]));
 const neg=a=>a.map(v=>-v);
 const cBand=(x1,d0,d1)=>x1<.6?NIL:P2(EG(0,x1,d0).concat(EG(0,x1,d1).reverse()));
 
-const packHTML=()=>`<div class="pfl"><div class="pbody pa"><b class="t1">PANTHÉON</b><span class="t2">BOOSTER · 5 CARTES</span><div class="t3">${TC.map(c=>`<span style="--c:${c}"></span>`).join('')}</div><i class="pdl"></i><i class="pf3"></i><i class="pf1"></i></div><div class="sr pa"></div><div class="sl pa"><i class="shd"></i><i class="pf2"></i></div><i class="pg"></i></div>`;
+const packHTML=()=>`<div class="pfl"><div class="pbody pa"><b class="t1">PANTHÉON</b><span class="t2">${spkT2()}</span><div class="t3">${TC.map(c=>`<span style="--c:${c}"></span>`).join('')}</div><i class="pdl"></i><i class="pf3"></i><i class="pf1"></i></div><div class="sr pa"></div><div class="sl pa"><i class="shd"></i><i class="pf2"></i></div><i class="pg"></i></div>`;
 
 function bit(q,x,y){
  const b=document.createElement('i'),r=Math.random(),s=1.5+r*2.5;b.className='pbit';
@@ -2839,10 +2884,10 @@ function runBack(from){
 
 /* tirage du pack : l’état est enregistré dès que la déchirure est franchie */
 function drawPack(){
- if(S.packs<1||S.pend.length)return false;
- if(S.packs>=10)S.t=Date.now();
- S.packs--;S.opened=(S.opened||0)+1;F=[];SH2=[];K=0;
- S.pend=Array.from({length:5},()=>{const a=draw();return{i:a.i,n:add(a.i)}});
+ const sp=spkCur();if((!sp&&S.packs<1)||S.pend.length)return false;
+ if(sp){S.spk.splice(SPK,1);SPK=null}else{if(S.packs>=10)S.t=Date.now();S.packs--}
+ S.opened=(S.opened||0)+1;F=[];SH2=[];K=0;
+ S.pend=Array.from({length:5},(_,k)=>{const a=sp&&k==0?drawR(sp.r):draw();return{i:a.i,n:add(a.i)}});
  S.pend.sort((a,b)=>A[a.i].r-A[b.i].r);
  gotCards(5);cnt('nc',S.pend.filter(p=>p.n).length);cnt('lg',S.pend.filter(p=>A[p.i].r>=4).length);
  S.pend.forEach(p=>wkNeed(A[p.i]));
@@ -2855,7 +2900,7 @@ function stackHTML(fl=true){
 }
 function mountStack(){const px=document.querySelector('.px');if(px)px.insertAdjacentHTML('afterbegin',stackHTML(false))}
 function startOpen(from){
- if(BUSY||S.packs<1||S.pend.length)return;
+ if(BUSY||!pkAvail()||S.pend.length)return;
  BUSY=true;pkTop();
  setTimeout(()=>{if(BUSY){BUSY=false;if(S.tab=='packs')render()}},6000);
  vib([15,25,15])
@@ -2902,8 +2947,8 @@ function vPacks(){
  const n=S.pend.length;
  if(n&&K<n)return`<div class="pk"><div class="px s">${stackHTML()}</div><p class="mu cn" id="cn">${cnTxt()}</p></div>`;
  if(n)return`<div class="row">${S.pend.slice().sort((x,y)=>A[y.i].r-A[x.i].r).map(p=>`<div class="c m">${face(A[p.i],0)}${p.n?'<span class="nw">Nouveau</span>':''}</div>`).join('')}</div><div class="bt"><button class="pri" data-a="end">Terminer</button></div>`;
- const no=S.packs<1;
- return`<div class="pk">${dust(14)}<div class="px"><div class="pk3${no?' off':''}" id="pk3"${no?'':' tabindex="0" role="button" aria-label="Pack de 5 cartes : déchirez-le pour l’ouvrir"'}>${packHTML()}</div></div><p class="mu">${S.packs} pack${S.packs>1?'s':''} restant${S.packs>1?'s':''}</p><p class="mu tm2" id="tm">${tmTxt()}</p>${no?'':'<p class="mu phint">Glissez pour déchirer · ou touchez</p>'}<button class="pri" data-a="open"${no?' disabled':''}>Ouvrir un pack</button></div>${daily()}`;
+ const no=!pkAvail();
+ return`<div class="pk">${dust(14)}<div class="px"><div class="pk3${no?' off':''}${spkCls()}" id="pk3"${no?'':' tabindex="0" role="button" aria-label="Pack de 5 cartes : déchirez-le pour l’ouvrir"'}>${packHTML()}</div></div><p class="mu">${spkCur()?'Pack spécial · une carte '+RN[spkCur().r-1]+' garantie':S.packs+' pack'+(S.packs>1?'s':'')+' restant'+(S.packs>1?'s':'')}</p><p class="mu tm2" id="tm">${tmTxt()}</p>${no?'':'<p class="mu phint">Glissez pour déchirer · ou touchez</p>'}<button class="pri" data-a="open"${no?' disabled':''}>${spkCur()?'Ouvrir le pack spécial':'Ouvrir un pack'}</button></div>${spkBar()}${daily()}`;
 }
 
 /* balayage : une carte à la fois, sans recomposer la page */
@@ -2932,7 +2977,7 @@ function advance(el,dx,dy){
  setTimeout(()=>{el.remove();PKA=Math.max(0,PKA-1);if(K>=n&&S.tab=='packs'){RDEF=0;render();try{window.scrollTo({top:0})}catch(_){}}else deferRender()},520);
 }
 function tearDown(e,q){
- if(BUSY||S.packs<1||S.pend.length)return;
+ if(BUSY||!pkAvail()||S.pend.length)return;
  TS={id:e.pointerId,x:e.clientX,t:performance.now(),m:0};
  try{q.setPointerCapture(e.pointerId)}catch(_){}
 }
@@ -3077,7 +3122,7 @@ const PIC=[
 ];
 const own2=()=>A.filter(a=>q(a.i));
 const PFR=[['Simple',()=>true,''],['Argent',()=>own2().length>=25,'25 cartes distinctes'],['Or',()=>tpw()>=20000,'20 000 de puissance cumulée'],['Panthéon',()=>own2().some(a=>a.r==5),'une carte Ultra Légendaire ou un peintre Panthéon']];
-const PTI=[['Amateur d’art',()=>true,''],['Curieux',()=>own2().length>=10,'10 cartes distinctes'],['Collectionneur',()=>own2().length>=50,'50 cartes distinctes'],['Conservateur',()=>own2().length>=150,'150 cartes distinctes'],['Négociant',()=>S.trades>=5,'5 échanges'],['Alchimiste',()=>S.fus>=3,'3 fusions'],['Mécène',()=>S.$>=2000,'2 000 Dollart en poche'],['Commissaire',()=>Object.keys(S.done).length>=5,'5 objectifs accomplis'],['Esthète',()=>own2().some(a=>a.r>=4),'une carte Légendaire'],['Gardien du Panthéon',()=>own2().some(a=>a.r==5),'une carte Ultra Légendaire ou un peintre Panthéon']];
+const PTI=[['Amateur d’art',()=>true,''],['Curieux',()=>own2().length>=10,'10 cartes distinctes'],['Collectionneur',()=>own2().length>=50,'50 cartes distinctes'],['Conservateur',()=>own2().length>=150,'150 cartes distinctes'],['Négociant',()=>S.trades>=5,'5 échanges'],['Alchimiste',()=>(S.fus||0)+sbTot()>=3,'3 défis réussis'],['Mécène',()=>S.$>=2000,'2 000 Dollart en poche'],['Commissaire',()=>Object.keys(S.done).length>=5,'5 objectifs accomplis'],['Esthète',()=>own2().some(a=>a.r>=4),'une carte Légendaire'],['Gardien du Panthéon',()=>own2().some(a=>a.r==5),'une carte Ultra Légendaire ou un peintre Panthéon']];
 /* ===== Niveaux (50 cartes), salles de galerie (tous les 20 niveaux), compteurs et missions ===== */
 function cntInit(){
  S.cnt=S.cnt||{};
@@ -3099,10 +3144,10 @@ function gotCards(n){
 /* ---------- missions ---------- */
 const wKey=t=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return dKey(d.getTime())};
 const MSK=['got','pk','nc','du','fu','tr','bd','aw','as','gh','g3','pv','lg','$e','wk'];
-function mval(k){const c=cntInit();return k=='pk'?S.opened||0:k=='fu'?S.fus||0:k=='tr'?S.trades||0:k=='wk'?own2().filter(a=>a.k=='w').length:c[k]||0}
-const MD=[['pk2','Ouvrir 2 packs','pk',2,120],['pk4','Ouvrir 4 packs','pk',4,260],['nc3','Découvrir 3 nouvelles cartes','nc',3,160],['du2','Vendre 2 doublons','du',2,100],['fu1','Réaliser une fusion','fu',1,180],['gh1','Accrocher une œuvre dans votre galerie','gh',1,80],['g31','Visiter votre galerie en 3D','g3',1,80],['bd1','Enchérir sur un lot','bd',1,120],['tr1','Réaliser un échange','tr',1,150],['pv1','Visiter la fiche d’un autre joueur','pv',1,70,1],['$300','Gagner 300 Dollart','$e',300,150]];
-const MW=[['pk15','Ouvrir 15 packs','pk',15,1000],['nc12','Découvrir 12 nouvelles cartes','nc',12,900],['fu3','Réaliser 3 fusions','fu',3,700],['tr3','Réaliser 3 échanges','tr',3,800],['aw1','Remporter une enchère','aw',1,600],['du10','Vendre 10 doublons','du',10,500],['g33','Visiter votre galerie 3 fois','g3',3,400],['$2k','Gagner 2 000 Dollart','$e',2000,700]];
-const MA=[['got','Cartes collectées','got',[100,250,500,1000,2000,4000],[300,600,1200,2500,5000,9000]],['pk','Packs ouverts','pk',[25,100,250,500,1000],[400,1000,2000,4000,8000]],['wk','Œuvres découvertes','wk',[50,150,300,500,800],[500,1200,2500,4500,8000]],['tr','Échanges réalisés','tr',[5,20,50],[500,1500,3000]],['fu','Fusions','fu',[5,20,60],[600,1600,4000]],['lg','Cartes légendaires obtenues','lg',[1,5,10,25],[1000,3000,6000,12000]],['$e','Dollart gagnés','$e',[5000,20000,50000,150000],[500,1500,3000,8000]]];
+function mval(k){const c=cntInit();return k=='pk'?S.opened||0:k=='fu'?(S.fus||0)+sbTot():k=='tr'?S.trades||0:k=='wk'?own2().filter(a=>a.k=='w').length:c[k]||0}
+const MD=[['pk2','Ouvrir 2 packs','pk',2,120],['pk4','Ouvrir 4 packs','pk',4,260],['nc3','Découvrir 3 nouvelles cartes','nc',3,160],['du2','Vendre 2 doublons','du',2,100],['fu1','Réussir un défi de collection','fu',1,180],['gh1','Accrocher une œuvre dans votre galerie','gh',1,80],['g31','Visiter votre galerie en 3D','g3',1,80],['bd1','Enchérir sur un lot','bd',1,120],['tr1','Réaliser un échange','tr',1,150],['pv1','Visiter la fiche d’un autre joueur','pv',1,70,1],['$300','Gagner 300 Dollart','$e',300,150]];
+const MW=[['pk15','Ouvrir 15 packs','pk',15,1000],['nc12','Découvrir 12 nouvelles cartes','nc',12,900],['fu3','Réussir 3 défis de collection','fu',3,700],['tr3','Réaliser 3 échanges','tr',3,800],['aw1','Remporter une enchère','aw',1,600],['du10','Vendre 10 doublons','du',10,500],['g33','Visiter votre galerie 3 fois','g3',3,400],['$2k','Gagner 2 000 Dollart','$e',2000,700]];
+const MA=[['got','Cartes collectées','got',[100,250,500,1000,2000,4000],[300,600,1200,2500,5000,9000]],['pk','Packs ouverts','pk',[25,100,250,500,1000],[400,1000,2000,4000,8000]],['wk','Œuvres découvertes','wk',[50,150,300,500,800],[500,1200,2500,4500,8000]],['tr','Échanges réalisés','tr',[5,20,50],[500,1500,3000]],['fu','Défis de collection réussis','fu',[5,20,60],[600,1600,4000]],['lg','Cartes légendaires obtenues','lg',[1,5,10,25],[1000,3000,6000,12000]],['$e','Dollart gagnés','$e',[5000,20000,50000,150000],[500,1500,3000,8000]]];
 function seedPick(L,key,n){let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;const P=L.filter(m=>!m[5]||FBON),out=[];let g=0;while(out.length<n&&out.length<P.length&&g++<5000){h=(Math.imul(h,1103515245)+12345)>>>0;const m=P[h%P.length];if(!out.includes(m))out.push(m)}return out}
 function misRoll(){
  const now=Date.now(),d=dKey(now),w=wKey(now);S.mis=S.mis||{cl:{}};const M=S.mis;M.cl=M.cl||{};
@@ -3162,8 +3207,8 @@ function pcard(){
  const P=S.prof,o=own2(),bn=PBN[P.bn]||PBN[0],ti=PTI[P.ti]&&PTI[P.ti][1]()?PTI[P.ti][0]:PTI[0][0],L=plv();
  const fp=P.fp!==''&&q(+P.fp)?A[+P.fp]:null,fw=P.fw!==''&&q(+P.fw)?A[+P.fw]:null;
  const vit=P.vit.map((v,k)=>v!=null&&q(v)?`<div class="c" data-a="insp" data-i="${v}">${face(A[v],0)}</div>`:`<div class="pve" data-a="pvs" data-i="${k}">+<small>Vitrine</small></div>`).join('');
- const bad=[[o.some(a=>a.r>=4),'Première Légendaire'],[o.some(a=>a.r==5),'Ultra Légendaire'],[o.some(a=>a.k=='a'&&a.r==5),'Peintre du Panthéon'],[S.trades>=1,'Premier échange'],[S.fus>=1,'Première fusion'],[o.length>=100,'Cent cartes'],[S.gal.filter(g=>g!=null&&q(g)).length>=6,'Galerie garnie'],[S.opened>=20,'20 packs ouverts']];
- return`<div class="pcard${P.bn==7||P.bn==4?' lt':''}" id="pcard" style="--bn:${bn[1]}"><div class="pbn"></div><div class="phd">${avHTML()}<div class="pid"><h2>${esc(pname())}</h2><span class="ptit">${ti}</span><small>${[P.ville&&esc(P.ville),P.mv&&esc(P.mv)].filter(Boolean).join(' · ')||'Collectionneur PANTHÉON'}</small></div><div class="plv"><b>${L.l}</b><small>niveau</small></div></div><i class="pbar"><u style="width:${Math.round(L.p*100)}%"></u></i>${P.bio?`<p class="pbio">« ${esc(P.bio)} »</p>`:''}${fp||fw?`<div class="pfav">${fp?`<span><small>Peintre favori</small><b>${fp.n}</b></span>`:''}${fw?`<span><small>Œuvre favorite</small><b>${fw.n}</b></span>`:''}</div>`:''}<div class="pvit">${vit}</div><div class="pst">${[[o.length,'cartes'],[o.filter(a=>a.k=='a').length,'peintres'],[o.filter(a=>a.k=='w').length,'œuvres'],[fmt(tpw()),'puissance'],[S.opened,'packs ouverts'],[S.trades,'échanges'],[S.fus,'fusions'],[fmt(S.$),'Dollart']].map(x=>`<span><b>${x[0]}</b><small>${x[1]}</small></span>`).join('')}</div><div class="pbd">${bad.map(b=>`<span class="${b[0]?'on':''}">${b[0]?'★':'☆'} ${b[1]}</span>`).join('')}</div></div>`;
+ const bad=[[o.some(a=>a.r>=4),'Première Légendaire'],[o.some(a=>a.r==5),'Ultra Légendaire'],[o.some(a=>a.k=='a'&&a.r==5),'Peintre du Panthéon'],[S.trades>=1,'Premier échange'],[(S.fus||0)+sbTot()>=1,'Premier défi'],[o.length>=100,'Cent cartes'],[S.gal.filter(g=>g!=null&&q(g)).length>=6,'Galerie garnie'],[S.opened>=20,'20 packs ouverts']];
+ return`<div class="pcard${P.bn==7||P.bn==4?' lt':''}" id="pcard" style="--bn:${bn[1]}"><div class="pbn"></div><div class="phd">${avHTML()}<div class="pid"><h2>${esc(pname())}</h2><span class="ptit">${ti}</span><small>${[P.ville&&esc(P.ville),P.mv&&esc(P.mv)].filter(Boolean).join(' · ')||'Collectionneur PANTHÉON'}</small></div><div class="plv"><b>${L.l}</b><small>niveau</small></div></div><i class="pbar"><u style="width:${Math.round(L.p*100)}%"></u></i>${P.bio?`<p class="pbio">« ${esc(P.bio)} »</p>`:''}${fp||fw?`<div class="pfav">${fp?`<span><small>Peintre favori</small><b>${fp.n}</b></span>`:''}${fw?`<span><small>Œuvre favorite</small><b>${fw.n}</b></span>`:''}</div>`:''}<div class="pvit">${vit}</div><div class="pst">${[[o.length,'cartes'],[o.filter(a=>a.k=='a').length,'peintres'],[o.filter(a=>a.k=='w').length,'œuvres'],[fmt(tpw()),'puissance'],[S.opened,'packs ouverts'],[S.trades,'échanges'],[(S.fus||0)+sbTot(),'défis'],[fmt(S.$),'Dollart']].map(x=>`<span><b>${x[0]}</b><small>${x[1]}</small></span>`).join('')}</div><div class="pbd">${bad.map(b=>`<span class="${b[0]?'on':''}">${b[0]?'★':'☆'} ${b[1]}</span>`).join('')}</div></div>`;
 }
 function vProf(){
  const P=S.prof,o=own2(),pa=o.filter(a=>a.k=='a').sort((x,y)=>x.rk-y.rk),wk=o.filter(a=>a.k=='w').sort((x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr'));
@@ -4241,7 +4286,7 @@ function vShop(){
  const st=(t,k)=>k=='x'?(S.gal.length>=12?'Complet':fmt(t[2])+' Dollart'):own2s(k)?(k[0]=='d'?'Possédé':eq(k)?'Équipé':'Possédé · équiper'):fmt(t[2])+' Dollart';
  const tile=(t,i)=>{const k=t[0],o=own2s(k)||k=='x'&&S.gal.length>=12;return`<button class="sht${o?' own':''}${eq(k)?' eq':''}" data-a="shv" data-i="${i}"><span class="shi${THB[k]&&THB[k]!='-'?' ok':''}"><img data-thb="${k}" alt="" onerror="this.removeAttribute('src');this.parentElement.classList.remove('ok')"${THB[k]&&THB[k]!='-'?` src="${THB[k]}"`:''}></span><b>${t[1]}</b><small>${st(t,k)}</small></button>`};
  setTimeout(shopThumbs,60);
- return`${sol()}<h3>Boutique</h3><p class="mu">Cours : 1 Dollart = 1 USD ≈ ${EUR.toFixed(2).replace('.',',')} € <small>(taux de repli fixe)</small></p><div class="of"><div>1 pack · <b>150</b> Dollart <small>(≈ ${Math.round(150*EUR)} € · stock ${S.packs}/10)</small></div><button class="pri" data-a="buy"${S.$<150||S.packs>=10?' disabled':''}>Acheter</button></div>
+ return`${sol()}<h3>Boutique</h3><div class="of"><div>1 pack · <b>150</b> Dollart <small>(stock ${S.packs}/10)</small></div><button class="pri" data-a="buy"${S.$<150||S.packs>=10?' disabled':''}>Acheter</button></div>
 <h3>Cadres et lumières</h3><div class="shg">${SH.map((t,i)=>t[0][0]=='f'||t[0][0]=='l'?tile(t,i):'').join('')}</div>
 <h3>Décorations de la galerie</h3><p class="mu">Touchez un objet pour le voir en 3D avant de l’acheter.</p><div class="shg">${SH.map((t,i)=>t[0][0]=='d'||t[0]=='x'?tile(t,i):'').join('')}</div>
 <h3>Paliers de collection</h3><p class="mu">${n} cartes distinctes · une récompense à chaque palier</p>${PL.map(p=>`<div class="of${S.pal[p[0]]?' ok':''}"><span>${S.pal[p[0]]?'✓':'○'} ${p[0]} cartes</span><b>+${p[1]} Dollart</b></div>`).join('')}`;
@@ -4350,8 +4395,8 @@ const b36=ids=>ids.map(i=>(+i).toString(36)).join(',');
 const unb36=s=>String(s||'').split(',').filter(Boolean).map(x=>parseInt(x,36)).filter(i=>A[i]);
 const okCard=i=>Number.isInteger(i)&&!!A[i];
 const okW=i=>okCard(i)&&A[i].k=='w';
-const BADGES=()=>{const o=own2();return[o.some(a=>a.r>=4),o.some(a=>a.r==5),o.some(a=>a.k=='a'&&a.r==5),S.trades>=1,S.fus>=1,o.length>=100,S.gal.filter(g=>g!=null&&q(g)).length>=6,S.opened>=20]};
-const BADGEN=['Première Légendaire','Ultra Légendaire','Peintre du Panthéon','Premier échange','Première fusion','Cent cartes','Galerie garnie','20 packs ouverts'];
+const BADGES=()=>{const o=own2();return[o.some(a=>a.r>=4),o.some(a=>a.r==5),o.some(a=>a.k=='a'&&a.r==5),S.trades>=1,(S.fus||0)+sbTot()>=1,o.length>=100,S.gal.filter(g=>g!=null&&q(g)).length>=6,S.opened>=20]};
+const BADGEN=['Première Légendaire','Ultra Légendaire','Peintre du Panthéon','Premier échange','Premier défi','Cent cartes','Galerie garnie','20 packs ouverts'];
 function navUpd(){const m=SEC.find(x=>x.k=='me');if(m)m.t=FBON?['prof','fr','rank','cab'].concat(isMod()?['mod']:[]):['prof','cab']}
 /* fiche publique complète (lue quand on visite un joueur) */
 function pubFull(){
@@ -4361,7 +4406,7 @@ function pubFull(){
   vl:String(P.ville||'').slice(0,28),mv:String(P.mv||'').slice(0,40),bio:String(P.bio||'').slice(0,140),
   fp:P.fp!==''&&q(+P.fp)?+P.fp:-1,fw:P.fw!==''&&q(+P.fw)?+P.fw:-1,vit:(P.vit||[null,null,null]).slice(0,3).map(okv),
   gal:S.gal.slice(0,12).map(okv),gx:(S.gx||[]).flat().slice(0,64).map(okv),gf:S.fr||'',gl:S.lt||'',gw:+S.wall||0,gd:Object.keys(S.ow||{}).filter(k=>S.ow[k]).slice(0,24),
-  op:S.opened||0,tr:S.trades||0,fu:S.fus||0,bd:BADGES().reduce((m,b,k)=>m|(b?1<<k:0),0),cl:cl24()};
+  op:S.opened||0,tr:S.trades||0,fu:(S.fus||0)+sbTot(),bd:BADGES().reduce((m,b,k)=>m|(b?1<<k:0),0),cl:cl24()};
 }
 let LASTPUB='';
 function pubFlush(){
@@ -4436,7 +4481,7 @@ function pavOf(D){
 function pcardOf(D){
  const n=x=>Math.max(0,Math.floor(+x||0)),bn=PBN[D.bn]||PBN[0],fp=okCard(D.fp)?A[D.fp]:null,fw=okCard(D.fw)?A[D.fw]:null;
  const vit=(Array.isArray(D.vit)?D.vit:[]).filter(okCard).map(v=>`<div class="c" data-a="insp" data-i="${v}">${face(A[v],0)}</div>`).join('')||'<p class="mu" style="grid-column:1/-1;margin:0">Vitrine vide.</p>';
- return`<div class="pcard${D.bn==7||D.bn==4?' lt':''}" style="--bn:${bn[1]}"><div class="pbn"></div><div class="phd">${pavOf(D)}<div class="pid"><h2>${esc(String(D.n||'Collectionneur').slice(0,20))}</h2><span class="ptit">${esc(String(D.ti||'Amateur d’art').slice(0,40))}</span><small>${[D.vl&&esc(String(D.vl).slice(0,28)),D.mv&&esc(String(D.mv).slice(0,40))].filter(Boolean).join(' · ')||'Collectionneur PANTHÉON'}</small></div><div class="plv"><b>${n(D.lv)||1}</b><small>niveau</small></div></div><i class="pbar"><u style="width:${Math.min(100,n(D.lp))}%"></u></i>${D.bio?`<p class="pbio">« ${esc(String(D.bio).slice(0,140))} »</p>`:''}${fp||fw?`<div class="pfav">${fp?`<span><small>Peintre favori</small><b>${fp.n}</b></span>`:''}${fw?`<span><small>Œuvre favorite</small><b>${fw.n}</b></span>`:''}</div>`:''}<div class="pvit">${vit}</div><div class="pst">${[[n(D.c),'cartes'],[n(D.pa),'peintres'],[n(D.wk),'œuvres'],[fmt(n(D.pw)),'puissance'],[n(D.op),'packs ouverts'],[n(D.tr),'échanges'],[n(D.fu),'fusions']].map(x=>`<span><b>${x[0]}</b><small>${x[1]}</small></span>`).join('')}</div><div class="pbd">${BADGEN.map((b,k)=>{const on=(n(D.bd)>>k)&1;return`<span class="${on?'on':''}">${on?'★':'☆'} ${b}</span>`}).join('')}</div></div>`;
+ return`<div class="pcard${D.bn==7||D.bn==4?' lt':''}" style="--bn:${bn[1]}"><div class="pbn"></div><div class="phd">${pavOf(D)}<div class="pid"><h2>${esc(String(D.n||'Collectionneur').slice(0,20))}</h2><span class="ptit">${esc(String(D.ti||'Amateur d’art').slice(0,40))}</span><small>${[D.vl&&esc(String(D.vl).slice(0,28)),D.mv&&esc(String(D.mv).slice(0,40))].filter(Boolean).join(' · ')||'Collectionneur PANTHÉON'}</small></div><div class="plv"><b>${n(D.lv)||1}</b><small>niveau</small></div></div><i class="pbar"><u style="width:${Math.min(100,n(D.lp))}%"></u></i>${D.bio?`<p class="pbio">« ${esc(String(D.bio).slice(0,140))} »</p>`:''}${fp||fw?`<div class="pfav">${fp?`<span><small>Peintre favori</small><b>${fp.n}</b></span>`:''}${fw?`<span><small>Œuvre favorite</small><b>${fw.n}</b></span>`:''}</div>`:''}<div class="pvit">${vit}</div><div class="pst">${[[n(D.c),'cartes'],[n(D.pa),'peintres'],[n(D.wk),'œuvres'],[fmt(n(D.pw)),'puissance'],[n(D.op),'packs ouverts'],[n(D.tr),'échanges'],[n(D.fu),'défis']].map(x=>`<span><b>${x[0]}</b><small>${x[1]}</small></span>`).join('')}</div><div class="pbd">${BADGEN.map((b,k)=>{const on=(n(D.bd)>>k)&1;return`<span class="${on?'on':''}">${on?'★':'☆'} ${b}</span>`}).join('')}</div></div>`;
 }
 function vPlayer(){
  const P=PLV,back=`<div class="bt" style="justify-content:flex-start;margin:0 0 12px"><button data-a="plb">← Retour</button></div>`;
@@ -5482,7 +5527,7 @@ function tutoSteps(){
   {t:'Les packs',p:'Un pack gratuit arrive toutes les 10 minutes (jusqu’à 10 en réserve). Ouvrez-le, puis balayez les cartes une à une pour les découvrir.',s:'packs'},
   {t:'Les raretés',p:`Chaque carte a une rareté : ${RN.map((x,k)=>`<b class="r${k+1}">${x}</b>`).join(', ')}. Il existe ${fmt(nl)} Légendaires et seulement ${fmt(nu)} Ultra Légendaires : les tirer donne droit à une animation spéciale.`,s:null},
   {t:'Votre collection',p:'Retrouvez toutes vos cartes, classées de la plus rare à la plus commune. Les peintres ont une puissance : plus ils sont célèbres, plus elle est élevée. Touchez une carte pour lire sa notice et l’ajouter à vos favoris ★.',s:'cat'},
-  {t:'Le Salon',p:'Vos doublons servent à échanger avec d’autres collectionneurs, à faire du troc, ou à fusionner trois cartes en une carte de rareté supérieure. Les ventes rapportent des Dollart.',s:'mkt'},
+  {t:'Le Marché',p:'Vendez vos doublons contre des Dollart (prix fixe selon la rareté), échangez avec vos amis, et relevez les défis de collection : des cartes défaussées contre des packs spéciaux, jusqu’à une Ultra Légendaire garantie.',s:'mkt'},
   {t:'Galerie et Musée universel',p:'Accrochez vos plus belles œuvres dans votre galerie, puis visitez-la en 3D. Le Musée universel permet de parcourir des centaines de milliers d’objets d’art et de patrimoine.',s:'gal'},
   {t:'Missions et niveaux',p:'Les missions rapportent des Dollart et des packs. Vous gagnez un niveau toutes les 50 cartes, et une salle de galerie supplémentaire tous les 20 niveaux.',s:null},
   {t:'Installez PANTHÉON',p:pwaHow(),s:null,inst:true}
@@ -5757,6 +5802,172 @@ document.addEventListener('click',e=>{
  else if(a=='ntopt'){e.stopPropagation();const k=b.dataset.k;NT[k]=NT[k]?0:1;ntSave();render();pushSync()}
  else if(a=='nttest'){e.stopPropagation();ntShow('PANTHÉON','Les notifications fonctionnent sur cet appareil.','test').then(ok=>{if(!ok)toast('Notification impossible : vérifiez les autorisations.')})}
 },true);
+
+/* ===== v25 — doublons vendus en Dollart, défis de collection (packs spéciaux), aperçu 3D économe ===== */
+
+/* ---------- aperçu 3D de l’onglet Galerie : un seul contexte WebGL, scène reconstruite seulement si l’accrochage change ----------
+   (avant : un contexte WebGL et une scène complète recréés à chaque affichage ; avec 9 ou 12 cadres, Safari sur iPhone
+   finissait par manquer de mémoire et rechargeait la page au moment d’accrocher une œuvre) */
+function g3Free(sc){
+ sc.traverse(o=>{
+  if(o.geometry)o.geometry.dispose();
+  if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m)return;['map','bumpMap','normalMap','roughnessMap','metalnessMap','emissiveMap','alphaMap','aoMap','lightMap'].forEach(k=>{if(m[k]&&m[k].dispose)m[k].dispose()});if(m.dispose)m.dispose()});
+ });
+}
+const g3Key=()=>JSON.stringify([S.gal,S.gx||[],S.ow||{},S.fr||'',S.lt||'',+S.wall||0,document.documentElement.dataset.theme||'',A.length]);
+function mountPrev(){
+ const nc=document.getElementById('g3p');
+ if(!nc||!window.THREE||G3){if(GP)GP.stop();return}
+ const key=g3Key();
+ if(GP){
+  if(GP.cv!==nc)nc.replaceWith(GP.cv);
+  if(GP.cv.parentElement)GP.cv.parentElement.classList.add('live');
+  if(GP.key!==key)GP.rebuild(key);
+  GP.size();return;
+ }
+ const cv=nc;let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){return}
+ cv.parentElement.classList.add('live');
+ g3R(R);let B=g3Build(R);const cam=new THREE.PerspectiveCamera(56,1,.05,60),t0=performance.now();let raf=0;
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ function f(t){
+  if(!GP)return;
+  if(!cv.isConnected){GP.stop();return}
+  /* rien à dessiner quand une fenêtre recouvre l’aperçu (choix d’une œuvre, fiche) */
+  if(!document.hidden&&M==null&&!GPK){const s=(t-t0)/1000;cam.position.set(Math.sin(s*.06)*(B.W/2-2.6),1.62,1.4+Math.sin(s*.045)*.8);cam.rotation.set(-.03,Math.sin(s*.09)*.85,0,'YXZ');R.render(B.sc,cam)}
+  raf=requestAnimationFrame(f);
+ }
+ size();addEventListener('resize',size);raf=requestAnimationFrame(f);
+ GP={cv,key,size,
+  rebuild(k){try{g3Free(B.sc)}catch(e){}B=g3Build(R);GP.key=k},
+  stop(){cancelAnimationFrame(raf);removeEventListener('resize',size);try{g3Free(B.sc)}catch(e){}try{R.dispose();R.forceContextLoss&&R.forceContextLoss()}catch(e){}GP=null}};
+}
+
+/* ---------- doublons : vendus uniquement contre des Dollart, prix fixe par rareté ---------- */
+let DSC=null,DSN=30;
+const dupN=r=>A.reduce((s,a)=>s+(a.r==r||!r?Math.max(0,q(a.i)-1):0),0);
+const dupV=r=>r?dupN(r)*VAL[r-1]:[1,2,3,4,5].reduce((s,x)=>s+dupN(x)*VAL[x-1],0);
+function dupSell(r){
+ let n=0,v=0;
+ A.forEach(a=>{if((!r||a.r==r)&&q(a.i)>1){const k=q(a.i)-1;S.coll[a.i]=1;n+=k;v+=k*VAL[a.r-1]}});
+ DSC=null;if(!n){render();return}
+ S.$+=v;cnt('du',n);earn(v);toast(n+' doublon'+(n>1?'s':'')+' vendu'+(n>1?'s':'')+' : +'+fmt(v)+' Dollart');vib([10,30,10]);commit();
+}
+function vSalon(){
+ const sp=A.filter(a=>q(a.i)>1).sort((x,y)=>y.r-x.r||x.n.localeCompare(y.n,'fr')),all=dupN(0);
+ const btn=(r,lab)=>{const v=dupV(r),c=DSC===r;return`<button class="${c?'pri ':''}dsb" data-a="dsell" data-i="${r}"${v?'':' disabled'}>${c?'Confirmer · +'+fmt(v)+' Dollart':lab}</button>`};
+ const rows=[5,4,3,2,1].map(r=>{const n=dupN(r);return`<div class="of dsr${n?'':' zero'}"><div><em class="r${r}">${RN[r-1]}</em><small>${fmt(VAL[r-1])} Dollart l’unité${n?' · '+n+' doublon'+(n>1?'s':''):''}</small></div>${n?btn(r,'Vendre · +'+fmt(n*VAL[r-1])):'<span class="mu">—</span>'}</div>`}).join('');
+ return`${sol()}<h3>Vendre ses doublons</h3><p class="mu">Les doublons s’échangent uniquement contre des Dollart, au prix fixe de leur rareté. Un exemplaire de chaque carte est toujours conservé.</p>
+<div class="dsl">${rows}</div>${all>1?`<div class="bt" style="justify-content:flex-start">${btn(0,'Tout vendre · +'+fmt(dupV(0))+' Dollart')}</div>`:''}
+${sp.length?`<h4>Vos doublons</h4><p class="mu" style="font-size:12.5px">Touchez une carte pour la voir ou en vendre un seul exemplaire.</p><div class="g">${sp.slice(0,DSN).map(a=>`<div class="c" data-a="insp" data-i="${a.i}">${face(a,q(a.i))}<span class="cq">×${q(a.i)-1}</span></div>`).join('')}</div>${sp.length>DSN?`<div class="bt"><button data-a="dsmore">Afficher plus</button></div>`:''}`:'<p class="mu">Aucun doublon pour le moment.</p>'}
+<div class="of sbt"><div><b>Défis de collection</b><small>Défaussez des cartes pour gagner des packs spéciaux, jusqu’à une Ultra Légendaire garantie.</small></div><button class="pri" data-a="tab" data-v="sbc">Voir les défis</button></div>
+${FBON?vTrades():''}`;
+}
+
+/* ---------- défis de collection (packs spéciaux, limites par semaine) ---------- */
+/* conditions : ['r',R,n] au moins n cartes de rareté ≥ R · ['pa',n] n peintres différents · ['ka',n] n cartes Peintre · ['same',n] n œuvres d’un même peintre */
+const SBD=[
+ {id:'cab',n:'Cabinet de curiosités',d:'Faites de la place : six cartes de votre choix, de peintres variés.',k:6,c:[['pa',4]],rw:2,lim:7},
+ {id:'ref',n:'Salon des refusés',d:'Huit cartes, dont la moitié au moins de rareté Rare.',k:8,c:[['r',2,4],['pa',6]],rw:3,lim:5},
+ {id:'mai',n:'Atelier du maître',d:'Cinq œuvres d’un seul et même peintre.',k:5,c:[['same',5]],rw:3,lim:3},
+ {id:'gs',n:'Grand Salon',d:'Douze cartes, dont cinq Épiques et trois peintres.',k:12,c:[['r',3,5],['ka',3],['pa',10]],rw:4,lim:2},
+ {id:'pan',n:'Panthéon',d:'Le défi ultime : deux Légendaires, huit Épiques, quinze peintres différents.',k:20,c:[['r',4,2],['r',3,8],['ka',5],['pa',15]],rw:5,lim:1}];
+let SBQ=null,SBS=[],SBF=false;
+const pOf=i=>A[i].k=='a'?i:A[i].a;
+const RNS=['Commune','Rare','Épique','Légendaire','Ultra Légendaire'],RNP=['Communes','Rares','Épiques','Légendaires','Ultra Légendaires'];
+const sbLab=c=>c[0]=='r'?`Au moins ${c[2]} carte${c[2]>1?'s':''} ${(c[2]>1?RNP:RNS)[c[1]-1]}${c[1]<5?' ou plus':''}`:c[0]=='pa'?`Au moins ${c[1]} peintres différents`:c[0]=='ka'?`Au moins ${c[1]} cartes Peintre`:`${c[1]} œuvres d’un même peintre`;
+function sbHave(c,L){
+ if(c[0]=='r')return L.filter(i=>A[i].r>=c[1]).length;
+ if(c[0]=='pa')return new Set(L.map(pOf)).size;
+ if(c[0]=='ka')return L.filter(i=>A[i].k=='a').length;
+ const m={};L.forEach(i=>{if(A[i].k=='w')m[A[i].a]=(m[A[i].a]||0)+1});return Math.max(0,...Object.values(m));
+}
+const sbNeed=c=>c[0]=='r'?c[2]:c[1];
+function sbCheck(d,L){const r=d.c.map(c=>({l:sbLab(c),h:sbHave(c,L),n:sbNeed(c)}));r.unshift({l:d.k+' cartes',h:L.length,n:d.k,x:1});r.forEach(o=>o.ok=o.x?o.h==o.n:o.h>=o.n);return r}
+function sbWeek(){const w=wKey(Date.now());S.sbc=S.sbc||{w,n:{},tot:0};if(S.sbc.w!=w){S.sbc.w=w;S.sbc.n={}}return S.sbc}
+const sbUsed=id=>sbWeek().n[id]||0;
+/* cartes protégées : favoris, œuvres accrochées dans la galerie, vitrine du profil (leur dernier exemplaire n’est jamais défaussé) */
+function sbProt(){const p=new Set(Object.keys(S.fav||{}).map(Number));allGal().forEach(g=>g.forEach(x=>{if(x!=null)p.add(x)}));((S.prof&&S.prof.vit)||[]).forEach(x=>{if(x!=null)p.add(+x)});return p}
+function sbAv(P){return i=>Math.max(0,q(i)-(P.has(i)?1:0))}
+/* composition automatique : doublons d’abord, cartes les moins rares possible, peintres variés */
+function sbAuto(d){
+ const P=sbProt(),av=sbAv(P),pool=[];
+ A.forEach(a=>{const n=av(a.i);for(let k=0;k<n;k++)pool.push({i:a.i,r:a.r,u:q(a.i)-k<=1?1:0,p:pOf(a.i)})});
+ const cost=x=>x.r*10+x.u*35+(A[x.i].k=='a'?2:0);
+ pool.sort((x,y)=>cost(x)-cost(y));
+ const out=[],used=new Map(),take=x=>{out.push(x.i);used.set(x,1)},free=f=>pool.filter(x=>!used.has(x)&&f(x));
+ const same=d.c.find(c=>c[0]=='same');
+ if(same){const by={};free(x=>A[x.i].k=='w').forEach(x=>{(by[x.p]=by[x.p]||[]).push(x)});const best=Object.values(by).filter(g=>g.length>=same[1]).sort((g,h)=>g.slice(0,same[1]).reduce((s,x)=>s+cost(x),0)-h.slice(0,same[1]).reduce((s,x)=>s+cost(x),0))[0];if(best)best.slice(0,same[1]).forEach(take)}
+ d.c.filter(c=>c[0]=='r').sort((x,y)=>y[1]-x[1]).forEach(c=>{let h=sbHave(c,out);if(h>=c[2])return;
+  const seen=new Set(out.map(pOf));const L=free(x=>x.r>=c[1]).sort((x,y)=>cost(x)-cost(y)+(seen.has(x.p)?3:0)-(seen.has(y.p)?3:0));
+  for(const x of L){if(h>=c[2]||out.length>=d.k)break;take(x);seen.add(x.p);h++}});
+ d.c.filter(c=>c[0]=='ka').forEach(c=>{let h=sbHave(c,out);for(const x of free(x=>A[x.i].k=='a')){if(h>=c[1]||out.length>=d.k)break;take(x);h++}});
+ while(out.length<d.k){const seen=new Set(out.map(pOf)),L=free(()=>true);if(!L.length)break;const x=L.find(x=>!seen.has(x.p))||L[0];take(x)}
+ return out;
+}
+function sbMiss(d,L){return sbCheck(d,L).filter(o=>!o.ok).map(o=>o.l+(o.x?'':` (${o.h}/${o.n})`))}
+function vSbc(){
+ const W=sbWeek();
+ if(SBQ){const d=SBD.find(x=>x.id==SBQ);if(d)return vSbcQ(d)}
+ const tot=SBD.reduce((s,d)=>s+d.lim,0),done=SBD.reduce((s,d)=>s+Math.min(d.lim,sbUsed(d.id)),0);
+ return`<h3>Défis de collection</h3><p class="mu">Remplissez les conditions avec vos cartes : elles sont défaussées et vous recevez un pack spécial, avec une carte de la rareté annoncée garantie. Les limites repartent à zéro chaque lundi.</p><p class="mu" style="font-size:12.5px">Cette semaine : ${done} / ${tot} défis · ${W.tot||0} réussi${(W.tot||0)>1?'s':''} au total${S.spk&&S.spk.length?` · <button class="lnk" data-a="tab" data-v="packs">${S.spk.length} pack${S.spk.length>1?'s':''} spécia${S.spk.length>1?'ux':'l'} à ouvrir</button>`:''}</p>
+<div class="sbg">${SBD.map(d=>{const u=sbUsed(d.id),full=u>=d.lim;return`<div class="sbc r${d.rw}${full?' full':''}"><div class="sbh"><div><span class="kick">Défi · ${u}/${d.lim} cette semaine</span><h4>${d.n}</h4><p class="mu">${d.d}</p></div><div class="sbr"><div class="c mc">${cxBack(d.rw)}</div><small><em class="r${d.rw}">${RN[d.rw-1]}</em> garantie</small></div></div><ul class="sbl"><li>${d.k} cartes</li>${d.c.map(c=>`<li>${sbLab(c)}</li>`).join('')}</ul><div class="bt" style="justify-content:flex-start;margin:0"><button class="pri" data-a="sbo" data-id="${d.id}"${full?' disabled':''}>${full?'Limite de la semaine atteinte':'Composer'}</button></div></div>`}).join('')}</div>
+<p class="mu" style="font-size:12.5px">Vos favoris ★, les œuvres accrochées dans votre galerie et celles de votre vitrine sont protégés : leur dernier exemplaire n’est jamais défaussé.</p>`;
+}
+function vSbcQ(d){
+ const P=sbProt(),av=sbAv(P),ids=A.filter(a=>av(a.i)>0).map(a=>a.i);
+ SBS=SBS.filter((x,k)=>av(x)>=SBS.slice(0,k+1).filter(y=>y==x).length).slice(0,d.k);
+ const ck=sbCheck(d,SBS),ok=ck.every(o=>o.ok),full=sbUsed(d.id)>=d.lim,last=SBS.filter((x,k)=>q(x)-SBS.slice(0,k+1).filter(y=>y==x).length<1).length;
+ return`<div class="bt" style="justify-content:flex-start;margin:0 0 12px"><button data-a="sbb">← Défis</button></div>
+<div class="sbc r${d.rw} sbq"><div class="sbh"><div><span class="kick">Défi · ${sbUsed(d.id)}/${d.lim} cette semaine</span><h4>${d.n}</h4><p class="mu">Récompense : pack spécial, une carte <em class="r${d.rw}">${RN[d.rw-1]}</em> garantie.</p></div><div class="sbr"><div class="c mc">${cxBack(d.rw)}</div></div></div>
+<ul class="sbl ck">${ck.map(o=>`<li class="${o.ok?'ok':''}"><i aria-hidden="true">${o.ok?'✓':'○'}</i>${o.l}<small>${o.h} / ${o.n}</small></li>`).join('')}</ul></div>
+<div class="selr"><span class="mu">Sélection · ${SBS.length}/${d.k}</span>${SBS.length?mcs(SBS,'sbu'):'<span class="mu">Touchez des cartes ci-dessous, ou composez automatiquement.</span>'}</div>
+${SBF&&ok?`<div class="of sbw"><div><b>Défausser ces ${SBS.length} cartes ?</b><small>Elles quitteront votre collection${last?`, dont ${last} dernier${last>1?'s':''} exemplaire${last>1?'s':''}`:''}. Action définitive.</small></div></div>`:''}
+<div class="bt" style="justify-content:flex-start"><button class="pri" data-a="sbgo"${ok&&!full?'':' disabled'}>${SBF&&ok?'Confirmer et recevoir le pack':'Valider le défi'}</button><button data-a="sbauto">Composer automatiquement</button><button data-a="sbclr"${SBS.length?'':' disabled'}>Vider</button></div>
+<h4>Vos cartes disponibles</h4><p class="mu" style="font-size:12.5px">Les nombres indiquent les exemplaires utilisables (cartes protégées : un exemplaire gardé).</p>
+${cpk('sbc',ids,{act:'sbs',sel:SBS,av:a=>av(a.i),empty:'Aucune carte disponible : ouvrez des packs.'})}`;
+}
+function sbRun(){
+ const d=SBD.find(x=>x.id==SBQ);if(!d)return;
+ const P=sbProt(),av=sbAv(P),cnt2={};SBS.forEach(i=>cnt2[i]=(cnt2[i]||0)+1);
+ if(sbUsed(d.id)>=d.lim||!sbCheck(d,SBS).every(o=>o.ok)||Object.entries(cnt2).some(([i,n])=>av(+i)<n)){SBF=false;toast('Sélection invalide : vérifiez les conditions');render();return}
+ rm(SBS);const W=sbWeek();W.n[d.id]=(W.n[d.id]||0)+1;W.tot=(W.tot||0)+1;
+ S.spk=Array.isArray(S.spk)?S.spk:[];S.spk.push({r:d.rw,d:d.id,t:Date.now()});
+ SBS=[];SBQ=null;SBF=false;vib([20,40,20,40,60]);
+ toast('Défi réussi : pack '+RN[d.rw-1]+' garanti obtenu');
+ SPK=S.spk.length-1;S.tab='packs';commit();try{window.scrollTo({top:0})}catch(_){}
+}
+
+/* ---------- packs spéciaux : ouverts comme un pack normal, une carte de la rareté annoncée garantie ---------- */
+let SPK=null;
+const spkCur=()=>SPK!=null&&Array.isArray(S.spk)&&S.spk[SPK]?S.spk[SPK]:null;
+const pkAvail=()=>!!spkCur()||S.packs>=1;
+const spkCls=()=>{const s=spkCur();return s?' spk spk'+s.r:''};
+const spkT2=()=>{const s=spkCur();return s?'PACK SPÉCIAL · '+RN[s.r-1].toUpperCase()+' GARANTIE':'BOOSTER · 5 CARTES'};
+function drawR(r){const t=Math.random()<.2?'a':'w',l=A.filter(a=>a.r==r&&a.k==t);return rnd(l.length?l:A.filter(a=>a.r==r))}
+function spkBar(){
+ const L=Array.isArray(S.spk)?S.spk:[],c=spkCur();if(!L.length)return'';
+ return`<div class="spkb"><h3>Packs spéciaux</h3><p class="mu">Gagnés dans les défis de collection : cinq cartes, dont une de la rareté annoncée garantie.</p><div class="spkl">${L.map((s,k)=>`<button class="spki r${s.r}${SPK===k?' on':''}" data-a="spk" data-i="${k}"><span class="c mc">${cxBack(s.r)}</span><b>Pack ${RN[s.r-1]}</b><small>${SPK===k?'Prêt à ouvrir':'Choisir'}</small></button>`).join('')}</div>${c?`<div class="bt"><button data-a="spk" data-i="-1">Revenir aux packs normaux</button></div>`:''}</div>`;
+}
+
+/* ---------- actions ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+ if(a=='dsell'){e.stopPropagation();if(DSC===i)dupSell(i);else{DSC=i;keepY(render)}}
+ else if(a=='dsmore'){e.stopPropagation();DSN+=60;keepY(render)}
+ else if(a=='sbo'){e.stopPropagation();SBQ=b.dataset.id;SBS=[];SBF=false;render();try{window.scrollTo({top:0})}catch(_){}}
+ else if(a=='sbb'){e.stopPropagation();SBQ=null;SBS=[];SBF=false;render()}
+ else if(a=='sbs'){e.stopPropagation();const d=SBD.find(x=>x.id==SBQ);if(!d)return;const av=sbAv(sbProt())(i),n=SBS.filter(x=>x==i).length;
+  if(n<av&&SBS.length<d.k)SBS.push(i);else if(n)SBS=SBS.filter(x=>x!=i);else{toast(d.k+' cartes au plus');return}
+  SBF=false;vib(5);keepY(render)}
+ else if(a=='sbu'){e.stopPropagation();const j=SBS.lastIndexOf(i);if(j>=0)SBS.splice(j,1);SBF=false;keepY(render)}
+ else if(a=='sbclr'){e.stopPropagation();SBS=[];SBF=false;keepY(render)}
+ else if(a=='sbauto'){e.stopPropagation();const d=SBD.find(x=>x.id==SBQ);if(!d)return;SBS=sbAuto(d);SBF=false;const m=sbMiss(d,SBS);if(m.length)toast('Il vous manque : '+m[0]);keepY(render)}
+ else if(a=='sbgo'){e.stopPropagation();if(!SBF){SBF=true;keepY(render)}else sbRun()}
+ else if(a=='spk'){e.stopPropagation();SPK=i>=0?i:null;render();try{window.scrollTo({top:0})}catch(_){}}
+ else if(a=='tab'){DSC=null;SBF=false;if(b.dataset.v!='sbc'){SBQ=null}}
+},true);
+
+function sbTot(){return(S&&S.sbc&&S.sbc.tot)||0}
 
 c23Boot();
 </script>
