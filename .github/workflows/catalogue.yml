@@ -1,0 +1,97 @@
+# PANTHÉON — collecte automatique du catalogue universel.
+# Toutes les 4 heures : reprise de la collecte (Internet Archive d’abord, puis les jeux de données complets des musées,
+# Wikidata, Wikimedia Commons et les API ouvertes), dépouillement des ouvrages numérisés, recherche et vérification des images,
+# puis publication du catalogue sur la branche « catalogue-data » (lue directement par le jeu).
+name: Catalogue universel PANTHÉON
+
+on:
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Durée de la collecte, en minutes (45 conseillé)'
+        default: '45'
+      sources:
+        description: 'Sources à interroger, séparées par des virgules (vide = toutes ; ex. ia,iab,nga,wikidata)'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogue-pantheon
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: "Récupération du catalogue déjà publié (premier passage : dossier catalog/ s'il existe, sinon catalogue vide)"
+        run: |
+          if git fetch -q --depth 1 origin catalogue-data 2>/dev/null; then
+            git worktree add -q --detach data FETCH_HEAD
+          else
+            git worktree add -q --detach data HEAD
+            cd data
+            git rm -rq --cached . || true
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            if [ -d ../catalog ]; then cp -r ../catalog ./catalog; else mkdir catalog; fi
+            echo "PREMIER=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Téléchargement des jeux de données complets (seulement ceux à relire, une fois par semaine)
+        env:
+          CONTACT: ${{ vars.CONTACT }}
+        run: node pantheon-catalogue/dumps-fetch.mjs --out dumps --catalog data/catalog
+
+      - name: Collecte (reprise automatique)
+        env:
+          EUROPEANA_KEY: ${{ secrets.EUROPEANA_KEY }}
+          SI_KEY: ${{ secrets.SI_KEY }}
+          CONTACT: ${{ vars.CONTACT }}
+          MINUTES: ${{ github.event.inputs.minutes || '45' }}
+          SOURCES: ${{ github.event.inputs.sources || '' }}
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          ARGS="--out data/catalog --dumps dumps --minutes $MINUTES --seed pantheon-catalogue/amorce-cartes.json"
+          if [ -n "$SOURCES" ]; then ARGS="$ARGS --sources $SOURCES"; fi
+          node pantheon-catalogue/collect.mjs $ARGS
+
+      - name: Publication sur la branche catalogue-data
+        run: |
+          cd data
+          git config user.name "pantheon-catalogue"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          MSG="Catalogue universel — collecte du $(date -u +'%Y-%m-%d %H:%M') UTC"
+          # le dimanche (premier passage) et au tout premier passage : historique repris de zéro pour que le dépôt ne grossisse pas
+          if [ -n "$PREMIER" ] || { [ "$(date -u +%u)" = "7" ] && [ "$(date -u +%H)" -lt 4 ]; }; then
+            git checkout -q --orphan publication
+            git add -A
+            git commit -q -m "$MSG"
+            git push -q -f origin publication:catalogue-data
+          else
+            git add -A
+            git commit -q -m "$MSG" || echo "rien de nouveau"
+            git push -q origin HEAD:catalogue-data
+          fi
+          echo "### Catalogue publié" >> "$GITHUB_STEP_SUMMARY"
+          node -e "const s=require('./catalog/meta/stats.json');const ia=s.internet_archive||{},ob=ia.ouvrages||{};console.log('- objets : '+s.total+' (importés '+s.statuts.importes+', identifiés '+s.statuts.identifies+')\n- images affichables : '+s.images.visibles+'\n- Internet Archive : '+(ia.items||0)+' fiches, '+(ob.depouilles||0)+' ouvrages dépouillés, '+(ob.illustrations||0)+' illustrations\n- doublons fusionnés : '+s.doublons.fusionnes+' ; copies possibles signalées : '+s.doublons.signales+'\n- erreurs cumulées : '+s.erreurs.total)" >> "$GITHUB_STEP_SUMMARY"
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node pantheon-catalogue/test/run.mjs && node pantheon-catalogue/test/iab.mjs && node pantheon-catalogue/test/more.mjs
