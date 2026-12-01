@@ -1,0 +1,12 @@
+{
+  "name": "pantheon-catalogue",
+  "version": "1.0.0",
+  "description": "Collecte automatisée du catalogue universel de PANTHÉON (Internet Archive, Wikidata, Wikimedia Commons, musées en accès ouvert).",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "collect": "node collect.mjs --minutes 45",
+    "test": "node test/run.mjs"
+  },
+  "license": "MIT"
+}
