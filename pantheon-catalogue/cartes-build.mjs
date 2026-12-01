@@ -21,7 +21,7 @@ const t0 = Date.now(), log = m => console.log(`[${Math.round((Date.now() - t0) /
 const UA = 'PantheonCartes/1.0 (https://pantheonpack.com; construction hebdomadaire des cartes) ' + (process.env.CONTACT || '');
 const CORE = JSON.parse(fs.readFileSync(path.join(HERE, 'amorce-cartes.json'), 'utf8'));
 const { WKT, W3AL } = JSON.parse(fs.readFileSync(path.join(HERE, 'cartes-jeu.json'), 'utf8'));
-const CFG = { worksUL: 30, worksL: 200, worksE: 1200, worksR: 3000, paintUL: 10, paintL: 60, paintE: 250, paintR: 800, maxNew: +(A0.max || 80000) };
+const CFG = { worksUL: 30, worksL: 300, worksE: 1500, worksR: 4000, paintUL: 10, paintL: 80, paintE: 300, paintR: 1000, maxNew: +(A0.max || 1e9) };
 
 // ---------------------------------------------------------------- réseau poli
 const gap = { 'fr.wikipedia.org': 150, 'en.wikipedia.org': 150, 'commons.wikimedia.org': 150, 'www.wikidata.org': 150, 'query.wikidata.org': 1100 }, next = {};
@@ -61,7 +61,7 @@ async function wikiBatch(lang, titles) {
   const out = new Map();
   for (let i = 0; i < titles.length; i += 50) {
     const part = titles.slice(i, i + 50);
-    const j = await get(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=pageprops%7Cpageimages%7Cdescription&ppprop=wikibase_item%7Cdisambiguation&piprop=thumbnail%7Cname&pithumbsize=500&pilicense=free&titles=${encodeURIComponent(part.join('|'))}`);
+    const j = await get(`https://${lang}.wikipedia.org/w/api.php`, { body: `action=query&format=json&formatversion=2&redirects=1&prop=pageprops%7Cpageimages%7Cdescription&ppprop=wikibase_item%7Cdisambiguation&piprop=thumbnail%7Cname&pithumbsize=500&pilicense=free&titles=${encodeURIComponent(part.join('|'))}` });
     if (!j || !j.query) continue;
     const map = {}; for (const x of j.query.normalized || []) map[x.from] = x.to; for (const x of j.query.redirects || []) map[x.from] = x.to;
     const P = {}; for (const p of j.query.pages || []) P[p.title] = p;
@@ -131,7 +131,8 @@ async function commonsInfo(files) {
   const M = new Map(), list = [...new Set(files.filter(Boolean))];
   for (let i = 0; i < list.length; i += 50) {
     const part = list.slice(i, i + 50);
-    const j = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Csize%7Cmime&iiurlwidth=500&titles=${encodeURIComponent(part.map(f => 'File:' + f).join('|'))}`);
+    // POST : 50 noms de fichiers dépassent la longueur maximale d’une adresse (erreur 414)
+    const j = await get('https://commons.wikimedia.org/w/api.php', { body: `action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Csize%7Cmime&iiurlwidth=500&titles=${encodeURIComponent(part.map(f => 'File:' + f).join('|'))}` });
     if (!j || !j.query) continue;
     const map = {}; for (const x of j.query.normalized || []) map[x.from] = x.to;
     const P = {}; for (const p of j.query.pages || []) P[p.title] = p;

@@ -1,0 +1,21 @@
+# Diagnostic de la recherche d’images (à la demande) : déroule chaque étape pour quelques cartes et l’écrit dans le journal.
+name: Diagnostic images PANTHÉON
+on:
+  workflow_dispatch:
+    inputs:
+      cartes:
+        description: 'Noms de cartes séparés par |'
+        default: ''
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: mkdir -p /tmp/pp && cd /tmp/pp && npm init -y > /dev/null && npm install --no-audit --no-fund puppeteer-core@22.15.0
+      - run: node pantheon-catalogue/diag-cartes.mjs . "${{ github.event.inputs.cartes }}"
