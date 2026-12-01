@@ -1,17 +1,17 @@
 {
- "genere": "2026-12-01T15:15:51.827Z",
+ "genere": "2026-12-01T17:56:02.394Z",
  "format": "gz",
- "total": 2571558,
+ "total": 2577775,
  "statuts": {
-  "importes": 2570615,
+  "importes": 2576832,
   "identifies": 943,
   "a_traiter_dans_le_catalogue": 0
  },
  "references_reperees_restant_a_traiter": 4250586,
  "images": {
   "visibles": 922443,
-  "protegees": 639976,
-  "sans": 1009139
+  "protegees": 643684,
+  "sans": 1011648
  },
  "sources": {
   "pantheon": {
@@ -24,8 +24,8 @@
    "images": 24,
    "total": 972,
    "errors": 0,
-   "runs": 5,
-   "last": "2026-12-01T14:35:00.969Z",
+   "runs": 6,
+   "last": "2026-12-01T17:51:50.712Z",
    "note": null,
    "items": 972,
    "reseau": null
@@ -152,11 +152,7 @@
    "enrich": 0,
    "lastSeconds": 1489,
    "items": 547889,
-   "reseau": {
-    "requests": 445,
-    "errors": 0,
-    "retries": 0
-   }
+   "reseau": null
   },
   "wikidata": {
    "nom": "Wikidata",
@@ -174,12 +170,8 @@
    "planned": 740,
    "bucketsDone": 117,
    "lastSeconds": 1538,
-   "items": 180503,
-   "reseau": {
-    "requests": 26,
-    "errors": 8,
-    "retries": 19
-   }
+   "items": 186720,
+   "reseau": null
   },
   "met": {
    "nom": "Metropolitan Museum of Art",
@@ -197,11 +189,7 @@
    "ids": "meta/met-ids.json",
    "lastSeconds": 1488,
    "items": 503480,
-   "reseau": {
-    "requests": 12272,
-    "errors": 12192,
-    "retries": 0
-   }
+   "reseau": null
   },
   "aic": {
    "nom": "Art Institute of Chicago",
@@ -219,11 +207,7 @@
    "page": 1,
    "lastSeconds": 0,
    "items": 139752,
-   "reseau": {
-    "requests": 1,
-    "errors": 1,
-    "retries": 0
-   }
+   "reseau": null
   },
   "cma": {
    "nom": "Cleveland Museum of Art",
@@ -241,11 +225,7 @@
    "skip": 0,
    "lastSeconds": 0,
    "items": 0,
-   "reseau": {
-    "requests": 1,
-    "errors": 1,
-    "retries": 0
-   }
+   "reseau": null
   },
   "europeana": {
    "nom": "Europeana",
@@ -297,11 +277,7 @@
    "page": 1,
    "lastSeconds": 0,
    "items": 0,
-   "reseau": {
-    "requests": 1,
-    "errors": 1,
-    "retries": 0
-   }
+   "reseau": null
   },
   "rijks": {
    "nom": "Rijksmuseum",
@@ -319,11 +295,7 @@
    "token": "bWV0YWRhdGFQcmVmaXg9ZWRtJmZyb209MTkwMC0wMS0wMVQwMCUzQTAwJTNBMDBaJnVudGlsPTIwMjYtMTItMDFUMDYlM0EyNSUzQTQwWiZjPTIwMDQyNTE5NSZzPTg0OTIzOA==",
    "lastSeconds": 1488,
    "items": 340683,
-   "reseau": {
-    "requests": 1744,
-    "errors": 0,
-    "retries": 0
-   }
+   "reseau": null
   },
   "smk": {
    "nom": "Statens Museum for Kunst",
@@ -358,11 +330,7 @@
    "note": null,
    "lastSeconds": 1488,
    "items": 73248,
-   "reseau": {
-    "requests": 2717,
-    "errors": 0,
-    "retries": 0
-   }
+   "reseau": null
   },
   "commons": {
    "nom": "Wikimedia Commons",
@@ -379,11 +347,7 @@
    "note": null,
    "lastSeconds": 1488,
    "items": 0,
-   "reseau": {
-    "requests": 5946,
-    "errors": 5946,
-    "retries": 0
-   }
+   "reseau": null
   },
   "metd": {
    "nom": "Metropolitan Museum of Art (jeu complet)",
@@ -469,11 +433,7 @@
    "booksDone": 147,
    "lastSeconds": 856,
    "items": 184,
-   "reseau": {
-    "requests": 1156,
-    "errors": 2,
-    "retries": 0
-   }
+   "reseau": null
   },
   "imgfind": {
    "nom": "Recherche automatique d’images",
@@ -492,11 +452,7 @@
    "tried": 12000,
    "lastSeconds": 783,
    "items": 0,
-   "reseau": {
-    "requests": 531,
-    "errors": 0,
-    "retries": 3
-   }
+   "reseau": null
   },
   "imgcheck": {
    "nom": "Vérification des images",
@@ -516,10 +472,29 @@
    "checked": 3224,
    "lastSeconds": 813,
    "items": 0,
+   "reseau": null
+  },
+  "parismusees": {
+   "nom": "Paris Musées",
+   "cursor": null,
+   "done": true,
+   "imported": 6217,
+   "merged": 618,
+   "seen": 6836,
+   "images": 0,
+   "total": null,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T17:55:05.949Z",
+   "note": null,
+   "planned": 17,
+   "bucketsDone": 17,
+   "lastSeconds": 195,
+   "items": 0,
    "reseau": {
-    "requests": 1602,
+    "requests": 19,
     "errors": 0,
-    "retries": 0
+    "retries": 1
    }
   }
  },
@@ -584,7 +559,7 @@
   },
   {
    "l": "Peinture",
-   "n": 241490,
+   "n": 247707,
    "img": 20981
   },
   {
@@ -686,27 +661,27 @@
   },
   {
    "l": "Moyen Âge",
-   "n": 105536,
+   "n": 105602,
    "img": 24147
   },
   {
    "l": "Époque moderne",
-   "n": 667964,
+   "n": 668517,
    "img": 252105
   },
   {
    "l": "XIXe – début XXe siècle",
-   "n": 778023,
+   "n": 782394,
    "img": 328193
   },
   {
    "l": "Époque contemporaine",
-   "n": 334551,
+   "n": 335643,
    "img": 24866
   },
   {
    "l": "inconnue",
-   "n": 600788,
+   "n": 600923,
    "img": 288419
   }
  ],
@@ -889,7 +864,7 @@
   },
   {
    "l": "XVe siècle",
-   "n": 47283
+   "n": 47349
   },
   {
    "l": "XVIe siècle",
@@ -901,19 +876,19 @@
   },
   {
    "l": "XVIIIe siècle",
-   "n": 236795
+   "n": 237377
   },
   {
    "l": "XIXe siècle",
-   "n": 498280
+   "n": 500978
   },
   {
    "l": "XXe siècle",
-   "n": 533156
+   "n": 535813
   },
   {
    "l": "XXIe siècle",
-   "n": 95619
+   "n": 95698
   },
   {
    "l": "XXIIIe siècle",
@@ -929,25 +904,25 @@
   },
   {
    "l": "Période inconnue",
-   "n": 601972
+   "n": 602107
   }
  ],
  "civilisations": [
   {
    "l": "Civilisation non précisée",
-   "n": 2211573
+   "n": 2217704
   },
   {
    "l": "Égypte ancienne",
-   "n": 69058
+   "n": 69069
   },
   {
    "l": "Inde et Asie du Sud",
-   "n": 57573
+   "n": 57578
   },
   {
    "l": "Chine",
-   "n": 51053
+   "n": 51068
   },
   {
    "l": "Japon",
@@ -955,35 +930,35 @@
   },
   {
    "l": "Grèce antique",
-   "n": 36605
+   "n": 36610
   },
   {
    "l": "Afrique subsaharienne",
-   "n": 24971
+   "n": 24977
   },
   {
    "l": "Monde islamique",
-   "n": 22199
+   "n": 22207
   },
   {
    "l": "Rome antique",
-   "n": 15351
+   "n": 15364
   },
   {
    "l": "Asie du Sud-Est",
-   "n": 9648
+   "n": 9649
   },
   {
    "l": "Mésopotamie et Proche-Orient ancien",
-   "n": 6479
+   "n": 6481
   },
   {
    "l": "Amériques précolombiennes",
-   "n": 5195
+   "n": 5196
   },
   {
    "l": "Europe médiévale",
-   "n": 5113
+   "n": 5124
   },
   {
    "l": "Byzance",
@@ -995,18 +970,18 @@
   },
   {
    "l": "Océanie",
-   "n": 2875
+   "n": 2876
   },
   {
    "l": "Peuples autochtones d’Amérique du Nord",
-   "n": 2021
+   "n": 2028
   },
   {
    "l": "Asie centrale et Tibet",
    "n": 1810
   }
  ],
- "institutions": 10,
+ "institutions": 19,
  "artistes": 115384,
  "ouvrages_reperes_ia": {
   "reperes": 0,
@@ -1228,6 +1203,14 @@
    "fusionnes": 56,
    "requetes": 26442,
    "erreurs": 18151
+  },
+  {
+   "date": "2026-12-01T17:55:12.314Z",
+   "secondes": 202,
+   "ajoutes": 6217,
+   "fusionnes": 0,
+   "requetes": 19,
+   "erreurs": 0
   }
  ]
 }
