@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "created": "2026-12-01T04:19:20.360Z",
+ "total": 564301,
+ "sources": {
+  "pantheon": {
+   "cursor": null,
+   "done": true,
+   "imported": 972,
+   "merged": 0,
+   "seen": 972,
+   "images": 0,
+   "total": 972,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T04:19:20.421Z",
+   "note": null
+  },
+  "nga": {
+   "cursor": 0,
+   "done": true,
+   "imported": 146252,
+   "merged": 4,
+   "seen": 146592,
+   "images": 120007,
+   "total": 146592,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T05:56:06.920Z",
+   "note": null,
+   "sig": "82848709:13918660b294",
+   "mode": null,
+   "lastImport": "2026-12-01T05:56:06.920Z",
+   "lastSeconds": 21
+  },
+  "walters": {
+   "cursor": 0,
+   "done": true,
+   "imported": 22192,
+   "merged": 1,
+   "seen": 22193,
+   "images": 20940,
+   "total": 22193,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T05:56:10.212Z",
+   "note": null,
+   "sig": "28745960:ab2a00878657",
+   "mode": null,
+   "lastImport": "2026-12-01T05:56:10.212Z",
+   "lastSeconds": 3
+  },
+  "nypl": {
+   "cursor": 0,
+   "done": true,
+   "imported": 185943,
+   "merged": 0,
+   "seen": 190494,
+   "images": 185943,
+   "total": 190494,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T05:56:24.828Z",
+   "note": null,
+   "sig": "85603357:422f9d5aace2|99452313:fb707d95adcd|103692335:8d6a578b097a|81858581:3b9fd8ffe436",
+   "mode": null,
+   "lastImport": "2026-12-01T05:56:24.828Z",
+   "lastSeconds": 15
+  },
+  "aicd": {
+   "cursor": 0,
+   "done": true,
+   "imported": 139747,
+   "merged": 5,
+   "seen": 139752,
+   "images": 0,
+   "total": 139752,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T05:56:31.577Z",
+   "note": null,
+   "sig": "23240552:3bb7205a7a4e",
+   "mode": null,
+   "lastImport": "2026-12-01T05:56:31.576Z",
+   "lastSeconds": 7
+  },
+  "tate": {
+   "cursor": 0,
+   "done": true,
+   "imported": 69195,
+   "merged": 6,
+   "seen": 69201,
+   "images": 58415,
+   "total": 69201,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T05:56:36.982Z",
+   "note": null,
+   "sig": "24353266:a121c8a88b71",
+   "mode": null,
+   "lastImport": "2026-12-01T05:56:36.982Z",
+   "lastSeconds": 5
+  }
+ },
+ "runs": [
+  {
+   "date": "2026-12-01T04:19:20.421Z",
+   "secondes": 0,
+   "ajoutes": 972,
+   "fusionnes": 0,
+   "requetes": 0,
+   "erreurs": 0
+  },
+  {
+   "date": "2026-12-01T05:56:48.429Z",
+   "secondes": 63,
+   "ajoutes": 563329,
+   "fusionnes": 16,
+   "requetes": 0,
+   "erreurs": 0
+  },
+  {
+   "date": "2026-12-01T05:57:15.753Z",
+   "secondes": 0,
+   "ajoutes": 0,
+   "fusionnes": 0,
+   "requetes": 0,
+   "erreurs": 0
+  }
+ ],
+ "dups": {
+  "merged": 16,
+  "possible": 795
+ },
+ "lastErrors": []
+}

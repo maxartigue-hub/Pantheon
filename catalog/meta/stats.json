@@ -1,0 +1,584 @@
+{
+ "genere": "2026-12-01T05:57:28.408Z",
+ "format": "gz",
+ "total": 564301,
+ "statuts": {
+  "importes": 563345,
+  "identifies": 956,
+  "a_traiter_dans_le_catalogue": 0
+ },
+ "references_reperees_restant_a_traiter": 0,
+ "images": {
+  "visibles": 270744,
+  "protegees": 114561,
+  "sans": 178996
+ },
+ "sources": {
+  "pantheon": {
+   "nom": "Cartes PANTHÉON",
+   "cursor": null,
+   "done": true,
+   "imported": 972,
+   "merged": 0,
+   "seen": 972,
+   "images": 1,
+   "total": 972,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T04:19:20.421Z",
+   "note": null,
+   "items": 972,
+   "reseau": null
+  },
+  "nga": {
+   "nom": "National Gallery of Art",
+   "cursor": 0,
+   "done": true,
+   "imported": 146252,
+   "merged": 4,
+   "seen": 146592,
+   "images": 63861,
+   "total": 146592,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T05:56:06.920Z",
+   "note": null,
+   "sig": "82848709:13918660b294",
+   "mode": null,
+   "lastImport": "2026-12-01T05:56:06.920Z",
+   "lastSeconds": 21,
+   "items": 146256,
+   "reseau": null
+  },
+  "walters": {
+   "nom": "Walters Art Museum",
+   "cursor": 0,
+   "done": true,
+   "imported": 22192,
+   "merged": 1,
+   "seen": 22193,
+   "images": 20940,
+   "total": 22193,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T05:56:10.212Z",
+   "note": null,
+   "sig": "28745960:ab2a00878657",
+   "mode": null,
+   "lastImport": "2026-12-01T05:56:10.212Z",
+   "lastSeconds": 3,
+   "items": 22193,
+   "reseau": null
+  },
+  "nypl": {
+   "nom": "New York Public Library",
+   "cursor": 0,
+   "done": true,
+   "imported": 185943,
+   "merged": 0,
+   "seen": 190494,
+   "images": 185943,
+   "total": 190494,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T05:56:24.828Z",
+   "note": null,
+   "sig": "85603357:422f9d5aace2|99452313:fb707d95adcd|103692335:8d6a578b097a|81858581:3b9fd8ffe436",
+   "mode": null,
+   "lastImport": "2026-12-01T05:56:24.828Z",
+   "lastSeconds": 15,
+   "items": 185943,
+   "reseau": null
+  },
+  "aicd": {
+   "nom": "Art Institute of Chicago (liste complète)",
+   "cursor": 0,
+   "done": true,
+   "imported": 139747,
+   "merged": 5,
+   "seen": 139752,
+   "images": 0,
+   "total": 139752,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T05:56:31.577Z",
+   "note": null,
+   "sig": "23240552:3bb7205a7a4e",
+   "mode": null,
+   "lastImport": "2026-12-01T05:56:31.576Z",
+   "lastSeconds": 7,
+   "items": 139752,
+   "reseau": null
+  },
+  "tate": {
+   "nom": "Tate",
+   "cursor": 0,
+   "done": true,
+   "imported": 69195,
+   "merged": 6,
+   "seen": 69201,
+   "images": 0,
+   "total": 69201,
+   "errors": 0,
+   "runs": 1,
+   "last": "2026-12-01T05:56:36.982Z",
+   "note": null,
+   "sig": "24353266:a121c8a88b71",
+   "mode": null,
+   "lastImport": "2026-12-01T05:56:36.982Z",
+   "lastSeconds": 5,
+   "items": 69201,
+   "reseau": null
+  }
+ },
+ "internet_archive": null,
+ "categories": [
+  {
+   "l": "Estampe et gravure",
+   "n": 172910,
+   "img": 59300
+  },
+  {
+   "l": "Autre objet patrimonial",
+   "n": 108940,
+   "img": 51750
+  },
+  {
+   "l": "Photographie",
+   "n": 100784,
+   "img": 53016
+  },
+  {
+   "l": "Dessin et aquarelle",
+   "n": 56062,
+   "img": 31311
+  },
+  {
+   "l": "Livre et document",
+   "n": 29020,
+   "img": 28337
+  },
+  {
+   "l": "Carte et globe",
+   "n": 17950,
+   "img": 17542
+  },
+  {
+   "l": "Peinture",
+   "n": 14775,
+   "img": 3794
+  },
+  {
+   "l": "Architecture et monument",
+   "n": 13591,
+   "img": 1369
+  },
+  {
+   "l": "Textile, tapisserie et costume",
+   "n": 13492,
+   "img": 1853
+  },
+  {
+   "l": "Sculpture",
+   "n": 8861,
+   "img": 6771
+  },
+  {
+   "l": "Orfèvrerie, bijou et métal",
+   "n": 6463,
+   "img": 4897
+  },
+  {
+   "l": "Manuscrit et enluminure",
+   "n": 6458,
+   "img": 5976
+  },
+  {
+   "l": "Céramique et verre",
+   "n": 5763,
+   "img": 2182
+  },
+  {
+   "l": "Monnaie, médaille et sceau",
+   "n": 2947,
+   "img": 268
+  },
+  {
+   "l": "Mobilier et objet décoratif",
+   "n": 2480,
+   "img": 904
+  },
+  {
+   "l": "Arme et armure",
+   "n": 1216,
+   "img": 428
+  },
+  {
+   "l": "Objet rituel et ethnographique",
+   "n": 882,
+   "img": 164
+  },
+  {
+   "l": "Instrument scientifique ou de musique",
+   "n": 679,
+   "img": 445
+  },
+  {
+   "l": "Affiche",
+   "n": 518,
+   "img": 106
+  },
+  {
+   "l": "Mosaïque et vitrail",
+   "n": 217,
+   "img": 157
+  },
+  {
+   "l": "Objet archéologique",
+   "n": 181,
+   "img": 124
+  },
+  {
+   "l": "Spécimen naturel et fossile",
+   "n": 112,
+   "img": 50
+  }
+ ],
+ "periodes": [
+  {
+   "l": "Antiquité",
+   "n": 5145,
+   "img": 4449
+  },
+  {
+   "l": "Moyen Âge",
+   "n": 16038,
+   "img": 15587
+  },
+  {
+   "l": "Époque moderne",
+   "n": 54184,
+   "img": 41432
+  },
+  {
+   "l": "XIXe – début XXe siècle",
+   "n": 214844,
+   "img": 142126
+  },
+  {
+   "l": "Époque contemporaine",
+   "n": 62574,
+   "img": 1794
+  },
+  {
+   "l": "inconnue",
+   "n": 211516,
+   "img": 65356
+  }
+ ],
+ "siecles": [
+  {
+   "l": "XXXe siècle av. J.-C.",
+   "n": 1
+  },
+  {
+   "l": "XXVIIe siècle av. J.-C.",
+   "n": 2
+  },
+  {
+   "l": "XXIVe siècle av. J.-C.",
+   "n": 2
+  },
+  {
+   "l": "XXIIIe siècle av. J.-C.",
+   "n": 2
+  },
+  {
+   "l": "XXIIe siècle av. J.-C.",
+   "n": 3
+  },
+  {
+   "l": "XXIe siècle av. J.-C.",
+   "n": 18
+  },
+  {
+   "l": "XXe siècle av. J.-C.",
+   "n": 57
+  },
+  {
+   "l": "XIXe siècle av. J.-C.",
+   "n": 31
+  },
+  {
+   "l": "XVIIIe siècle av. J.-C.",
+   "n": 139
+  },
+  {
+   "l": "XVIIe siècle av. J.-C.",
+   "n": 44
+  },
+  {
+   "l": "XVIe siècle av. J.-C.",
+   "n": 30
+  },
+  {
+   "l": "XVe siècle av. J.-C.",
+   "n": 75
+  },
+  {
+   "l": "XIVe siècle av. J.-C.",
+   "n": 153
+  },
+  {
+   "l": "XIIIe siècle av. J.-C.",
+   "n": 66
+  },
+  {
+   "l": "XIIe siècle av. J.-C.",
+   "n": 37
+  },
+  {
+   "l": "XIe siècle av. J.-C.",
+   "n": 36
+  },
+  {
+   "l": "Xe siècle av. J.-C.",
+   "n": 23
+  },
+  {
+   "l": "IXe siècle av. J.-C.",
+   "n": 99
+  },
+  {
+   "l": "VIIIe siècle av. J.-C.",
+   "n": 141
+  },
+  {
+   "l": "VIIe siècle av. J.-C.",
+   "n": 138
+  },
+  {
+   "l": "VIe siècle av. J.-C.",
+   "n": 352
+  },
+  {
+   "l": "Ve siècle av. J.-C.",
+   "n": 284
+  },
+  {
+   "l": "IVe siècle av. J.-C.",
+   "n": 208
+  },
+  {
+   "l": "IIIe siècle av. J.-C.",
+   "n": 300
+  },
+  {
+   "l": "IIe siècle av. J.-C.",
+   "n": 263
+  },
+  {
+   "l": "Ier siècle av. J.-C.",
+   "n": 225
+  },
+  {
+   "l": "Ier siècle",
+   "n": 288
+  },
+  {
+   "l": "IIe siècle",
+   "n": 1458
+  },
+  {
+   "l": "IIIe siècle",
+   "n": 155
+  },
+  {
+   "l": "IVe siècle",
+   "n": 173
+  },
+  {
+   "l": "Ve siècle",
+   "n": 163
+  },
+  {
+   "l": "VIe siècle",
+   "n": 161
+  },
+  {
+   "l": "VIIe siècle",
+   "n": 120
+  },
+  {
+   "l": "VIIIe siècle",
+   "n": 80
+  },
+  {
+   "l": "IXe siècle",
+   "n": 128
+  },
+  {
+   "l": "Xe siècle",
+   "n": 317
+  },
+  {
+   "l": "XIe siècle",
+   "n": 557
+  },
+  {
+   "l": "XIIe siècle",
+   "n": 609
+  },
+  {
+   "l": "XIIIe siècle",
+   "n": 1795
+  },
+  {
+   "l": "XIVe siècle",
+   "n": 857
+  },
+  {
+   "l": "XVe siècle",
+   "n": 6080
+  },
+  {
+   "l": "XVIe siècle",
+   "n": 10569
+  },
+  {
+   "l": "XVIIe siècle",
+   "n": 19067
+  },
+  {
+   "l": "XVIIIe siècle",
+   "n": 28364
+  },
+  {
+   "l": "XIXe siècle",
+   "n": 134994
+  },
+  {
+   "l": "XXe siècle",
+   "n": 138545
+  },
+  {
+   "l": "XXIe siècle",
+   "n": 5475
+  },
+  {
+   "l": "Période inconnue",
+   "n": 211617
+  }
+ ],
+ "civilisations": [
+  {
+   "l": "Civilisation non précisée",
+   "n": 504987
+  },
+  {
+   "l": "Inde et Asie du Sud",
+   "n": 22763
+  },
+  {
+   "l": "Égypte ancienne",
+   "n": 7577
+  },
+  {
+   "l": "Afrique subsaharienne",
+   "n": 5781
+  },
+  {
+   "l": "Chine",
+   "n": 5678
+  },
+  {
+   "l": "Japon",
+   "n": 4386
+  },
+  {
+   "l": "Monde islamique",
+   "n": 3453
+  },
+  {
+   "l": "Byzance",
+   "n": 2557
+  },
+  {
+   "l": "Rome antique",
+   "n": 1853
+  },
+  {
+   "l": "Mésopotamie et Proche-Orient ancien",
+   "n": 1159
+  },
+  {
+   "l": "Grèce antique",
+   "n": 956
+  },
+  {
+   "l": "Amériques précolombiennes",
+   "n": 748
+  },
+  {
+   "l": "Océanie",
+   "n": 746
+  },
+  {
+   "l": "Asie du Sud-Est",
+   "n": 530
+  },
+  {
+   "l": "Europe médiévale",
+   "n": 492
+  },
+  {
+   "l": "Peuples autochtones d’Amérique du Nord",
+   "n": 434
+  },
+  {
+   "l": "Corée",
+   "n": 140
+  },
+  {
+   "l": "Asie centrale et Tibet",
+   "n": 61
+  }
+ ],
+ "institutions": 5,
+ "artistes": 35745,
+ "ouvrages_reperes_ia": null,
+ "doublons": {
+  "fusionnes": 16,
+  "signales": 795
+ },
+ "erreurs": {
+  "total": 0,
+  "dernieres": []
+ },
+ "executions": [
+  {
+   "date": "2026-12-01T04:19:20.421Z",
+   "secondes": 0,
+   "ajoutes": 972,
+   "fusionnes": 0,
+   "requetes": 0,
+   "erreurs": 0
+  },
+  {
+   "date": "2026-12-01T05:56:48.429Z",
+   "secondes": 63,
+   "ajoutes": 563329,
+   "fusionnes": 16,
+   "requetes": 0,
+   "erreurs": 0
+  },
+  {
+   "date": "2026-12-01T05:57:15.753Z",
+   "secondes": 0,
+   "ajoutes": 0,
+   "fusionnes": 0,
+   "requetes": 0,
+   "erreurs": 0
+  }
+ ]
+}
