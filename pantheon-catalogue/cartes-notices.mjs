@@ -11,7 +11,7 @@ import http from 'node:http';
 import { createRequire } from 'node:module';
 
 const A = {}; const av = process.argv.slice(2); for (let i = 0; i < av.length; i++) if (av[i].startsWith('--')) A[av[i].slice(2)] = av[i + 1] && !av[i + 1].startsWith('--') ? av[++i] : true;
-const root = path.resolve(A.root || '.'), minutes = +(A.minutes || 45), sample = +(A.echantillon || 300);
+const root = path.resolve(A.root || '.'), minutes = +(A.minutes || 55), sample = +(A.echantillon || 300);
 const require = createRequire(path.resolve(A.modules || '/tmp/pp') + '/');
 const puppeteer = require('puppeteer-core');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css' };
@@ -30,6 +30,8 @@ const ST = {}; page.on('response', r => { try { const h = new URL(r.url()).host;
 await page.goto('http://localhost:8124/index.html', { waitUntil: 'domcontentloaded', timeout: 120000 });
 await page.waitForFunction(() => typeof ntcFind === 'function' && typeof A !== 'undefined' && A.length > 1000 && typeof C23 !== 'undefined' && C23.ok, { timeout: 180000 });
 log(`jeu chargé : ${await page.evaluate(() => A.length)} cartes`);
+// la recherche d’images du jeu est mise en pause : toutes les requêtes vont aux notices, à un rythme que Wikimédia accepte
+await page.evaluate(() => { try { WKOFF = true; if (typeof W3BG != 'undefined') { W3BG.on = false; W3BG.q.length = 0; } } catch (e) { } });
 
 // file d’attente : toutes les œuvres d’origine, puis un échantillon régulier des œuvres ajoutées (Wikidata et musées)
 const queue = await page.evaluate(n => {
@@ -56,7 +58,7 @@ for (const [i, kind] of ids) {
   }
   const done = stat.core[1] + stat.ajout[1] + stat.err;
   if (done % 100 == 0) log(`${done}/${ids.length} — trouvées : origine ${stat.core[0]}/${stat.core[1]}, ajoutées ${stat.ajout[0]}/${stat.ajout[1]} | réponses : ${JSON.stringify(ST)}`);
-  await new Promise(r => setTimeout(r, 250));
+  await new Promise(r => setTimeout(r, 900));
 }
 await browser.close(); srv.close();
 for (const [k, v] of Object.entries(old)) if (!out[k]) out[k] = v;   // notices des passages précédents conservées

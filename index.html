@@ -5656,7 +5656,11 @@ function ntcCut(t){
  for(const s of ss){if(o&&(o+s).length>440)break;o+=s;if(o.length>260)break}
  o=o.trim();if(o.length>480)o=o.slice(0,470).replace(/\s+\S*$/,'')+'…';return o;
 }
-async function ntcJ(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+async function ntcJ(u,n=0){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);let r;try{r=await fetch(u,{signal:c.signal})}finally{clearTimeout(t)}
+ if(r.status==429&&n<3){/* Wikimédia demande de ralentir : on patiente puis on réessaie */const w=Math.min(30,+r.headers.get('Retry-After')||[3,8,20][n]);await new Promise(f=>setTimeout(f,w*1e3));return ntcJ(u,n+1)}
+ if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+}
 const WPQ=(l,extra)=>`https://${l}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=extracts|description|pageprops&exintro=1&explaintext=1&exsentences=4&exlimit=10&ppprop=disambiguation&${extra}`;
 async function ntcTitles(a,l,T,trust){
  if(!T.length)return null;

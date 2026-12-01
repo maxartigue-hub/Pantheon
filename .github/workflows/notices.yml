@@ -17,7 +17,7 @@ concurrency:
 jobs:
   notices:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
 
@@ -31,7 +31,7 @@ jobs:
       - name: Recherche des notices
         env:
           CHROME: /usr/bin/google-chrome
-        run: node pantheon-catalogue/cartes-notices.mjs --root . --minutes 50 --echantillon 300 --modules /tmp/pp
+        run: node pantheon-catalogue/cartes-notices.mjs --root . --minutes 58 --echantillon 300 --modules /tmp/pp
 
       - name: Publication sur le site
         run: |
