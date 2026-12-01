@@ -4623,6 +4623,8 @@ const WK3='pantheon.wimg3';
 WK={};try{WK=JSON.parse(localStorage.getItem(WK3))||{}}catch(e){WK={}}
 try{localStorage.removeItem('pantheon.wimg2')}catch(e){}
 for(const k in WKS)delete WKS[k];
+/* v23 : les « pas d’image » enregistrés avant la réparation (nouvel hôte des vignettes Wikimédia) sont oubliés : nouvelle recherche */
+for(const k in WK)if(!WK[k][0]&&WK[k][1]<Date.parse('2026-12-01T09:30:00Z'))delete WK[k];
 /* entrée du cache : [url, date, largeur, hauteur, x %, y %] */
 const W3TTL=[7*864e5,180*864e5];
 function wkGet(a){const e=WK[wkKey(a)];if(!e||Date.now()-e[1]>W3TTL[e[0]?1:0])return undefined;return e[0]}
