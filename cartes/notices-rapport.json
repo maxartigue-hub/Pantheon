@@ -1,0 +1,36 @@
+{
+ "genere": "2026-12-01T11:48:17.933Z",
+ "origine": {
+  "trouvees": 421,
+  "testees": 972
+ },
+ "ajoutees_echantillon": {
+  "trouvees": 14,
+  "testees": 300
+ },
+ "reliees_wikidata": {
+  "trouvees": 10,
+  "testees": 145
+ },
+ "erreurs": 0,
+ "total_publie": 435,
+ "exemples": [
+  "La Cène (Léonard de Vinci) → fr:La Cène (Léonard de Vinci) — La Cène (en italien : L'Ultima Cena, soit « Le Dernier Souper ») de Léonard de Vinci est une peinture murale à…",
+  "Les Tournesols (Vincent van Gogh) → fr:Les Tournesols — Les Tournesols est le nom attribué à deux séries de peintures réalisées par Vincent van Gogh. La première est …",
+  "Les Demoiselles d’Avignon (Pablo Picasso) → fr:Les Demoiselles d'Avignon — Les Demoiselles d'Avignon est une peinture à l'huile sur toile, de grand format (244 × 234 cm), réalisée à Par…",
+  "Les Nymphéas (Claude Monet) → fr:Les Nymphéas — Les Nymphéas est une série d'environ 250 peintures à l'huile impressionnistes élaborées par le peintre françai…",
+  "Leçon d’anatomie du docteur Tulp (Rembrandt) → fr:La Leçon d'anatomie du docteur Tulp — La Leçon d'anatomie du docteur Tulp est une peinture à l'huile sur toile de 169,5 × 216,5 cm réalisée par Remb…",
+  "La Laitière (Johannes Vermeer) → fr:La Laitière — La Laitière (Het melkmeisje ou De melkmeid en néerlandais) est une peinture à l'huile sur toile de 45,5 × 41 c…",
+  "Victoria Regina (Henry Tanworth Wells) → en:Victoria Regina (painting) — Victoria Regina is an 1887 history painting by the British artist Henry Tanworth Wells featuring the beginning…",
+  "King Cophetua and the Beggar Maid (Edward Burne-Jones) → en:King Cophetua and the Beggar Maid (painting) — King Cophetua and the Beggar Maid is an 1884 painting by the Pre-Raphaelite artist Edward Burne-Jones. The pai…",
+  "The Little Peasant (Amedeo Modigliani) → en:The Little Peasant (Modigliani) — The Little Peasant is a 1918 oil painting of a youth by Amedeo Modigliani. It is held in Tate Modern, in Londo…",
+  "Stoke-by-Nayland (John Constable) → en:Stoke-by-Nayland (painting) — 1836 landscape painting by the British artist John Constable. It features a view near the village of Stoke-by-…",
+  "Noces mystiques de Catherine d'Alexandrie (Anonyme) → en:Mystic Marriage of Saint Catherine (Spinello Aretino) — 1390 fresco fragment by Spinello Aretino. It was originally discovered in the Bartolini Salimbeni Chapel with …",
+  "Portrait de jeune garçon (Anonyme) → fr:Portrait de jeune garçon (Le Pérugin) — Le portrait de jeune garçon (en italien : Ritratto di giovane [ragazzo]) est une peinture du Pérugin, une huil…"
+ ],
+ "reponses": {
+  "fr.wikipedia.org 200": 1871,
+  "en.wikipedia.org 200": 312,
+  "www.wikidata.org 200": 145
+ }
+}
