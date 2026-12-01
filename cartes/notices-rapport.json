@@ -1,19 +1,19 @@
 {
- "genere": "2026-12-01T10:14:56.516Z",
+ "genere": "2026-12-01T10:43:19.522Z",
  "origine": {
-  "trouvees": 275,
-  "testees": 583
+  "trouvees": 454,
+  "testees": 972
  },
  "ajoutees_echantillon": {
-  "trouvees": 13,
-  "testees": 187
+  "trouvees": 17,
+  "testees": 300
  },
  "reliees_wikidata": {
-  "trouvees": 9,
-  "testees": 120
+  "trouvees": 10,
+  "testees": 145
  },
- "erreurs": 502,
- "total_publie": 288,
+ "erreurs": 0,
+ "total_publie": 471,
  "exemples": [
   "La Cène (Léonard de Vinci) → fr:La Cène (Léonard de Vinci) — La Cène (en italien : L'Ultima Cena, soit « Le Dernier Souper ») de Léonard de Vinci est une peinture murale à…",
   "Les Tournesols (Vincent van Gogh) → fr:Les Tournesols — Les Tournesols est le nom attribué à deux séries de peintures réalisées par Vincent van Gogh. La première est …",
@@ -21,22 +21,16 @@
   "Les Nymphéas (Claude Monet) → fr:Les Nymphéas — Les Nymphéas est une série d'environ 250 peintures à l'huile impressionnistes élaborées par le peintre françai…",
   "Leçon d’anatomie du docteur Tulp (Rembrandt) → fr:La Leçon d'anatomie du docteur Tulp — La Leçon d'anatomie du docteur Tulp est une peinture à l'huile sur toile de 169,5 × 216,5 cm réalisée par Remb…",
   "La Laitière (Johannes Vermeer) → fr:La Laitière — La Laitière (Het melkmeisje ou De melkmeid en néerlandais) est une peinture à l'huile sur toile de 45,5 × 41 c…",
+  "Self-Portrait (Paul Gauguin) → en:Self-Portrait with Halo and Snake — Self-Portrait with Halo and Snake, also known as Self-Portrait, is an 1889 oil-on-wood painting by French arti…",
   "William Pitt (John Hoppner) → en:Portrait of William Pitt (Hoppner) — Portrait of William Pitt is an oil on canvas portrait painting by the English artist John Hoppner, from 1804. …",
   "Victoria Regina (Henry Tanworth Wells) → en:Victoria Regina (painting) — Victoria Regina is an 1887 history painting by the British artist Henry Tanworth Wells featuring the beginning…",
   "King Cophetua and the Beggar Maid (Edward Burne-Jones) → en:King Cophetua and the Beggar Maid (painting) — King Cophetua and the Beggar Maid is an 1884 painting by the Pre-Raphaelite artist Edward Burne-Jones. The pai…",
   "The Little Peasant (Amedeo Modigliani) → en:The Little Peasant (Modigliani) — The Little Peasant is a 1918 oil painting of a youth by Amedeo Modigliani. It is held in Tate Modern, in Londo…",
-  "Portrait de jeune garçon (Anonyme) → fr:Portrait de jeune garçon (Le Pérugin) — Le portrait de jeune garçon (en italien : Ritratto di giovane [ragazzo]) est une peinture du Pérugin, une huil…",
-  "Saint Georges et la princesse (Anonyme) → en:Saint George and the Princess (Cicognara) — Saint George and the Princess is a late 15th century tempera on panel painting, attributed to Antonio Cicognar…"
+  "Stoke-by-Nayland (John Constable) → en:Stoke-by-Nayland (painting) — 1836 landscape painting by the British artist John Constable. It features a view near the village of Stoke-by-…"
  ],
  "reponses": {
-  "fr.wikipedia.org 200": 1167,
-  "www.wikidata.org 200": 248,
-  "commons.wikimedia.org 200": 75,
-  "fr.wikipedia.org 404": 107,
-  "fr.wikipedia.org 429": 666,
-  "www.wikidata.org 429": 26,
-  "commons.wikimedia.org 429": 1,
-  "en.wikipedia.org 200": 136,
-  "en.wikipedia.org 429": 1
+  "fr.wikipedia.org 200": 1869,
+  "en.wikipedia.org 200": 312,
+  "www.wikidata.org 200": 145
  }
 }
