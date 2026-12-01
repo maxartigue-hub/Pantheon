@@ -4818,6 +4818,23 @@ function w3BgTxt(){const s=wkStats(),d=s.y+s.n;return W3BG.on?`Import en cours :
 function w3BgUi(){const e=document.getElementById('w3p');if(e)e.textContent=w3BgTxt();const b=document.getElementById('w3b');if(b)b.disabled=W3BG.on&&W3BG.fast}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a=w3all]');if(!t)return;e.stopPropagation();w3All(true);toast('Import de toutes les images lancé');render()},true);
 setTimeout(()=>{try{if(!(navigator.connection&&navigator.connection.saveData))w3All(false)}catch(e){w3All(false)}},6000);
+/* images des cartes déjà trouvées et vérifiées chaque semaine par la collecte GitHub (même recherche, mêmes règles) :
+   le site les lit d’un coup au démarrage, au lieu de les chercher une par une sur Wikipédia */
+let W3PRE=0;
+(async()=>{
+ try{
+  if(!/^https?:$/.test(location.protocol))return;
+  const r=await fetch('img/cartes.json',{cache:'no-cache'});if(!r.ok)return;
+  const j=await r.json(),now=Date.now();let n=0;
+  for(const [k,e] of Object.entries(j.images||{})){
+   if(!e||!e[0]||!w3Free(e[0]))continue;
+   const c=WK[k];if(c&&c[0])continue;
+   WK[k]=[e[0],now,e[1]|0,e[2]|0].concat(e.length>4?[e[3],e[4]]:[]);delete WKS[k];n++;
+  }
+  W3PRE=n;
+  if(n){wkSave();if(typeof render=='function'&&(typeof M=='undefined'||M==null)&&!document.querySelector('.lg22,.ul22,.fu22'))render()}
+ }catch(e){}
+})();
 
 /* ===== v22 — Cartes : titres ajustés à leur longueur (jamais tronqués), finitions par rareté ===== */
 /* largeur moyenne des caractères (em) ; la police est exprimée en cqw, l’ajustement vaut pour toutes les tailles d’écran */

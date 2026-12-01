@@ -1,0 +1,45 @@
+# PANTHÉON — images des cartes, cherchées une fois pour tous les visiteurs (chaque lundi, ou à la demande).
+# Le jeu est ouvert dans Chrome sans écran et lance sa propre recherche (Wikipédia, Wikidata, Commons, mêmes vérifications) ;
+# le résultat (img/cartes.json) est lu par le site au démarrage : les images s'affichent tout de suite.
+name: Images des cartes PANTHÉON
+
+on:
+  schedule:
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: images-cartes
+  cancel-in-progress: false
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Pilote de Chrome
+        run: mkdir -p /tmp/pp && cd /tmp/pp && npm init -y > /dev/null && npm install --no-audit --no-fund puppeteer-core@22.15.0
+
+      - name: Recherche des images
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: node pantheon-catalogue/cartes-images.mjs --root . --catalog catalog --minutes 40 --modules /tmp/pp
+
+      - name: Publication sur le site
+        run: |
+          git config user.name "pantheon-images"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add img
+          git commit -q -m "Images des cartes — $(date -u +'%Y-%m-%d')" || { echo "rien de nouveau"; exit 0; }
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          node -e "const j=require('./img/cartes.json'),d=require('./img/diagnostic.json');console.log('### Images des cartes\n- '+j.avec_image+' cartes avec image sur '+j.cartes+'\n'+Object.entries(d.sources).map(([s,x])=>'- musée, '+s+' : '+x.valides+'/'+x.testees+' images valides').join('\n'))" >> "$GITHUB_STEP_SUMMARY"
