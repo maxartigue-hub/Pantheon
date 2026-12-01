@@ -42,7 +42,7 @@ const queue = await page.evaluate(n => {
 log(`${queue.core.length} œuvres d’origine, échantillon de ${queue.sample.length} œuvres ajoutées`);
 
 let old = {}; try { old = JSON.parse(fs.readFileSync(path.join(root, 'cartes', 'notices.json'), 'utf8')).notices || {}; } catch { }
-const out = {}, stat = { core: [0, 0], ajout: [0, 0], wikidata: [0, 0], err: 0 }, ex = [];
+const out = {}, seen = new Set(), stat = { core: [0, 0], ajout: [0, 0], wikidata: [0, 0], err: 0 }, ex = [];
 const ids = queue.core.map(i => [i, 'core']).concat(queue.sample.map(i => [i, 'ajout']));
 for (const [i, kind] of ids) {
   if (Date.now() - t0 > minutes * 60e3) { log('temps écoulé : arrêt'); break; }
@@ -52,6 +52,7 @@ for (const [i, kind] of ids) {
     catch (e) { return { k, wd, err: String(e && e.message || e) }; }
   }, i);
   if (r.err) { stat.err++; if (old[r.k]) out[r.k] = old[r.k]; }
+  else seen.add(r.k);
   else {
     stat[kind][1]++; if (r.wd) stat.wikidata[1]++;
     if (r.f) { out[r.k] = r.f; stat[kind][0]++; if (r.wd) stat.wikidata[0]++; if (ex.length < 12 && (ex.length < 6 || kind == 'ajout')) ex.push(`${r.n} (${r.p}) → ${r.f[0]}:${r.f[1]} — ${r.f[2].slice(0, 110)}…`); }
@@ -61,7 +62,7 @@ for (const [i, kind] of ids) {
   await new Promise(r => setTimeout(r, 900));
 }
 await browser.close(); srv.close();
-for (const [k, v] of Object.entries(old)) if (!out[k]) out[k] = v;   // notices des passages précédents conservées
+for (const [k, v] of Object.entries(old)) if (!out[k] && !seen.has(k)) out[k] = v;   // notices des passages précédents conservées, sauf celles réexaminées et refusées
 fs.writeFileSync(path.join(root, 'cartes', 'notices.json'), JSON.stringify({ genere: new Date().toISOString(), source: 'Wikipédia (début des articles, CC BY-SA), articles vérifiés', notices: out }));
 const rep = { genere: new Date().toISOString(), origine: { trouvees: stat.core[0], testees: stat.core[1] }, ajoutees_echantillon: { trouvees: stat.ajout[0], testees: stat.ajout[1] }, reliees_wikidata: { trouvees: stat.wikidata[0], testees: stat.wikidata[1] }, erreurs: stat.err, total_publie: Object.keys(out).length, exemples: ex, reponses: ST };
 fs.writeFileSync(path.join(root, 'cartes', 'notices-rapport.json'), JSON.stringify(rep, null, 1));
