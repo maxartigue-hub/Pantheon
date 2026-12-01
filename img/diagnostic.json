@@ -1,0 +1,107 @@
+{
+ "genere": "2026-12-01T06:47:01.609Z",
+ "sources": {
+  "pantheon": {
+   "testees": 1,
+   "valides": 1,
+   "exemples": [
+    {
+     "u": "https://art.thewalters.org/images/raw/PL1_37.903_Fnt_TR_T04II.jpg",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 457352
+    }
+   ]
+  },
+  "nga": {
+   "testees": 12,
+   "valides": 12,
+   "exemples": [
+    {
+     "u": "https://api.nga.gov/iiif/de43e34b-2930-49ba-b28c-4255f2b49303/full/!400,400/0/default.jpg",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 34064
+    },
+    {
+     "u": "https://api.nga.gov/iiif/bda9c9f4-a84e-417c-aaca-53c3b83a53c8/full/!400,400/0/default.jpg",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 38379
+    },
+    {
+     "u": "https://api.nga.gov/iiif/671e9904-9aa9-494d-ac25-fc283cd790be/full/!400,400/0/default.jpg",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 18239
+    },
+    {
+     "u": "https://api.nga.gov/iiif/7580f185-48ae-41e1-9473-d24b75ca38d6/full/!400,400/0/default.jpg",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 24491
+    }
+   ]
+  },
+  "walters": {
+   "testees": 12,
+   "valides": 12,
+   "exemples": [
+    {
+     "u": "https://art.thewalters.org/images/raw/CPS_W.637_TopExt_DD.jpg",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 272243
+    },
+    {
+     "u": "https://art.thewalters.org/images/raw/PS3_51.1121_Fnt_DD_JP09.jpg",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 96839
+    },
+    {
+     "u": "https://art.thewalters.org/images/raw/PS4_24.1_Fnt_DD_AT23_43680-tms.jpg",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 127426
+    },
+    {
+     "u": "https://art.thewalters.org/images/raw/PL9_54.780_Fnt_SL_C80.jpg",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 195434
+    }
+   ]
+  },
+  "nypl": {
+   "testees": 12,
+   "valides": 12,
+   "exemples": [
+    {
+     "u": "https://images.nypl.org/index.php?id=1529696&t=r",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 29216
+    },
+    {
+     "u": "https://images.nypl.org/index.php?id=3999136&t=r",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 41855
+    },
+    {
+     "u": "https://images.nypl.org/index.php?id=1529699&t=r",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 55353
+    },
+    {
+     "u": "https://images.nypl.org/index.php?id=1529700&t=r",
+     "st": 200,
+     "type": "image/jpeg",
+     "octets": 24271
+    }
+   ]
+  }
+ }
+}
