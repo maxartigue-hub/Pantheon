@@ -1,7 +1,7 @@
 {
- "genere": "2026-12-01T11:17:32.992Z",
+ "genere": "2026-12-01T11:48:17.933Z",
  "origine": {
-  "trouvees": 435,
+  "trouvees": 421,
   "testees": 972
  },
  "ajoutees_echantillon": {
@@ -13,7 +13,7 @@
   "testees": 145
  },
  "erreurs": 0,
- "total_publie": 449,
+ "total_publie": 435,
  "exemples": [
   "La Cène (Léonard de Vinci) → fr:La Cène (Léonard de Vinci) — La Cène (en italien : L'Ultima Cena, soit « Le Dernier Souper ») de Léonard de Vinci est une peinture murale à…",
   "Les Tournesols (Vincent van Gogh) → fr:Les Tournesols — Les Tournesols est le nom attribué à deux séries de peintures réalisées par Vincent van Gogh. La première est …",
