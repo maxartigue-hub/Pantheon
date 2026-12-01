@@ -18,7 +18,7 @@ concurrency:
 jobs:
   images:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
 
@@ -32,7 +32,7 @@ jobs:
       - name: Recherche des images
         env:
           CHROME: /usr/bin/google-chrome
-        run: node pantheon-catalogue/cartes-images.mjs --root . --catalog catalog --minutes 40 --modules /tmp/pp
+        run: node pantheon-catalogue/cartes-images.mjs --root . --catalog catalog --minutes 50 --modules /tmp/pp
 
       - name: Publication sur le site
         run: |

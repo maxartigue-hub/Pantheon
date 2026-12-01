@@ -26,21 +26,24 @@ const t0 = Date.now(), log = m => console.log(`[${Math.round((Date.now() - t0) /
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--disable-gpu'] });
 const page = await browser.newPage();
 page.on('pageerror', e => log('erreur de page : ' + e.message));
+// Wikimedia demande aux robots de s’identifier ; un navigateur « sans écran » anonyme est vite limité
+await page.setUserAgent('PantheonCatalogue/1.0 (https://pantheonpack.com ; images des cartes, une fois par semaine) ' + (process.env.CONTACT || ''));
+const ST = {}; page.on('response', r => { try { const h = new URL(r.url()).host; if (/wiki/.test(h)) { const k = h + ' ' + r.status(); ST[k] = (ST[k] || 0) + 1; } } catch { } });
 await page.goto('http://localhost:8123/index.html', { waitUntil: 'domcontentloaded', timeout: 120000 });
 await page.waitForFunction(() => typeof w3All === 'function' && typeof A !== 'undefined' && A.length > 0, { timeout: 120000 });
 const total = await page.evaluate(() => A.length);
 log(`jeu chargé : ${total} cartes`);
-await page.evaluate(() => { WKOFF = false; for (const k in WKS) delete WKS[k]; for (const k in WK) if (!WK[k][0]) delete WK[k]; w3All(true); });
+await page.evaluate(() => { WKOFF = false; for (const k in WKS) delete WKS[k]; for (const k in WK) if (!WK[k][0]) delete WK[k]; w3All(false); });   // rythme lent : une carte à la fois
 let last = '';
 while (Date.now() - t0 < minutes * 60e3) {
   await new Promise(r => setTimeout(r, 10000));
   const s = await page.evaluate(() => ({ on: W3BG.on, q: W3BG.q.length, act: WKA, off: WKOFF, st: wkStats() }));
-  const line = `reste ${s.q}, trouvées ${s.st.y}, sans image ${s.st.n}${s.off ? ' — réseau coupé' : ''}`; if (line !== last) { log(line); last = line; }
+  const line = `reste ${s.q}, trouvées ${s.st.y}, sans image ${s.st.n}${s.off ? ' — réseau coupé' : ''} | réponses : ${JSON.stringify(ST)}`; if (line !== last) { log(line); last = line; }
   if (s.off || (!s.on && s.act === 0 && s.q === 0)) break;
 }
 // une seconde passe pour les échecs passagers
-await page.evaluate(() => { for (const k in WKS) delete WKS[k]; w3All(true); });
-for (let i = 0; i < 60 && Date.now() - t0 < (minutes + 8) * 60e3; i++) { await new Promise(r => setTimeout(r, 5000)); const s = await page.evaluate(() => ({ on: W3BG.on, act: WKA, q: W3BG.q.length })); if (!s.on && !s.act && !s.q) break; }
+await page.evaluate(() => { WKOFF = false; for (const k in WKS) delete WKS[k]; w3All(false); });
+for (let i = 0; i < 400 && Date.now() - t0 < (minutes + 12) * 60e3; i++) { await new Promise(r => setTimeout(r, 5000)); const s = await page.evaluate(() => ({ on: W3BG.on, act: WKA, q: W3BG.q.length })); if (!s.on && !s.act && !s.q) break; }
 const res = await page.evaluate(() => {
   const o = {}; let y = 0, n = 0;
   for (const a of A) { const e = WK[wkKey(a)]; if (e && e[0]) { o[wkKey(a)] = [e[0], e[2] || 0, e[3] || 0, ...(e[4] != null && e[4] >= 0 ? [e[4], e[5]] : [])]; y++; } else n++; }
@@ -48,7 +51,7 @@ const res = await page.evaluate(() => {
 });
 await browser.close();
 fs.writeFileSync(path.join(out, 'cartes.json'), JSON.stringify({ genere: new Date().toISOString(), cartes: total, avec_image: res.y, sans_image: res.n, images: res.images }));
-log(`cartes : ${res.y} avec image, ${res.n} sans (œuvres protégées ou introuvables)`);
+log(`cartes : ${res.y} avec image, ${res.n} sans (œuvres protégées ou introuvables) | réponses : ${JSON.stringify(ST)}`);
 
 // --- échantillon des images du musée universel, par source
 const diag = { genere: new Date().toISOString(), sources: {} };
