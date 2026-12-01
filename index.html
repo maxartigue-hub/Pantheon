@@ -1279,6 +1279,18 @@ nav .tuhl{position:relative;z-index:260;box-shadow:0 0 0 3px #d8b46a;border-radi
 @keyframes tuhl{50%{box-shadow:0 0 0 6px rgba(216,180,106,.35)}}
 .plogo{display:block;border-radius:10px}
 @media (prefers-reduced-motion:reduce){#tuto,nav .tuhl,#c23l i{animation:none}}
+
+/* ===== v24 — favoris, notices, notifications ===== */
+.fav24b{display:inline-flex;align-items:center;gap:.45em;margin:12px 0 2px;padding:.5em .95em;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:transparent;color:inherit;font:inherit;font-size:.9rem;cursor:pointer}
+.fav24b i{font-style:normal;font-size:1.15em;line-height:1;color:#b08a3e}
+.fav24b.on{border-color:#c9a24a;background:color-mix(in srgb,#c9a24a 14%,transparent)}
+.fav24b.on i{color:#d7a93a}
+.g>.c{position:relative}
+.c>.fv24{position:absolute;top:-7px;right:-7px;z-index:4;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1d1a15;color:#e9bd4c;font-style:normal;font-size:15px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.35),0 0 0 1.5px #e9bd4c;pointer-events:none}
+.nt24 p{margin:.15em 0 .45em;line-height:1.55}
+.nt24.ld p{font-style:italic}
+.nt24 small{display:block;font-size:.78rem;line-height:1.4}
+.nt24 small a{color:inherit}
 </style>
 </head>
 <body>
@@ -2537,11 +2549,11 @@ function vCat(){
   const R=A.filter(isP).sort((x,y)=>x.rk-y.rk);
   return`${head}${pwr}<p class="mu">Les ${R.length} peintres du jeu, classés par puissance (popularité estimée). Ceux que vous possédez sont en pleine couleur.</p>${[5,4,3,2,1].map(r=>{const g=R.filter(a=>a.r==r);return`<div class="rh r${r}"><i class="dot"></i><span>Niveau ${r} · ${LV[r-1]}</span><small>${g.filter(a=>q(a.i)).length}/${g.length}</small></div>${c23Cap(g).map(a=>`<div class="lb r${a.r}${q(a.i)?' own':''}"${q(a.i)?` data-a="insp" data-i="${a.i}"`:''}><span class="k">${a.rk}</span><span>${a.n}<br><small>${a.t}</small></span><b>${fmt(a.pw)}</b><span class="ck">${q(a.i)?'✓':''}</span></div>`).join('')}${g.length>c23Cap(g).length?`<p class="mu">… et ${fmt(g.length-c23Cap(g).length)} autres peintres de ce niveau.</p>`:''}`}).join('')}`;
  }
- const l=mine.filter(a=>(!V.r||a.r==V.r)&&(V.s!='dup'||q(a.i)>1)).sort(P?(x,y)=>x.rk-y.rk:(x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr')),
+ const l=mine.filter(a=>(!V.r||a.r==V.r)&&(V.s!='dup'||q(a.i)>1)&&(V.s!='fav'||fav24(a.i))).sort(P?(x,y)=>x.rk-y.rk:(x,y)=>x.r-y.r||x.n.localeCompare(y.n,'fr')),
   nm=r=>P?'Niveau '+r+' · '+LV[r-1]:RN[r-1],
-  card=a=>`<div class="c" data-a="insp" data-i="${a.i}">${face(a,q(a.i))}</div>`,
+  card=a=>`<div class="c" data-a="insp" data-i="${a.i}">${face(a,q(a.i))}${favMark(a)}</div>`,
   secs=[5,4,3,2,1].map(r=>({r,c:l.filter(a=>a.r==r)})).filter(s=>s.c.length).map(s=>`<div class="rh r${s.r}"><i class="dot"></i><span>${nm(s.r)}</span><small>${s.c.length}${P?' · puissance '+(s.r>1?'≥ '+fmt(LT[s.r-2]):'< '+fmt(LT[0])):''}</small></div><div class="g">${s.c.map(card).join('')}</div>`).join('');
- return`${head}<div class="bar"><i style="width:${n/pool.length*100}%"></i></div>${P?pwr:`<p class="mu">${n} / ${pool.length} œuvres découvertes</p>`}<div class="st">${[1,2,3,4,5].map(r=>`<span class="r${r}"><b>${mine.filter(a=>a.r==r).length}/${pool.filter(a=>a.r==r).length}</b>${P?LV[r-1]:RN[r-1]}</span>`).join('')}</div><div class="fb">${sel('r',[[0,P?'Tous les niveaux':'Toutes les raretés'],...[1,2,3,4,5].map(r=>[r,nm(r)])])}${sel('s',[['own',P?'Tous mes peintres':'Toutes mes œuvres'],['dup','Doublons uniquement']])}</div>${secs||`<p class="mu">${n?'Aucune carte ne correspond à ce filtre.':P?'Aucun peintre pour l’instant : ouvrez un pack pour en découvrir.':'Aucune œuvre pour l’instant : ouvrez un pack pour commencer.'}</p>`}`;
+ return`${head}<div class="bar"><i style="width:${n/pool.length*100}%"></i></div>${P?pwr:`<p class="mu">${n} / ${pool.length} œuvres découvertes</p>`}<div class="st">${[1,2,3,4,5].map(r=>`<span class="r${r}"><b>${mine.filter(a=>a.r==r).length}/${pool.filter(a=>a.r==r).length}</b>${P?LV[r-1]:RN[r-1]}</span>`).join('')}</div><div class="fb">${sel('r',[[0,P?'Tous les niveaux':'Toutes les raretés'],...[1,2,3,4,5].map(r=>[r,nm(r)])])}${sel('s',[['own',P?'Tous mes peintres':'Toutes mes œuvres'],['dup','Doublons uniquement'],['fav','Favoris ★ ('+Object.keys(S.fav||{}).filter(i=>A[i]&&A[i].k==c&&q(+i)).length+')']])}</div>${secs||`<p class="mu">${n?'Aucune carte ne correspond à ce filtre.':P?'Aucun peintre pour l’instant : ouvrez un pack pour en découvrir.':'Aucune œuvre pour l’instant : ouvrez un pack pour commencer.'}</p>`}`;
 }
 function vSalon(){
  SEL=SEL.filter((x,k)=>SEL.slice(0,k+1).filter(y=>y==x).length<q(x));
@@ -2626,7 +2638,7 @@ const face=(a,n,m)=>{
 };
 function vModal(){
  const a=A[M],w=a.k=='w',ar=w?A[a.a]:a,u=hasImg(a);
- return`<div class="ov" data-a="cls"><div class="mi" role="dialog" aria-modal="true"><button class="mx" data-a="cls" aria-label="Fermer"><span data-a="cls">×</span></button><div class="c">${face(a,q(M))}</div><div class="tx"><h2>${a.n}</h2><span class="mu">${w?'Œuvre de '+ar.n+(a.t?' · '+a.t:''):a.t+' · Peintre'} · </span><em class="r${a.r}">${lvTag(a)}</em>${w?'':`<div class="ps r${a.r}"><div><small>Niveau</small><b>${a.r}</b><span>${LV[a.r-1]}</span></div><div><small>Puissance</small><b>${fmt(a.pw)}</b><span>sur 10 000</span></div><div><small>Classement</small><b>n° ${a.rk}</b><span>sur ${A.filter(isP).length}</span></div></div>${a.x?`<h4>Œuvres dans le jeu</h4>${fmt(A.filter(x=>x.k=='w'&&x.a==a.i).length)}`:`<h4>Notice</h4>${a.p}<h4>Œuvre majeure</h4>${a.w}`}`}<h4>${w?'À propos':'Impact sur l’humanité'}</h4>${w?(a.x?'Peinture '+(a.at?'attribuée à « '+esc(a.at)+' »':'de '+ar.n)+(a.s?', conservée à '+esc(a.s):'')+'.':'Peinture de '+ar.n+', à retrouver dans sa fiche de peintre.'):IM[a.r-1]}<h4>Pour en savoir plus</h4>${a.x?`<a href="${esc(c23Link(a))}" target="_blank" rel="noopener">${w?'Fiche de l’œuvre':'Recherche sur Wikipédia'}</a>`:`<a href="https://fr.wikipedia.org/wiki/${encodeURIComponent(a.n.replace(/ /g,'_').replace(/’/g,"'"))}" target="_blank" rel="noopener">Article Wikipédia</a>`}<h4>Image</h4><p class="mu" style="margin:0">${a.x?(a.u?'Image libre, fournie par '+esc(a.s||'l’institution')+'.':'Aucune image libre connue pour cette œuvre : cartel affiché.'):imgSrc(a)?'Image importée.':wkSrc(a)?'Image principale de l’article Wikipédia (Wikimedia Commons).':wkGet(a)===''?'Pas d’image sur Wikipédia : visuel généré automatiquement.':WKOFF?'Wikipédia est injoignable ici : visuel généré automatiquement.':'Image en cours de récupération sur Wikipédia…'}</p><div class="bt" style="justify-content:flex-start">${q(M)>1?`<button data-a="sell" data-i="${M}">Vendre un doublon (+${VAL[a.r-1]} Dollart)</button>`:''}${w&&q(M)?`<button data-a="hang" data-i="${M}">Accrocher dans ma galerie</button>`:''}<button data-a="img">${imgSrc(a)?'Remplacer l’import':'Importer une image'}</button>${imgSrc(a)?'<button data-a="imgx">Retirer l’import</button>':''}<button data-a="cls">Fermer</button></div></div></div></div>`;
+ return`<div class="ov" data-a="cls"><div class="mi" role="dialog" aria-modal="true"><button class="mx" data-a="cls" aria-label="Fermer"><span data-a="cls">×</span></button><div class="c">${face(a,q(M))}</div><div class="tx"><h2>${a.n}</h2><span class="mu">${w?'Œuvre de '+ar.n+(a.t?' · '+a.t:''):a.t+' · Peintre'} · </span><em class="r${a.r}">${lvTag(a)}</em><br>${favBtn(a)}${w?'':`<div class="ps r${a.r}"><div><small>Niveau</small><b>${a.r}</b><span>${LV[a.r-1]}</span></div><div><small>Puissance</small><b>${fmt(a.pw)}</b><span>sur 10 000</span></div><div><small>Classement</small><b>n° ${a.rk}</b><span>sur ${A.filter(isP).length}</span></div></div>${a.x?`<h4>Œuvres dans le jeu</h4>${fmt(A.filter(x=>x.k=='w'&&x.a==a.i).length)}${nt24(a)}`:`<h4>Notice</h4>${a.p}<h4>Œuvre majeure</h4>${a.w}`}`}<h4>${w?'À propos':'Impact sur l’humanité'}</h4>${w?(a.x?'Peinture '+(a.at?'attribuée à « '+esc(a.at)+' »':'de '+ar.n)+(a.s?', conservée à '+esc(a.s):'')+'.':'Peinture de '+ar.n+', à retrouver dans sa fiche de peintre.'):IM[a.r-1]}${w?nt24(a):''}<h4>Pour en savoir plus</h4>${a.x?`<a href="${esc(c23Link(a))}" target="_blank" rel="noopener">${w?'Fiche de l’œuvre':'Recherche sur Wikipédia'}</a>`:`<a href="https://fr.wikipedia.org/wiki/${encodeURIComponent(a.n.replace(/ /g,'_').replace(/’/g,"'"))}" target="_blank" rel="noopener">Article Wikipédia</a>`}<h4>Image</h4><p class="mu" style="margin:0">${a.x?(a.u?'Image libre, fournie par '+esc(a.s||'l’institution')+'.':'Aucune image libre connue pour cette œuvre : cartel affiché.'):imgSrc(a)?'Image importée.':wkSrc(a)?'Image principale de l’article Wikipédia (Wikimedia Commons).':wkGet(a)===''?'Pas d’image sur Wikipédia : visuel généré automatiquement.':WKOFF?'Wikipédia est injoignable ici : visuel généré automatiquement.':'Image en cours de récupération sur Wikipédia…'}</p><div class="bt" style="justify-content:flex-start">${q(M)>1?`<button data-a="sell" data-i="${M}">Vendre un doublon (+${VAL[a.r-1]} Dollart)</button>`:''}${w&&q(M)?`<button data-a="hang" data-i="${M}">Accrocher dans ma galerie</button>`:''}<button data-a="img">${imgSrc(a)?'Remplacer l’import':'Importer une image'}</button>${imgSrc(a)?'<button data-a="imgx">Retirer l’import</button>':''}<button data-a="cls">Fermer</button></div></div></div></div>`;
 }
 function pal(){const n=own().length;PL.forEach(p=>{if(n>=p[0]&&!S.pal[p[0]]){S.pal[p[0]]=1;S.$+=p[1];earn(p[1]);toast('Palier '+p[0]+' atteint : +'+p[1]+' Dollart')}})}
 function vShop(){
@@ -3159,6 +3171,7 @@ function vProf(){
  const lk=(L,cur,act)=>'<div class="chs">'+L.map((t,k)=>{const ok=t[1]();return`<button class="ch${cur==k?' on':''}" data-a="${act}" data-i="${k}"${ok?'':` disabled title="À débloquer : ${t[2]}"`}>${ok?'':'🔒 '}${t[0]}${ok||!t[2]?'':`<small> · ${t[2]}</small>`}</button>`}).join('')+'</div>';
  const pick=PV!=null?`<div class="pf"><h4>Vitrine · emplacement ${PV+1}</h4>${cpk('vit',o.map(a=>a.i),{act:'pvp',sel:[S.prof.vit[PV]].filter(x=>x!=null),av:a=>q(a.i),empty:'Aucune carte pour l’instant : ouvrez un pack.'})}<div class="bt" style="justify-content:flex-start"><button data-a="pvx">Vider l’emplacement</button><button data-a="pvc">Annuler</button></div></div>`:'';
  return`${pcard()}<div class="bt" style="justify-content:flex-start;margin:12px 0 4px"><button data-a="tab" data-v="gal">Voir ma galerie 3D</button><button data-a="pshare">Copier ma fiche</button><button data-a="tuto">Revoir le didacticiel</button>${pwaBtn()}</div>
+${ntBlock()}
 <h3>Personnaliser</h3>
 <div class="pf"><label>Pseudo<input data-pf="n" maxlength="20" placeholder="Votre nom de collectionneur" value="${esc(P.n)}"></label><label>Ville<input data-pf="ville" maxlength="28" placeholder="Paris, Lyon, Montréal…" value="${esc(P.ville)}"></label><label class="w2">Devise<textarea data-pf="bio" maxlength="140" rows="2" placeholder="« L’art lave notre âme de la poussière du quotidien. »">${esc(P.bio)}</textarea></label></div>
 <div class="pf"><h4>Avatar</h4><div class="seg">${[['m','Initiales'],['e','Emblème'],['p','Photo']].map(x=>`<button data-a="pav" data-v="${x[0]}"${P.av==x[0]?' class="on"':''}>${x[1]}</button>`).join('')}</div>
@@ -3310,8 +3323,8 @@ function g3Build(R){
    const fa=new THREE.Mesh(new THREE.PlaneGeometry(W,.6),ao);fa.position.set(cx,.004,w[0]+s*.3);fa.rotation.set(-PI/2,0,w[0]<0?0:PI);sc.add(fa);
    if(ow.dc){
     const gold=std({color:0xc6a35a,metalness:.85,roughness:.3}),pan=std({color:dark?0x2a2a2e:0xe6dfd0,roughness:.6});
-    add(new THREE.BoxGeometry(W,.9,.025),pan,cx,.55,w[0]+s*.02);add(new THREE.BoxGeometry(W,.04,.05),gold,cx,1.02,w[0]+s*.03);
-    for(let i=0;i<Math.floor(W/1.6);i++){const px=cx-W/2+.8+i*1.6;add(new THREE.BoxGeometry(1.2,.02,.03),gold,px,.9,w[0]+s*.04);add(new THREE.BoxGeometry(1.2,.02,.03),gold,px,.25,w[0]+s*.04);[-1,1].forEach(e=>add(new THREE.BoxGeometry(.02,.65,.03),gold,px+e*.6,.575,w[0]+s*.04))}
+    add(new THREE.BoxGeometry(W,.5,.025),pan,cx,.33,w[0]+s*.02);add(new THREE.BoxGeometry(W,.04,.05),gold,cx,.6,w[0]+s*.03);
+    for(let i=0;i<Math.floor(W/1.6);i++){const px=cx-W/2+.8+i*1.6;add(new THREE.BoxGeometry(1.2,.02,.03),gold,px,.5,w[0]+s*.04);add(new THREE.BoxGeometry(1.2,.02,.03),gold,px,.16,w[0]+s*.04);[-1,1].forEach(e=>add(new THREE.BoxGeometry(.02,.36,.03),gold,px+e*.6,.33,w[0]+s*.04))}
    }
   });
   box(cx-W/2-T,cx+W/2+T,Dp/2,Dp/2+.4);box(cx-W/2-T,cx+W/2+T,-Dp/2-.4,-Dp/2);
@@ -3358,8 +3371,7 @@ function g3Build(R){
    sl.push({x,z,n,lit:!!a});
    const hd=add(new THREE.CylinderGeometry(.06,.08,.2,14),trk,x,H-.24,z+n*1.5);hd.rotation.x=n*.75;
    if(ow.d6){
-    add(new THREE.BoxGeometry(.7,.06,.08),brass,0,oh/2+.2,.22,0,0,gr);add(new THREE.CylinderGeometry(.012,.012,.26),brass,0,oh/2+.08,.14,0,0,gr).rotation.x=.9;
-    add(new THREE.PlaneGeometry(.66,.03),bas({color:0xfff2c8}),0,oh/2+.168,.22,0,PI/2,gr);
+    g3Lamp((g,m,x,y,z,rx)=>add(g,m,x,y,z,0,rx,gr),brass,bas({color:0xfff2c8,side:THREE.DoubleSide}),oh/2,d);
    }
   });
   SPOT.push(sl);
@@ -3416,6 +3428,16 @@ function g3Move(B,st,dx,dz){let moved=false;if(dx&&!g3Hit(B,st.x+dx,st.z)){st.x+
 function g3Info(a){
  const ar=A[a.a]||a;
  return`<b>${a.n}</b><span>${ar.n}${a.t?' · '+a.t:''}</span><em class="r${a.r}">${RN[a.r-1]}</em>`;
+}
+/* applique de tableau : t = haut du cadre, d = profondeur du cadre (repère du cadre, z vers la salle) */
+function g3Lamp(put,brass,glow,t,d){
+ const B=THREE;
+ put(new B.BoxGeometry(.07,.025,.05),brass,0,t+.012,Math.max(.03,d*.55));/* platine sur le cadre */
+ const y0=t+.02,z0=Math.max(.035,d*.6),y1=t+.13,z1=d+.13,len=Math.hypot(y1-y0,z1-z0);
+ put(new B.CylinderGeometry(.011,.011,len,10),brass,0,(y0+y1)/2,(z0+z1)/2,Math.atan2(z1-z0,y1-y0));/* bras */
+ put(new B.BoxGeometry(.72,.045,.1),brass,0,y1+.012,z1+.02,.3);/* réflecteur, penché vers la toile */
+ [-1,1].forEach(e=>put(new B.CylinderGeometry(.026,.026,.012,16),brass,e*.36,y1+.012,z1+.02,0).rotation.z=Math.PI/2);
+ put(new B.PlaneGeometry(.68,.04),glow,0,y1-.01,z1+.013,Math.PI/2+.3);/* source lumineuse */
 }
 function open3d(tour){
  if(!window.THREE){toast('La galerie 3D n’a pas pu se charger (bibliothèque 3D indisponible).');return}
@@ -4115,7 +4137,7 @@ const DECO={
  d5(g,M){mk3(g,new THREE.BoxGeometry(.55,1.05,.55),M.std({color:0xf4f1ea,roughness:.6}),0,.525,0);mk3(g,new THREE.TorusKnotGeometry(.2,.065,96,12),M.std({color:0x8c5a2e,metalness:.95,roughness:.28}),0,1.36,0)},
  d6(g,M){/* applique de tableau en laiton, au-dessus d’un cadre */
   const fr=M.std({color:0x5b3a22,roughness:.5});mk3(g,new THREE.BoxGeometry(1.2,1.5,.08),fr,0,1.6,0);mk3(g,new THREE.PlaneGeometry(1,1.3),M.std({map:cvT(256,320,drWeave),color:0x9a8a6a,roughness:.8}),0,1.6,.045);
-  mk3(g,new THREE.BoxGeometry(.7,.06,.08),M.brass,0,2.55,.22);mk3(g,new THREE.CylinderGeometry(.012,.012,.26),M.brass,0,2.43,.14,{rx:.9});mk3(g,new THREE.PlaneGeometry(.66,.03),M.bas({color:0xfff2c8}),0,2.518,.22,{rx:Math.PI/2});
+  g3Lamp((G,m,x,y,z,rx)=>mk3(g,G,m,x,y,z,rx?{rx}:undefined),M.brass,M.bas({color:0xfff2c8,side:THREE.DoubleSide}),2.35,.04);
  },
  d7(g,M,H){H=H||4.4;const mb=M.marble();mk3(g,new THREE.CylinderGeometry(.2,.23,H-.5,24),mb,0,(H-.5)/2+.2,0);mk3(g,new THREE.BoxGeometry(.6,.2,.6),mb,0,.1,0);mk3(g,new THREE.BoxGeometry(.62,.25,.62),mb,0,H-.2,0);mk3(g,new THREE.CylinderGeometry(.3,.22,.18,24),mb,0,H-.4,0)},
  d8(g,M){
@@ -4164,8 +4186,8 @@ const DECO={
  dc(g,M){/* aperçu : pan de mur avec lambris et moulures */
   mk3(g,new THREE.PlaneGeometry(2.6,2.2),M.std({color:0xe8e2d6,roughness:.93}),0,1.1,-.02);
   const gold=M.std({color:0xc6a35a,metalness:.85,roughness:.3}),pan=M.std({color:0xe6dfd0,roughness:.6});
-  mk3(g,new THREE.BoxGeometry(2.6,.9,.025),pan,0,.55,0);mk3(g,new THREE.BoxGeometry(2.6,.04,.05),gold,0,1.02,.01);
-  [-.8,.8].forEach(px=>{mk3(g,new THREE.BoxGeometry(1.2,.02,.03),gold,px,.9,.02);mk3(g,new THREE.BoxGeometry(1.2,.02,.03),gold,px,.25,.02);[-1,1].forEach(e=>mk3(g,new THREE.BoxGeometry(.02,.65,.03),gold,px+e*.6,.575,.02))});
+  mk3(g,new THREE.BoxGeometry(2.6,.5,.025),pan,0,.33,0);mk3(g,new THREE.BoxGeometry(2.6,.04,.05),gold,0,.6,.01);
+  [-.8,.8].forEach(px=>{mk3(g,new THREE.BoxGeometry(1.2,.02,.03),gold,px,.5,.02);mk3(g,new THREE.BoxGeometry(1.2,.02,.03),gold,px,.16,.02);[-1,1].forEach(e=>mk3(g,new THREE.BoxGeometry(.02,.36,.03),gold,px+e*.6,.33,.02))});
  },
  dd(g,M){
   const wd=M.std({color:0x4a2a16,roughness:.45});
@@ -4302,7 +4324,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a=mst]');i
 
 /* v20 : galerie en plusieurs salles */
 function gFill(){
- const G=galArr(GRm),used=new Set(allGal().flat().filter(g=>g!=null&&q(g))),c=A.filter(a=>a.k=='w'&&q(a.i)&&!used.has(a.i)).sort((x,y)=>y.r-x.r||x.n.localeCompare(y.n,'fr'));
+ const G=galArr(GRm),used=new Set(allGal().flat().filter(g=>g!=null&&q(g))),c=A.filter(a=>a.k=='w'&&q(a.i)&&!used.has(a.i)).sort((x,y)=>fav24(y.i)-fav24(x.i)||y.r-x.r||x.n.localeCompare(y.n,'fr'));
  let n=0;for(let k=0;k<G.length;k++)if(!(G[k]!=null&&q(G[k]))&&c.length){G[k]=c.shift().i;n++}
  if(n)cnt('gh',n);toast(n?n+' œuvre'+(n>1?'s':'')+' accrochée'+(n>1?'s':''):'Aucune œuvre libre à accrocher');commit();
 }
@@ -4339,7 +4361,7 @@ function pubFull(){
   vl:String(P.ville||'').slice(0,28),mv:String(P.mv||'').slice(0,40),bio:String(P.bio||'').slice(0,140),
   fp:P.fp!==''&&q(+P.fp)?+P.fp:-1,fw:P.fw!==''&&q(+P.fw)?+P.fw:-1,vit:(P.vit||[null,null,null]).slice(0,3).map(okv),
   gal:S.gal.slice(0,12).map(okv),gx:(S.gx||[]).flat().slice(0,64).map(okv),gf:S.fr||'',gl:S.lt||'',gw:+S.wall||0,gd:Object.keys(S.ow||{}).filter(k=>S.ow[k]).slice(0,24),
-  op:S.opened||0,tr:S.trades||0,fu:S.fus||0,bd:BADGES().reduce((m,b,k)=>m|(b?1<<k:0),0),cl:b36(Object.keys(S.coll).filter(k=>S.coll[k]>0))};
+  op:S.opened||0,tr:S.trades||0,fu:S.fus||0,bd:BADGES().reduce((m,b,k)=>m|(b?1<<k:0),0),cl:cl24()};
 }
 let LASTPUB='';
 function pubFlush(){
@@ -4354,7 +4376,7 @@ function socLive(){
  L(FS.collection('trades').where('t','==',me),s=>{TRT={};s.docs.forEach(x=>{TRT[x.id]=Object.assign(x.data(),{id:x.id})});socLabels();if(S.tab=='salon')render()});
  L(FS.collection('mail').where('to','==',me),s=>mailApply(s.docs.map(x=>Object.assign(x.data(),{id:x.id}))));
  L(FS.collection('bans').doc(me),d=>{const b=d.exists?d.data():null;if(!!b!=!!BAN){BAN=b;render()}else BAN=b});
- L(FS.collection('config').doc('news'),d=>{NEWS=d.exists?d.data():null;annPaint()});
+ L(FS.collection('config').doc('news'),d=>{NEWS=d.exists?d.data():null;annPaint();try{ntNews()}catch(e){}});
  FS.collection('roles').doc(me).get().then(d=>{ROLE=d.exists?d.data().r||'':'';navUpd();if(ROLE)render()}).catch(()=>{});
 }
 function socReset(){ROLE='';LKS=[];TRF={};TRT={};TRF1=0;PLV=null;TRD=null;FRQ=null;NEWS=null;BAN=null;MODL=null;LASTPUB='';navUpd();SUBL.fr='Amis';SUBL.salon='Échanges';for(const k in NDOT)delete NDOT[k]}
@@ -4428,7 +4450,7 @@ function vPlayer(){
  else if(l.by==ME)fa=`<button disabled>Demande envoyée</button><button data-a="frd" data-id="${esc(l.id)}">Annuler la demande</button>`;
  else fa=`<button class="pri" data-a="fro" data-id="${esc(l.id)}">Accepter la demande</button><button data-a="frd" data-id="${esc(l.id)}">Refuser</button>`;
  const gw=gal.length?`<h3>Sa galerie</h3><p class="mu">${gal.length} œuvre${gal.length>1?'s':''} accrochée${gal.length>1?'s':''}.</p><div class="g">${gal.map(i=>`<div class="c" data-a="insp" data-i="${i}">${face(A[i],0)}</div>`).join('')}</div>`:'<h3>Sa galerie</h3><p class="mu">Aucune œuvre accrochée pour l’instant.</p>';
- return`${back}${pcardOf(D)}<div class="bt" style="justify-content:flex-start;margin:12px 0 4px">${gal.length?'<button data-a="plg">Visiter sa galerie 3D</button>':''}${fa}</div>${gw}${isMod()?modPlayer(P):''}`;
+ return`${back}${pcardOf(D)}<div class="bt" style="justify-content:flex-start;margin:12px 0 4px">${gal.length?'<button data-a="plg">Visiter sa galerie 3D</button>':''}${fa}</div>${gw}${plColl(D)}${isMod()?modPlayer(P):''}`;
 }
 /* ---------- amis ---------- */
 function vFriends(){
@@ -5459,7 +5481,7 @@ function tutoSteps(){
   {t:'Bienvenue au PANTHÉON',p:`Collectionnez ${fmt(np)} peintres et ${fmt(nw)} œuvres, du chef-d’œuvre célèbre au tableau oublié d’un petit musée. Cette courte visite vous montre l’essentiel.`,s:null},
   {t:'Les packs',p:'Un pack gratuit arrive toutes les 10 minutes (jusqu’à 10 en réserve). Ouvrez-le, puis balayez les cartes une à une pour les découvrir.',s:'packs'},
   {t:'Les raretés',p:`Chaque carte a une rareté : ${RN.map((x,k)=>`<b class="r${k+1}">${x}</b>`).join(', ')}. Il existe ${fmt(nl)} Légendaires et seulement ${fmt(nu)} Ultra Légendaires : les tirer donne droit à une animation spéciale.`,s:null},
-  {t:'Votre collection',p:'Retrouvez toutes vos cartes, classées de la plus rare à la plus commune. Les peintres ont une puissance : plus ils sont célèbres, plus elle est élevée. Touchez une carte pour lire sa notice.',s:'cat'},
+  {t:'Votre collection',p:'Retrouvez toutes vos cartes, classées de la plus rare à la plus commune. Les peintres ont une puissance : plus ils sont célèbres, plus elle est élevée. Touchez une carte pour lire sa notice et l’ajouter à vos favoris ★.',s:'cat'},
   {t:'Le Salon',p:'Vos doublons servent à échanger avec d’autres collectionneurs, à faire du troc, ou à fusionner trois cartes en une carte de rareté supérieure. Les ventes rapportent des Dollart.',s:'mkt'},
   {t:'Galerie et Musée universel',p:'Accrochez vos plus belles œuvres dans votre galerie, puis visitez-la en 3D. Le Musée universel permet de parcourir des centaines de milliers d’objets d’art et de patrimoine.',s:'gal'},
   {t:'Missions et niveaux',p:'Les missions rapportent des Dollart et des packs. Vous gagnez un niveau toutes les 50 cartes, et une salle de galerie supplémentaire tous les 20 niveaux.',s:null},
@@ -5513,6 +5535,182 @@ document.addEventListener('keydown',e=>{if(TUTO==null)return;if(e.key=='Escape')
 setInterval(()=>{if(TUTO==null&&!tutoSeen()&&document.querySelector('nav [data-a="tab"]'))tuto23Start()},2500);
 
 const c23Cap=g=>g.length<=400?g:g.filter((a,k)=>k<300||q(a.i));
+
+/* ===== v24 — favoris, collection des autres joueurs, notifications, notices des œuvres ===== */
+
+/* ---------- favoris ---------- */
+const fav24=i=>!!(S.fav&&S.fav[i]);
+function favToggle(i){
+ i=+i;if(!A[i]||!q(i))return;S.fav=S.fav||{};
+ if(S.fav[i]){delete S.fav[i];toast('Retirée des favoris')}else{S.fav[i]=1;toast('Ajoutée aux favoris')}
+ try{save()}catch(e){}render();
+}
+const favBtn=a=>q(a.i)?`<button class="fav24b${fav24(a.i)?' on':''}" data-a="fav" data-i="${a.i}" aria-pressed="${fav24(a.i)}"><i aria-hidden="true">${fav24(a.i)?'★':'☆'}</i>${fav24(a.i)?'Dans vos favoris':'Ajouter aux favoris'}</button>`:'';
+const favMark=a=>fav24(a.i)?'<i class="fv24" aria-label="Favori">★</i>':'';
+
+/* ---------- collection publique : liste des cartes possédées, sous la limite de la fiche publique ---------- */
+function cl24(){
+ const ids=Object.keys(S.coll).filter(k=>S.coll[k]>0).map(Number).filter(i=>A[i]);
+ let s=b36(ids);if(s.length<11900)return s;
+ /* trop de cartes pour la fiche publique : tous les peintres d’abord, puis les œuvres des plus rares aux plus communes */
+ ids.sort((x,y)=>(A[x].k=='a'?0:1)-(A[y].k=='a'?0:1)||A[y].r-A[x].r||x-y);
+ const out=[];let n=0;for(const i of ids){const t=(i.toString(36)).length+1;if(n+t>11900)break;out.push(i);n+=t}
+ return b36(out);
+}
+
+/* ---------- fiche d’un autre joueur : ses peintres et ses œuvres ---------- */
+function plColl(D){
+ const P=PLV;if(!P)return'';
+ if(P.cl!==D.cl){P.cl=D.cl;P.ids=unb36(D.cl);P.ct=P.ct||'a';P.cn=60}
+ const ids=P.ids||[];
+ if(!ids.length)return`<h3>Sa collection</h3><p class="mu">${D.c?'Collection pas encore publiée : elle apparaîtra à sa prochaine connexion.':'Aucune carte pour l’instant.'}</p>`;
+ const pa=ids.filter(i=>A[i].k=='a').sort((x,y)=>A[y].r-A[x].r||(A[x].rk||1e9)-(A[y].rk||1e9)),
+  wk=ids.filter(i=>A[i].k=='w').sort((x,y)=>A[y].r-A[x].r||A[x].n.localeCompare(A[y].n,'fr'));
+ const L=P.ct=='w'?wk:pa,n=P.cn||60,mine=L.filter(i=>q(i)).length;
+ const more=L.length>n?`<div class="bt"><button data-a="plmore">Afficher plus (${fmt(L.length-n)} de plus)</button></div>`:'';
+ return`<h3>Sa collection</h3><div class="seg">${[['a','Peintres',pa.length],['w','Œuvres',wk.length]].map(x=>`<button data-a="plct" data-k="${x[0]}"${P.ct==x[0]?' class="on"':''}>${x[1]}<small>${fmt(x[2])}</small></button>`).join('')}</div>
+<p class="mu">${L.length?`${fmt(L.length)} ${P.ct=='w'?'œuvre':'peintre'}${L.length>1?'s':''}, des plus rares aux plus communs${P.ct=='w'?'es':''} · vous en avez ${fmt(mine)} en commun.`:`Aucun${P.ct=='w'?'e œuvre':' peintre'} pour l’instant.`}</p>
+<div class="g">${L.slice(0,n).map(i=>`<div class="c" data-a="insp" data-i="${i}">${face(A[i],0)}</div>`).join('')}</div>${more}`;
+}
+
+/* ---------- notifications ---------- */
+const NT_K='pantheon.notif',NT={on:0,pk:1,an:1};
+try{Object.assign(NT,JSON.parse(localStorage.getItem(NT_K)||'{}'))}catch(e){}
+const ntSave=()=>{try{localStorage.setItem(NT_K,JSON.stringify(NT))}catch(e){}};
+const ntSup=()=>'Notification' in window&&'serviceWorker' in navigator;
+const ntPerm=()=>ntSup()?Notification.permission:'unsupported';
+async function ntShow(title,body,tag){
+ if(!NT.on||ntPerm()!='granted')return false;
+ const o={body,tag,icon:'icons/icon-192.png',badge:'icons/favicon-48.png',data:{url:location.href.split('#')[0]},renotify:true};
+ try{const r=await navigator.serviceWorker.getRegistration();if(r){await r.showNotification(title,o);return true}}catch(e){}
+ try{new Notification(title,o);return true}catch(e){return false}
+}
+async function ntEnable(){
+ if(!ntSup()){toast('Votre navigateur ne gère pas les notifications. Sur iPhone, installez d’abord PANTHÉON sur l’écran d’accueil.');return}
+ let p=Notification.permission;
+ if(p=='default'){try{p=await Notification.requestPermission()}catch(e){p='denied'}}
+ if(p!='granted'){NT.on=0;ntSave();render();toast(p=='denied'?'Notifications refusées : autorisez-les dans les réglages du navigateur.':'Notifications non activées.');return}
+ NT.on=1;ntSave();ntSeenNews();render();toast('Notifications activées');
+}
+/* 10 packs pleins : un pack toutes les 10 minutes, stock de 10 */
+const ntFullAt=()=>S.packs>=10?0:S.t+(10-S.packs)*6e5;
+let NT_FULL=null;
+function ntTick(){
+ const f=ntFullAt();
+ if(f){NT_FULL=f;return}
+ if(NT_FULL&&!S.pend.length){
+  const k='pantheon.nfull',last=+(localStorage.getItem(k)||0);NT_FULL=null;
+  if(last<Date.now()-9e5&&NT.pk&&NT.on){try{localStorage.setItem(k,String(Date.now()))}catch(e){}
+   if(document.hidden)ntShow('PANTHÉON · vos 10 packs sont prêts','Votre stock est plein : ouvrez-les pour ne pas perdre de packs.','packs');
+   else toast('Vos 10 packs sont prêts !')}
+ }
+}
+setInterval(()=>{try{ntTick()}catch(e){}},15000);
+/* annonces : une notification par nouvelle annonce publiée après l’activation */
+const ntNewsT=()=>NEWS&&NEWS.t&&NEWS.t.toMillis?NEWS.t.toMillis():+(NEWS&&NEWS.t)||0;
+function ntSeenNews(){const t=ntNewsT();if(t)try{localStorage.setItem('pantheon.nnews',String(t))}catch(e){}}
+function ntNews(){
+ const t=ntNewsT();if(!t||!NEWS||!NEWS.m)return;
+ const k='pantheon.nnews',last=+(localStorage.getItem(k)||0);
+ if(!last){ntSeenNews();return}
+ if(t<=last)return;ntSeenNews();
+ if(NT.on&&NT.an&&document.hidden)ntShow('PANTHÉON · annonce',String(NEWS.m).slice(0,180),'news');
+}
+function ntBlock(){
+ const p=ntPerm(),st=!ntSup()?'Votre navigateur ne gère pas les notifications. Sur iPhone : installez PANTHÉON sur l’écran d’accueil (Partager → « Sur l’écran d’accueil »), puis ouvrez-le depuis l’icône.'
+  :p=='denied'?'Notifications bloquées : autorisez-les pour ce site dans les réglages du navigateur.'
+  :NT.on&&p=='granted'?'Activées sur cet appareil. Elles arrivent quand PANTHÉON est ouvert ou en arrière-plan.':'Recevez une alerte quand vos 10 packs sont pleins et à chaque annonce.';
+ const on=NT.on&&p=='granted';
+ return`<h3>Notifications</h3><p class="mu">${st}</p>${ntSup()&&p!='denied'?(on?`<div class="chs"><button class="ch${NT.pk?' on':''}" data-a="ntopt" data-k="pk" aria-pressed="${!!NT.pk}">10 packs pleins</button><button class="ch${NT.an?' on':''}" data-a="ntopt" data-k="an" aria-pressed="${!!NT.an}">Annonces</button></div><div class="bt" style="justify-content:flex-start"><button data-a="nttest">Envoyer une notification d’essai</button><button data-a="ntoff">Désactiver</button></div>`:`<div class="bt" style="justify-content:flex-start"><button class="pri" data-a="nton">Activer les notifications</button></div>`):''}`;
+}
+
+/* ---------- notices des œuvres (Wikipédia, vérifiées, jamais inventées) ---------- */
+const NTC_K='pantheon.notices';let NTC={};try{NTC=JSON.parse(localStorage.getItem(NTC_K)||'{}')||{}}catch(e){NTC={}}
+const NTC_RUN={};
+/* notices déjà vérifiées pour les cartes d’origine (cartes/notices.json, préparé chaque semaine) */
+let NTP=null,NTPL=0;
+function ntpLoad(){
+ if(NTPL)return;if(typeof fetch!='function'||!/^https?:$/.test(location.protocol)){NTPL=2;return}NTPL=1;
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+ fetch('cartes/notices.json',{signal:c.signal}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.notices)NTP=j.notices}).catch(()=>{}).finally(()=>{clearTimeout(t);NTPL=2;if(M!=null&&document.querySelector('.mi .nt24.ld'))render()});
+}
+setTimeout(ntpLoad,4000);
+const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const ntcKey=a=>slug(a.n)+'|'+(a.k=='w'&&A[a.a]?slug(A[a.a].n):'p');
+function ntcPut(k,v){NTC[k]=v;const ks=Object.keys(NTC);if(ks.length>700)ks.sort((x,y)=>(NTC[x].z||0)-(NTC[y].z||0)).slice(0,ks.length-600).forEach(x=>delete NTC[x]);try{localStorage.setItem(NTC_K,JSON.stringify(NTC))}catch(e){}}
+const WORDS_W=/tableau|peinture|œuvre|toile|huile|oeuvre|fresque|triptyque|diptyque|retable|portrait|aquarelle|gouache|panneau|tempera|pastel|painting|canvas|artwork|altarpiece|panel|fresco|watercolou?r/;
+const WORDS_P=/peintre|artiste|graveur|dessinateur|illustrat|painter|artist|printmaker/;
+const NTSTOP=/^(de|du|da|di|des|del|della|van|von|der|den|le|la|les|the|el|y|et|and|maitre|master|school|ecole|workshop|atelier|after|apres|attributed|attribue|circle|cercle|follower|suiveur|unknown|anonyme|inconnu|style|manner|manière)$/;
+const ntcTok=n=>nrm(n).replace(/\(.*?\)/g,' ').split(/[^a-z0-9œ]+/).filter(w=>w.length>=4&&!NTSTOP.test(w));
+function ntcSur(n){const t=ntcTok(n);return t.length?t[t.length-1]:''}
+/* vérifie que l’article parle bien de cette œuvre (nom du peintre + vocabulaire de la peinture) ou de ce peintre */
+function ntcOk(a,pg,trust){
+ if(!pg||pg.missing||!pg.extract||(pg.pageprops&&'disambiguation' in pg.pageprops))return false;
+ if(trust)return true;/* article relié à l’œuvre par Wikidata */
+ const tx=nrm((pg.description||'')+' '+pg.extract),tk=ntcTok(a.k=='w'?A[a.a]&&A[a.a].n:a.n);
+ return tk.some(t=>tx.includes(t))&&(a.k=='w'?WORDS_W:WORDS_P).test(tx);
+}
+function ntcCut(t){
+ t=String(t||'').replace(/\s+/g,' ').replace(/\s*\([^()]*\)\s*/g,m=>m.length>60?' ':m).trim();
+ const ss=t.match(/[^.!?…]+[.!?…]+(\s|$)/g)||[t];let o='';
+ for(const s of ss){if(o&&(o+s).length>440)break;o+=s;if(o.length>260)break}
+ o=o.trim();if(o.length>480)o=o.slice(0,470).replace(/\s+\S*$/,'')+'…';return o;
+}
+async function ntcJ(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+const WPQ=(l,extra)=>`https://${l}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=extracts|description|pageprops&exintro=1&explaintext=1&exsentences=4&exlimit=10&ppprop=disambiguation&${extra}`;
+async function ntcTitles(a,l,T,trust){
+ if(!T.length)return null;
+ const j=await ntcJ(WPQ(l,'titles='+encodeURIComponent(T.join('|'))));
+ const P=(j.query&&j.query.pages)||[],N={};(j.query&&j.query.normalized||[]).concat(j.query&&j.query.redirects||[]).forEach(r=>N[r.from]=r.to);
+ for(const t of T){let k=t;for(let n=0;n<3&&N[k];n++)k=N[k];const pg=P.find(p=>p.title==k);if(ntcOk(a,pg,trust))return{l,t:pg.title,x:pg.extract}}
+ return null;
+}
+async function ntcSearch(a,l){
+ const s=a.k=='w'?`intitle:"${a.n.replace(/"/g,'')}" ${ntcTok(A[a.a]&&A[a.a].n).join(' ')}`:`"${a.n.replace(/"/g,'')}" ${l=='fr'?'peintre':'painter'}`;
+ const j=await ntcJ(WPQ(l,'generator=search&gsrlimit=4&gsrsearch='+encodeURIComponent(s)));
+ const P=((j.query&&j.query.pages)||[]).sort((x,y)=>(x.index||0)-(y.index||0));
+ for(const pg of P)if(ntcOk(a,pg)&&(a.k!='w'||nrm(pg.title).includes(nrm(a.n).slice(0,Math.min(12,a.n.length)))))return{l,t:pg.title,x:pg.extract};
+ return null;
+}
+async function ntcFind(a){
+ const w=a.k=='w',ar=w?A[a.a]:a,qid=a.m&&/^wikidata:Q\d+$/.test(a.m)?a.m.slice(9):'';
+ if(qid){/* œuvre identifiée sur Wikidata : article lié, sans recherche */
+  const j=await ntcJ(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=sitelinks&sitefilter=frwiki|enwiki&ids=${qid}`);
+  const sl=(j.entities&&j.entities[qid]&&j.entities[qid].sitelinks)||{};
+  for(const l of['fr','en'])if(sl[l+'wiki']){const r=await ntcTitles(a,l,[sl[l+'wiki'].title],true);if(r)return r}
+  return null;
+ }
+ const n=a.n.replace(/’/g,"'"),s=ar?ntcSur(ar.n):'',sn=ar?ar.n:'';
+ const T=w?[n,`${n} (${sn})`,`${n} (${s.charAt(0).toUpperCase()+s.slice(1)})`,`${n} (tableau)`]:[n,`${n} (peintre)`];
+ return await ntcTitles(a,'fr',[...new Set(T)])||await ntcSearch(a,'fr')||(a.x?await ntcTitles(a,'en',[n]).catch(()=>null)||await ntcSearch(a,'en'):null);
+}
+function ntcLoad(a){
+ const k=ntcKey(a);if(NTC_RUN[k])return;NTC_RUN[k]=1;
+ ntcFind(a).then(r=>{ntcPut(k,r?{l:r.l,t:r.t,x:ntcCut(r.x),z:Date.now()}:{n:1,z:Date.now()})},()=>{/* réseau indisponible : on réessaiera plus tard */NTC_RUN[k]=0;NTC_RUN[k+'e']=1})
+  .finally(()=>{delete NTC_RUN[k];const e=document.querySelector(`[data-nt="${CSS.escape(k)}"]`);if(e)e.outerHTML=ntcHTML(a)});
+}
+function ntcHTML(a){
+ const k=ntcKey(a);if(NTPL<2){ntpLoad();if(NTPL<2)return`<div class="nt24 ld" data-nt="${esc(k)}"><p class="mu">Recherche d’une notice…</p></div>`}
+ const p=NTP&&NTP[k],v=p?{l:p[0],t:p[1],x:p[2]}:NTC[k],fresh=v&&(v.x||Date.now()-v.z<12096e5);
+ if(!fresh&&typeof fetch=='function'&&/^https?:$/.test(location.protocol)){if(!NTC_RUN[k+'e'])ntcLoad(a);
+  return`<div class="nt24 ld" data-nt="${esc(k)}"><p class="mu">${NTC_RUN[k+'e']?'Notice indisponible hors connexion.':'Recherche d’une notice…'}</p></div>`}
+ if(!v||!v.x)return`<div class="nt24" data-nt="${esc(k)}"><p class="mu">Pas encore de notice vérifiée pour ${a.k=='w'?'cette œuvre':'ce peintre'}.</p></div>`;
+ const url=`https://${v.l}.wikipedia.org/wiki/${encodeURIComponent(v.t.replace(/ /g,'_'))}`;
+ return`<div class="nt24" data-nt="${esc(k)}"${v.l!='fr'?' lang="en"':''}><p>${esc(v.x)}</p><small class="mu">D’après l’article Wikipédia${v.l!='fr'?' en anglais':''} <a href="${url}" target="_blank" rel="noopener">« ${esc(v.t)} »</a> · texte sous licence CC BY-SA</small></div>`;
+}
+const nt24=a=>`<h4>${a.k=='w'?'Notice':'Biographie'}</h4>${ntcHTML(a)}`;
+
+/* ---------- actions ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a=='fav'){e.stopPropagation();e.preventDefault();favToggle(b.dataset.i)}
+ else if(a=='plct'){e.stopPropagation();if(PLV){PLV.ct=b.dataset.k;PLV.cn=60;render()}}
+ else if(a=='plmore'){e.stopPropagation();if(PLV){PLV.cn=(PLV.cn||60)+120;render()}}
+ else if(a=='nton'){e.stopPropagation();ntEnable()}
+ else if(a=='ntoff'){e.stopPropagation();NT.on=0;ntSave();render();toast('Notifications désactivées')}
+ else if(a=='ntopt'){e.stopPropagation();const k=b.dataset.k;NT[k]=NT[k]?0:1;ntSave();render()}
+ else if(a=='nttest'){e.stopPropagation();ntShow('PANTHÉON','Les notifications fonctionnent sur cet appareil.','test').then(ok=>{if(!ok)toast('Notification impossible : vérifiez les autorisations.')})}
+},true);
 
 c23Boot();
 </script>

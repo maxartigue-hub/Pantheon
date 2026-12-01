@@ -1,0 +1,44 @@
+# PANTHÉON — notices des œuvres (début des articles Wikipédia vérifiés), préparées une fois pour tous les visiteurs.
+# Chaque mardi, ou à la demande. Les œuvres non couvertes sont cherchées par le jeu lui-même, à l’ouverture de leur fiche.
+name: Notices des œuvres PANTHÉON
+
+on:
+  schedule:
+    - cron: '23 4 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notices
+  cancel-in-progress: false
+
+jobs:
+  notices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Pilote de Chrome
+        run: mkdir -p /tmp/pp && cd /tmp/pp && npm init -y > /dev/null && npm install --no-audit --no-fund puppeteer-core@22.15.0
+
+      - name: Recherche des notices
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: node pantheon-catalogue/cartes-notices.mjs --root . --minutes 50 --echantillon 300 --modules /tmp/pp
+
+      - name: Publication sur le site
+        run: |
+          git config user.name "pantheon-notices"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add cartes/notices.json cartes/notices-rapport.json
+          git commit -q -m "Notices des œuvres — $(date -u +'%Y-%m-%d')" || { echo "rien de nouveau"; exit 0; }
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          node -e "const r=require('./cartes/notices-rapport.json');console.log('### Notices des œuvres\n- œuvres d’origine : '+r.origine.trouvees+'/'+r.origine.testees+'\n- œuvres ajoutées (échantillon) : '+r.ajoutees_echantillon.trouvees+'/'+r.ajoutees_echantillon.testees+'\n- reliées à Wikidata : '+r.reliees_wikidata.trouvees+'/'+r.reliees_wikidata.testees+'\n- erreurs réseau : '+r.erreurs)" >> "$GITHUB_STEP_SUMMARY"
