@@ -6262,7 +6262,7 @@ window.addEventListener('click',e=>{
 let SFXW=0;document.addEventListener('pointerup',()=>{if(SFXW)return;setTimeout(()=>{try{if(typeof AU2!='undefined'&&AU2.ctx&&!SFXW){SFXW=1;[60,64,67,72,74,76,79,84].forEach(m=>ksBuf(m,.997,.55))}}catch(e){}},400)},true);
 
 /* ===== v27 — quiz quotidien : un courant artistique par jour (cycle d’une semaine), 10 questions de plus en plus dures,
-   40 secondes par question ; 1 pack du courant par bonne réponse, pack Légendaire garanti du courant pour un sans-faute. =====
+   40 secondes pour les 10 questions (le chrono s’arrête pendant la correction de chaque réponse) ; 1 pack du courant par bonne réponse, pack Légendaire garanti du courant pour un sans-faute. =====
    Questions 1, 2, 4 et 7 : banque rédigée et vérifiée (faits établis). Questions 3, 5, 6, 8, 9 et 10 : tirées chaque jour des
    données des cartes (œuvres, peintres, dates), donc toujours différentes ; la 10ᵉ porte sur une date très pointue. */
 
@@ -6457,7 +6457,7 @@ expressionnisme:{
 
 /* ---------- génération du jour ---------- */
 const QZL=['Très facile','Facile','Abordable','Moyen','Moyen +','Difficile','Très difficile','Expert','Érudit','Quasi impossible'];
-const QZT=40;/* secondes par question */
+const QZT=40;/* secondes pour tout le quiz (10 questions) */
 function qRng(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const qPick=(r,l)=>l[Math.floor(r()*l.length)];
 function qShuf(r,l){l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
@@ -6540,17 +6540,28 @@ function qzBuild(day,th){
 const qzDay=()=>dKey(Date.now());
 const qzTodo=()=>!(S.qz&&S.qz.d===qzDay()&&S.qz.done);
 let QZF=null,QZI=0;
+/* chrono unique de 40 s : Z.used = temps déjà consommé, Z.st = début de la question en cours (null pendant la correction) */
+const qzLeft=Z=>QZT*1000-(Z.used||0)-(Z.st?Date.now()-Z.st:0);
 function qzStart(){
  const d=qzDay(),th=thToday();if(S.qz&&S.qz.d===d)return;
- S.qz={d,th,qs:qzBuild(d,th),i:0,ok:0,a:[],st:Date.now(),done:false};commit();qzLoop();
+ S.qz={d,th,qs:qzBuild(d,th),i:0,ok:0,a:[],st:Date.now(),used:0,done:false};commit();qzLoop();
 }
 function qzAnswer(k){
- const Z=S.qz;if(!Z||Z.done||QZF||Z.d!==qzDay())return;
- const q=Z.qs[Z.i],late=Date.now()-Z.st>QZT*1000+600,good=!late&&k===q.c;
- Z.a.push(late?-1:k);if(good)Z.ok++;QZF={k,c:q.c,good,late};
+ const Z=S.qz;if(!Z||Z.done||QZF||Z.d!==qzDay()||!Z.st)return;
+ if(qzLeft(Z)<=-250){qzTimeout();return}
+ const q=Z.qs[Z.i],good=k===q.c;
+ Z.used=Math.min(QZT*1000,(Z.used||0)+(Date.now()-Z.st));Z.st=null;
+ Z.a.push(k);if(good)Z.ok++;QZF={k,c:q.c,good,i:Z.i};Z.i++;
  vib(good?[12,30,12]:[40]);try{good?sfxCard&&sfxCard(.6):0}catch(e){}
  save();render();
- setTimeout(()=>{QZF=null;Z.i++;if(Z.i>=Z.qs.length)qzEnd();else{Z.st=Date.now();save()}render()},late?1500:1100);
+ setTimeout(()=>{QZF=null;if(Z.i>=Z.qs.length)qzEnd();else{Z.st=Date.now();save()}render()},650);
+}
+/* temps écoulé : les questions restantes sont comptées fausses, le quiz se termine */
+function qzTimeout(){
+ const Z=S.qz;if(!Z||Z.done)return;
+ Z.used=QZT*1000;Z.st=null;QZF=null;
+ while(Z.a.length<Z.qs.length)Z.a.push(-1);Z.i=Z.qs.length;
+ vib([40,60,40]);toast('Temps écoulé !');qzEnd();render();
 }
 function qzEnd(){
  const Z=S.qz;if(!Z||Z.done)return;Z.done=true;
@@ -6561,21 +6572,23 @@ function qzEnd(){
  cnt('qz');commit();
  if(Z.ok>=10){vib([30,60,30,60,120]);toast('Sans-faute ! Pack '+THM[Z.th].n+' Légendaire garanti')}
 }
-/* minuteur : une question non répondue dans les 40 s est comptée fausse (même si le jeu était fermé) */
 function qzLoop(){
  clearInterval(QZI);QZI=setInterval(()=>{
-  const Z=S.qz;if(!Z||Z.done||Z.d!==qzDay()){clearInterval(QZI);return}
-  if(QZF)return;
-  const left=QZT*1000-(Date.now()-Z.st);
-  if(left<=0){qzAnswer(-1);return}
+  const Z=S.qz;if(!Z||Z.done){clearInterval(QZI);QZI=0;return}
+  if(QZF||!Z.st)return;
+  const left=qzLeft(Z);
+  if(left<=0){qzTimeout();return}
   const b=document.getElementById('qzt');if(b){b.style.width=Math.max(0,left/(QZT*10))+'%';const n=document.getElementById('qzs');if(n)n.textContent=Math.ceil(left/1000)+' s';b.classList.toggle('lo',left<10000)}
- },200);
+ },100);
 }
-/* reprise après fermeture : les questions dont le temps est écoulé sont comptées fausses */
+/* reprise après fermeture : le chrono a continué de tourner (sauf si le jeu a été fermé pendant une correction) ;
+   un quiz d’un jour précédent resté inachevé est clos avec les bonnes réponses déjà données */
 function qzResume(){
- const Z=S.qz;if(!Z||Z.done||Z.d!==qzDay())return;
- while(!Z.done&&Date.now()-Z.st>QZT*1000+600){Z.a.push(-1);Z.i++;Z.st+=QZT*1000+1100;if(Z.i>=Z.qs.length){qzEnd();break}}
- if(!Z.done)qzLoop();
+ const Z=S.qz;if(!Z||Z.done)return;
+ if(Z.d!==qzDay()){while(Z.a.length<Z.qs.length)Z.a.push(-1);Z.i=Z.qs.length;Z.st=null;qzEnd();return}
+ if(!Z.st&&!QZF){Z.st=Date.now();save()}
+ if(qzLeft(Z)<=0){qzTimeout();return}
+ qzLoop();
 }
 setTimeout(()=>{try{qzResume()}catch(e){}},2500);
 
@@ -6587,18 +6600,18 @@ function qzWeek(){
 function vQuiz(){
  const d=qzDay(),Z=S.qz&&S.qz.d===d?S.qz:null,th=Z?Z.th:thToday(),T=THM[th];
  if(!Z)return`<div class="qzh"><span class="kick">Quiz du jour · ${T.jr}</span><h2>${T.n}</h2><p class="mu">${T.txt}</p></div>
-<ul class="qzr"><li><b>10 questions</b>, de plus en plus difficiles : la dernière est presque impossible.</li><li><b>${QZT} secondes</b> par question ; une seule tentative par jour.</li><li><b>1 pack ${T.n}</b> par bonne réponse (cartes de ce courant).</li><li><b>Sans-faute</b> : un 11ᵉ pack, avec une carte Légendaire garantie.</li></ul>
+<ul class="qzr"><li><b>10 questions</b>, de plus en plus difficiles : la dernière est presque impossible.</li><li><b>${QZT} secondes</b> pour les 10 questions : le chrono ne tourne que pendant les questions ; une seule tentative par jour.</li><li><b>1 pack ${T.n}</b> par bonne réponse (cartes de ce courant).</li><li><b>Sans-faute</b> : un 11ᵉ pack, avec une carte Légendaire garantie.</li></ul>
 <div class="bt" style="justify-content:flex-start"><button class="pri" data-a="qzgo">Commencer le quiz</button></div><h3>Cette semaine</h3>${qzWeek()}`;
  if(Z.done){const n=Z.ok,tm=THM[THO[(THO.indexOf(Z.th)+1)%7]];
   return`<div class="qzh"><span class="kick">Quiz du jour · ${T.n}</span><h2>${n}/10</h2><p class="mu">${n==10?'Sans-faute ! Bravo, érudit.':n>=7?'Superbe résultat.':n>=4?'Belle partie.':'Le prochain sera le bon.'}</p></div>
 <div class="of"><div><b>${n} pack${n>1?'s':''} ${T.n}</b>${n>=10?'<small>+ 1 pack avec une Légendaire garantie</small>':''}</div>${n?`<button class="pri" data-a="tab" data-v="packs">Ouvrir mes packs</button>`:''}</div>
 <h3>Correction</h3><ol class="qzc">${Z.qs.map((q,k)=>{const a=Z.a[k];return`<li class="${a===q.c?'ok':'ko'}"><small>${QZL[k]}</small><span>${esc(q.t)}</span><b>${esc(q.o[q.c])}</b>${a!==q.c?`<em>${a==-1?'temps écoulé':'votre réponse : '+esc(q.o[a])}</em>`:''}</li>`}).join('')}</ol>
 <p class="mu">Demain : <b>${tm.n}</b>.</p><h3>Cette semaine</h3>${qzWeek()}`}
- const q=Z.qs[Z.i],left=Math.max(0,QZT*1000-(Date.now()-Z.st)),F=QZF;
+ const F=QZF,qi=F?F.i:Math.min(Z.i,Z.qs.length-1),q=Z.qs[qi],left=Math.max(0,qzLeft(Z));
  if(!QZI)qzLoop();
- return`<div class="qzq"><div class="qzp"><span>${T.n} · question ${Z.i+1}/10</span><em class="qzl l${q.l}">${QZL[q.l]}</em><span id="qzs">${Math.ceil(left/1000)} s</span></div><div class="qzb"><i id="qzt" style="width:${left/(QZT*10)}%"></i></div>
+ return`<div class="qzq"><div class="qzp"><span>${T.n} · question ${qi+1}/10</span><em class="qzl l${q.l}">${QZL[q.l]}</em><span id="qzs">${Math.ceil(left/1000)} s</span></div><div class="qzb"><i id="qzt" style="width:${left/(QZT*10)}%"></i></div>
 <h2 class="qzt">${esc(q.t)}</h2><div class="qzo">${q.o.map((o,k)=>{const c=`qza${F?(k==F.c?' good':k==F.k?' bad':' dim'):''}`;return HAP.ios&&hapOn()?`<label class="${c}" data-a="qza" data-i="${k}" role="button" tabindex="0"><input type="checkbox" switch tabindex="-1" aria-hidden="true"><span>${'ABCD'[k]}</span>${esc(o)}</label>`:`<button class="${c}" data-a="qza" data-i="${k}"${F?' disabled':''}><span>${'ABCD'[k]}</span>${esc(o)}</button>`}).join('')}</div>
-${F&&F.late?'<p class="mu qzm">Temps écoulé</p>':''}<p class="mu qzm">Bonnes réponses : ${Z.ok}/${Z.i+(F?1:0)}</p></div>`;
+<p class="mu qzm">Bonnes réponses : ${Z.ok}/${Z.i}</p></div>`;
 }
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('label.qza');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();qzAnswer(+b.dataset.i)}});
 document.addEventListener('click',e=>{
