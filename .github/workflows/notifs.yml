@@ -1,0 +1,46 @@
+# PANTHÉON — notifications envoyées appli fermée (10 packs pleins, annonces), toutes les 10 minutes.
+# Nécessite le secret FIREBASE_SA (clé de compte de service Firebase) ; sans lui, le passage ne fait rien.
+name: Notifications PANTHÉON
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notifs
+  cancel-in-progress: false
+
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pantheon-catalogue/notifs.mjs
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Modules (mis en cache)
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/nm/node_modules
+          key: notifs-firebase-admin-12-web-push-3
+
+      - name: Installation des modules
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: mkdir -p /tmp/nm && cd /tmp/nm && npm init -y > /dev/null && npm install --no-audit --no-fund firebase-admin@12 web-push@3
+
+      - name: Envoi
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        run: node pantheon-catalogue/notifs.mjs --modules /tmp/nm

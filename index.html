@@ -5590,7 +5590,7 @@ async function ntEnable(){
  let p=Notification.permission;
  if(p=='default'){try{p=await Notification.requestPermission()}catch(e){p='denied'}}
  if(p!='granted'){NT.on=0;ntSave();render();toast(p=='denied'?'Notifications refusées : autorisez-les dans les réglages du navigateur.':'Notifications non activées.');return}
- NT.on=1;ntSave();ntSeenNews();render();toast('Notifications activées');
+ NT.on=1;ntSave();ntSeenNews();render();toast('Notifications activées');pushSync(true).then(ok=>{if(ok)render()});
 }
 /* 10 packs pleins : un pack toutes les 10 minutes, stock de 10 */
 const ntFullAt=()=>S.packs>=10?0:S.t+(10-S.packs)*6e5;
@@ -5616,10 +5616,44 @@ function ntNews(){
  if(t<=last)return;ntSeenNews();
  if(NT.on&&NT.an&&document.hidden)ntShow('PANTHÉON · annonce',String(NEWS.m).slice(0,180),'news');
 }
+/* appli fermée : abonnement Web Push enregistré dans Firestore (push/{uid}) ; l’envoi est fait toutes les 10 minutes par GitHub
+   (clé publique d’envoi lue dans config/push, publiée par cet envoi automatique une fois configuré) */
+const PUSH={v:null,ok:false,last:'',err:''};
+const u8k=b=>{const p='='.repeat((4-b.length%4)%4),s=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+const pushCan=()=>NT.on&&ntPerm()=='granted'&&typeof FBON!='undefined'&&FBON&&typeof FBU!='undefined'&&!!FBU&&'PushManager' in window&&'serviceWorker' in navigator;
+async function pushKey(){
+ if(PUSH.v!==null)return PUSH.v;
+ try{const d=await FS.collection('config').doc('push').get();PUSH.v=d.exists&&typeof d.data().vapid=='string'?d.data().vapid:''}catch(e){PUSH.v=null;return''}
+ return PUSH.v;
+}
+const pushPf=()=>NT.pk?ntFullAt():0;
+async function pushSync(force){
+ if(!pushCan())return false;
+ const v=await pushKey();if(!v)return false;
+ try{
+  const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();
+  if(s&&s.options&&s.options.applicationServerKey){const a=new Uint8Array(s.options.applicationServerKey),b=u8k(v);if(a.length!=b.length||a.some((x,k)=>x!=b[k])){try{await s.unsubscribe()}catch(e){}s=null}}
+  if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8k(v)});
+  const doc={s:JSON.stringify(s),pf:pushPf(),pk:!!NT.pk,an:!!NT.an},key=FBU.uid+'|'+doc.s+'|'+doc.pf+'|'+doc.pk+'|'+doc.an;
+  if(!force&&key===PUSH.last)return true;
+  doc.t=ts();await FS.collection('push').doc(FBU.uid).set(doc);PUSH.last=key;PUSH.ok=true;PUSH.err='';
+  return true;
+ }catch(e){PUSH.ok=false;PUSH.err=String(e&&(e.code||e.message)||e);return false}
+}
+async function pushOff(){
+ PUSH.last='';PUSH.ok=false;
+ try{if(typeof FBU!='undefined'&&FBU)await FS.collection('push').doc(FBU.uid).delete()}catch(e){}
+ try{const r=await navigator.serviceWorker.getRegistration();const s=r&&await r.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}
+}
+/* mise à jour de l’heure « packs pleins » quand elle change, au retour au premier plan et en quittant l’appli */
+let PUSH_PF=-1;
+setInterval(()=>{try{const f=pushPf();if(f!==PUSH_PF&&pushCan()){PUSH_PF=f;pushSync()}}catch(e){}},15000);
+document.addEventListener('visibilitychange',()=>{try{if(pushCan())pushSync()}catch(e){}});
+setTimeout(()=>{try{if(pushCan())pushSync().then(ok=>{if(ok&&S.tab=='prof')render()})}catch(e){}},5000);
 function ntBlock(){
  const p=ntPerm(),st=!ntSup()?'Votre navigateur ne gère pas les notifications. Sur iPhone : installez PANTHÉON sur l’écran d’accueil (Partager → « Sur l’écran d’accueil »), puis ouvrez-le depuis l’icône.'
   :p=='denied'?'Notifications bloquées : autorisez-les pour ce site dans les réglages du navigateur.'
-  :NT.on&&p=='granted'?'Activées sur cet appareil. Elles arrivent quand PANTHÉON est ouvert ou en arrière-plan.':'Recevez une alerte quand vos 10 packs sont pleins et à chaque annonce.';
+  :NT.on&&p=='granted'?(PUSH.ok?'Activées sur cet appareil, même quand PANTHÉON est fermé (à quelques minutes près).':'Activées sur cet appareil. Elles arrivent quand PANTHÉON est ouvert ou en arrière-plan.'):'Recevez une alerte quand vos 10 packs sont pleins et à chaque annonce.';
  const on=NT.on&&p=='granted';
  return`<h3>Notifications</h3><p class="mu">${st}</p>${ntSup()&&p!='denied'?(on?`<div class="chs"><button class="ch${NT.pk?' on':''}" data-a="ntopt" data-k="pk" aria-pressed="${!!NT.pk}">10 packs pleins</button><button class="ch${NT.an?' on':''}" data-a="ntopt" data-k="an" aria-pressed="${!!NT.an}">Annonces</button></div><div class="bt" style="justify-content:flex-start"><button data-a="nttest">Envoyer une notification d’essai</button><button data-a="ntoff">Désactiver</button></div>`:`<div class="bt" style="justify-content:flex-start"><button class="pri" data-a="nton">Activer les notifications</button></div>`):''}`;
 }
@@ -5719,8 +5753,8 @@ document.addEventListener('click',e=>{
  else if(a=='plct'){e.stopPropagation();if(PLV){PLV.ct=b.dataset.k;PLV.cn=60;render()}}
  else if(a=='plmore'){e.stopPropagation();if(PLV){PLV.cn=(PLV.cn||60)+120;render()}}
  else if(a=='nton'){e.stopPropagation();ntEnable()}
- else if(a=='ntoff'){e.stopPropagation();NT.on=0;ntSave();render();toast('Notifications désactivées')}
- else if(a=='ntopt'){e.stopPropagation();const k=b.dataset.k;NT[k]=NT[k]?0:1;ntSave();render()}
+ else if(a=='ntoff'){e.stopPropagation();NT.on=0;ntSave();pushOff();render();toast('Notifications désactivées')}
+ else if(a=='ntopt'){e.stopPropagation();const k=b.dataset.k;NT[k]=NT[k]?0:1;ntSave();render();pushSync()}
  else if(a=='nttest'){e.stopPropagation();ntShow('PANTHÉON','Les notifications fonctionnent sur cet appareil.','test').then(ok=>{if(!ok)toast('Notification impossible : vérifiez les autorisations.')})}
 },true);
 

@@ -1,7 +1,7 @@
 /* PANTHÉON — service worker : le jeu s’ouvre comme une application et reste utilisable avec une connexion faible.
    Page : réseau d’abord (mises à jour immédiates), copie de secours sinon. Cartes : dernière version, copie locale si hors ligne ; icônes : copie locale.
    Les images des œuvres (autres sites) ne sont pas stockées ici : le navigateur s’en charge. */
-const V = 'pantheon-v24-1', SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const V = 'pantheon-v24-2', SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -31,10 +31,10 @@ self.addEventListener('notificationclick', e => {
     return self.clients.openWindow(url);
   }));
 });
-// messages envoyés par un serveur (Firebase Cloud Messaging), si l’envoi est configuré un jour
+// notifications envoyées appli fermée (Web Push, par l’envoi automatique toutes les 10 minutes)
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { notification: { body: e.data && e.data.text() } }; }
   const n = d.notification || d;
-  e.waitUntil(self.registration.showNotification(n.title || 'PANTHÉON', { body: n.body || '', icon: 'icons/icon-192.png', badge: 'icons/favicon-48.png', tag: n.tag || 'pantheon', data: { url: (d.fcmOptions && d.fcmOptions.link) || './' } }));
+  e.waitUntil(self.registration.showNotification(n.title || 'PANTHÉON', { body: n.body || '', icon: 'icons/icon-192.png', badge: 'icons/favicon-48.png', tag: n.tag || 'pantheon', renotify: true, data: { url: d.url || (d.fcmOptions && d.fcmOptions.link) || './' } }));
 });

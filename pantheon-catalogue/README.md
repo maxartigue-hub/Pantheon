@@ -61,6 +61,19 @@ node pantheon-catalogue/collect.mjs --out catalog --reset wikidata              
 node pantheon-catalogue/test/run.mjs && node pantheon-catalogue/test/iab.mjs && node pantheon-catalogue/test/more.mjs   # tests hors ligne
 ```
 
+## Notifications appli fermée (`notifs.mjs`, toutes les 10 minutes)
+
+Le jeu enregistre l’abonnement Web Push de chaque joueur qui active les notifications (`push/{uid}` : abonnement, heure où ses 10 packs seront pleins, options).
+Le passage `notifs.yml` envoie « 10 packs pleins » à l’échéance et chaque nouvelle annonce (`config/news`) une seule fois.
+
+Mise en route, une seule fois :
+1. Console Firebase → ⚙️ Paramètres du projet → Comptes de service → **Générer une nouvelle clé privée**.
+2. GitHub → Settings → Secrets and variables → Actions → **New repository secret** : nom `FIREBASE_SA`, valeur = tout le contenu du fichier `.json`.
+
+Au premier passage, le script publie la clé publique d’envoi (`config/push`, dérivée de la clé du compte de service : rien de secret n’est stocké)
+et ajoute aux règles Firestore publiées l’autorisation `match /push/{uid}` (le reste des règles est inchangé). S’il n’en a pas le droit,
+le résumé du passage donne le bloc à coller à la main dans Firestore → Règles.
+
 ## Fichiers publiés (`catalog/`)
 
 - `f/N.json.gz` : fiches complètes, 500 par lot, compressées ; `s/N.json.gz` : résumés pour la grille. Environ 240 octets par objet au total : 1 Go ≈ 4 millions d’objets.
