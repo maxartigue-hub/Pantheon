@@ -1,17 +1,17 @@
 {
- "genere": "2026-12-05T10:00:22.959Z",
+ "genere": "2026-12-05T14:15:25.132Z",
  "format": "gz",
- "total": 4041601,
+ "total": 4175229,
  "statuts": {
-  "importes": 4040658,
+  "importes": 4174286,
   "identifies": 943,
   "a_traiter_dans_le_catalogue": 0
  },
- "references_reperees_restant_a_traiter": 30412130,
+ "references_reperees_restant_a_traiter": 30400701,
  "images": {
-  "visibles": 1318200,
-  "protegees": 1149290,
-  "sans": 1574111
+  "visibles": 1318222,
+  "protegees": 1161463,
+  "sans": 1695544
  },
  "sources": {
   "pantheon": {
@@ -24,8 +24,8 @@
    "images": 24,
    "total": 972,
    "errors": 0,
-   "runs": 29,
-   "last": "2026-12-05T09:18:13.941Z",
+   "runs": 30,
+   "last": "2026-12-05T13:34:04.561Z",
    "note": null,
    "items": 972,
    "reseau": null
@@ -37,11 +37,11 @@
    "imported": 146252,
    "merged": 4,
    "seen": 146592,
-   "images": 63879,
+   "images": 63886,
    "total": 146592,
    "errors": 0,
-   "runs": 28,
-   "last": "2026-12-05T09:18:13.975Z",
+   "runs": 29,
+   "last": "2026-12-05T13:34:04.599Z",
    "note": "à jour (nouvelle lecture chaque semaine)",
    "sig": "82848709:13918660b294",
    "mode": null,
@@ -60,8 +60,8 @@
    "images": 20940,
    "total": 22193,
    "errors": 0,
-   "runs": 28,
-   "last": "2026-12-05T09:18:14.052Z",
+   "runs": 29,
+   "last": "2026-12-05T13:34:04.678Z",
    "note": "à jour (nouvelle lecture chaque semaine)",
    "sig": "28745960:ab2a00878657",
    "mode": null,
@@ -80,8 +80,8 @@
    "images": 185943,
    "total": 190494,
    "errors": 0,
-   "runs": 28,
-   "last": "2026-12-05T09:18:14.053Z",
+   "runs": 29,
+   "last": "2026-12-05T13:34:04.679Z",
    "note": "à jour (jeu de données lu lors d’un passage précédent ; nouvelle lecture chaque semaine)",
    "sig": "85603357:422f9d5aace2|99452313:fb707d95adcd|103692335:8d6a578b097a|81858581:3b9fd8ffe436",
    "mode": null,
@@ -100,8 +100,8 @@
    "images": 0,
    "total": 139752,
    "errors": 0,
-   "runs": 28,
-   "last": "2026-12-05T09:18:14.053Z",
+   "runs": 29,
+   "last": "2026-12-05T13:34:04.680Z",
    "note": "à jour (jeu de données lu lors d’un passage précédent ; nouvelle lecture chaque semaine)",
    "sig": "23240552:3bb7205a7a4e",
    "mode": null,
@@ -121,8 +121,8 @@
    "images": 0,
    "total": 69201,
    "errors": 0,
-   "runs": 28,
-   "last": "2026-12-05T09:18:14.054Z",
+   "runs": 29,
+   "last": "2026-12-05T13:34:04.680Z",
    "note": "à jour (jeu de données lu lors d’un passage précédent ; nouvelle lecture chaque semaine)",
    "sig": "24353266:a121c8a88b71",
    "mode": null,
@@ -141,16 +141,16 @@
    "images": 304541,
    "total": 24082,
    "errors": 0,
-   "runs": 27,
-   "last": "2026-12-05T09:30:50.648Z",
+   "runs": 28,
+   "last": "2026-12-05T13:46:30.497Z",
    "note": null,
    "phase": "docs",
    "docs": 7186,
    "docCursor": null,
    "colsTotal": 683,
    "colCursor": null,
-   "enrich": 32261,
-   "lastSeconds": 757,
+   "enrich": 33703,
+   "lastSeconds": 746,
    "docShard": 7,
    "docsTotal": 186,
    "docsDone": true,
@@ -165,44 +165,44 @@
    "nom": "Wikidata",
    "cursor": null,
    "done": false,
-   "imported": 940349,
-   "merged": 134222,
-   "seen": 1937330,
-   "images": 55469,
+   "imported": 1073962,
+   "merged": 135825,
+   "seen": 2134715,
+   "images": 55474,
    "total": null,
    "errors": 308,
-   "runs": 27,
-   "last": "2026-12-05T09:43:04.358Z",
+   "runs": 28,
+   "last": "2026-12-05T13:58:57.520Z",
    "note": null,
    "planned": 740,
-   "bucketsDone": 896,
-   "lastSeconds": 1490,
-   "items": 1080788,
+   "bucketsDone": 1238,
+   "lastSeconds": 1493,
+   "items": 1216004,
    "reseau": {
-    "requests": 149,
-    "errors": 1,
-    "retries": 8
+    "requests": 342,
+    "errors": 0,
+    "retries": 0
    }
   },
   "met": {
    "nom": "Metropolitan Museum of Art",
-   "cursor": 324275,
+   "cursor": 335671,
    "done": false,
    "imported": 0,
    "merged": 0,
-   "seen": 324275,
+   "seen": 335671,
    "images": 1718,
    "total": 503480,
-   "errors": 321651,
-   "runs": 27,
-   "last": "2026-12-05T09:43:01.939Z",
+   "errors": 332967,
+   "runs": 28,
+   "last": "2026-12-05T13:58:52.596Z",
    "note": null,
    "ids": "meta/met-ids.json",
    "lastSeconds": 1488,
    "items": 503480,
    "reseau": {
-    "requests": 10725,
-    "errors": 10645,
+    "requests": 11396,
+    "errors": 11316,
     "retries": 0
    }
   },
@@ -215,9 +215,9 @@
    "seen": 0,
    "images": 0,
    "total": null,
-   "errors": 54,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.196Z",
+   "errors": 56,
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.945Z",
    "note": null,
    "page": 1,
    "lastSeconds": 0,
@@ -237,9 +237,9 @@
    "seen": 0,
    "images": 0,
    "total": null,
-   "errors": 54,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.320Z",
+   "errors": 56,
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.881Z",
    "note": null,
    "skip": 0,
    "lastSeconds": 0,
@@ -260,8 +260,8 @@
    "images": 0,
    "total": null,
    "errors": 0,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.050Z",
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.675Z",
    "note": "clé EUROPEANA_KEY manquante : source en attente",
    "lastSeconds": 0,
    "items": 0,
@@ -277,8 +277,8 @@
    "images": 0,
    "total": null,
    "errors": 0,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.050Z",
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.675Z",
    "note": "clé SI_KEY (api.data.gov) manquante : source en attente",
    "lastSeconds": 0,
    "items": 0,
@@ -293,9 +293,9 @@
    "seen": 0,
    "images": 0,
    "total": null,
-   "errors": 54,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.207Z",
+   "errors": 56,
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.909Z",
    "note": null,
    "page": 1,
    "lastSeconds": 0,
@@ -316,8 +316,8 @@
    "images": 700954,
    "total": 849238,
    "errors": 0,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.051Z",
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.676Z",
    "note": "moisson terminée (relancée dans 30 jours)",
    "token": null,
    "lastSeconds": 0,
@@ -334,8 +334,8 @@
    "images": 39538,
    "total": 205347,
    "errors": 0,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.051Z",
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.676Z",
    "note": null,
    "offset": 205347,
    "lastSeconds": 0,
@@ -352,8 +352,8 @@
    "images": 0,
    "total": 35893708,
    "errors": 2,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.051Z",
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.676Z",
    "note": null,
    "lastSeconds": 0,
    "items": 235749,
@@ -368,15 +368,15 @@
    "seen": 405,
    "images": 0,
    "total": 300455,
-   "errors": 317608,
-   "runs": 27,
-   "last": "2026-12-05T09:43:02.067Z",
+   "errors": 329462,
+   "runs": 28,
+   "last": "2026-12-05T13:58:52.660Z",
    "note": null,
    "lastSeconds": 1488,
    "items": 0,
    "reseau": {
-    "requests": 5948,
-    "errors": 5948,
+    "requests": 5927,
+    "errors": 5927,
     "retries": 0
    }
   },
@@ -390,8 +390,8 @@
    "images": 1718,
    "total": 503480,
    "errors": 0,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.053Z",
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.679Z",
    "note": "à jour (jeu de données lu lors d’un passage précédent ; nouvelle lecture chaque semaine)",
    "sig": "341146858:8d338e9d2dbf",
    "mode": null,
@@ -411,8 +411,8 @@
    "images": 0,
    "total": 161039,
    "errors": 0,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.053Z",
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.679Z",
    "note": "à jour (jeu de données lu lors d’un passage précédent ; nouvelle lecture chaque semaine)",
    "sig": "73485865:345d49a6b4b6",
    "mode": null,
@@ -431,8 +431,8 @@
    "images": 0,
    "total": 1,
    "errors": 0,
-   "runs": 27,
-   "last": "2026-12-05T09:18:14.054Z",
+   "runs": 28,
+   "last": "2026-12-05T13:34:04.680Z",
    "note": "à jour (jeu de données lu lors d’un passage précédent ; nouvelle lecture chaque semaine)",
    "sig": "561:286a3e9eb4b2",
    "mode": null,
@@ -445,34 +445,34 @@
    "nom": "Internet Archive — illustrations d’ouvrages",
    "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjE4ODBhc3NheW9mZmljZWluYXJpem9uYW1yIn1d",
    "done": false,
-   "imported": 506,
+   "imported": 521,
    "merged": 0,
-   "seen": 680,
-   "images": 507,
+   "seen": 713,
+   "images": 522,
    "total": 172504,
    "errors": 81,
-   "runs": 27,
-   "last": "2026-12-05T09:58:14.270Z",
+   "runs": 28,
+   "last": "2026-12-05T14:14:04.607Z",
    "note": null,
-   "pages": 21683,
-   "plates": 12618,
+   "pages": 22747,
+   "plates": 13337,
    "matched": 1,
-   "created": 506,
-   "nocap": 12017,
+   "created": 521,
+   "nocap": 12721,
    "skipped": 7,
    "booksTotal": 172504,
-   "booksDone": 680,
-   "lastSeconds": 900,
-   "items": 507,
+   "booksDone": 713,
+   "lastSeconds": 896,
+   "items": 522,
    "reseau": {
-    "requests": 580,
-    "errors": 36,
+    "requests": 1165,
+    "errors": 0,
     "retries": 0
    }
   },
   "imgfind": {
    "nom": "Recherche automatique d’images",
-   "cursor": 131599,
+   "cursor": 136686,
    "done": false,
    "imported": 0,
    "merged": 0,
@@ -480,22 +480,22 @@
    "images": 0,
    "total": null,
    "errors": 0,
-   "runs": 27,
-   "last": "2026-12-05T09:59:06.806Z",
+   "runs": 28,
+   "last": "2026-12-05T14:12:46.929Z",
    "note": null,
-   "found": 372,
-   "tried": 71700,
-   "lastSeconds": 893,
+   "found": 383,
+   "tried": 74700,
+   "lastSeconds": 756,
    "items": 0,
    "reseau": {
-    "requests": 408,
+    "requests": 1838,
     "errors": 0,
-    "retries": 7
+    "retries": 0
    }
   },
   "imgcheck": {
    "nom": "Vérification des images",
-   "cursor": 26619,
+   "cursor": 27419,
    "done": false,
    "imported": 0,
    "merged": 0,
@@ -503,16 +503,16 @@
    "images": 0,
    "total": null,
    "errors": 0,
-   "runs": 27,
-   "last": "2026-12-05T09:58:14.402Z",
+   "runs": 28,
+   "last": "2026-12-05T14:14:05.545Z",
    "note": null,
    "ok": 1,
    "broken": 0,
-   "checked": 21385,
-   "lastSeconds": 840,
+   "checked": 22170,
+   "lastSeconds": 835,
    "items": 0,
    "reseau": {
-    "requests": 1542,
+    "requests": 1570,
     "errors": 0,
     "retries": 0
    }
@@ -527,8 +527,8 @@
    "images": 0,
    "total": null,
    "errors": 0,
-   "runs": 24,
-   "last": "2026-12-05T09:18:14.045Z",
+   "runs": 25,
+   "last": "2026-12-05T13:34:04.668Z",
    "note": null,
    "planned": 17,
    "bucketsDone": 17,
@@ -546,16 +546,16 @@
   "images": 304541,
   "total": 24082,
   "errors": 0,
-  "runs": 27,
-  "last": "2026-12-05T09:30:50.648Z",
+  "runs": 28,
+  "last": "2026-12-05T13:46:30.497Z",
   "note": null,
   "phase": "docs",
   "docs": 7186,
   "docCursor": null,
   "colsTotal": 683,
   "colCursor": null,
-  "enrich": 32261,
-  "lastSeconds": 757,
+  "enrich": 33703,
+  "lastSeconds": 746,
   "docShard": 7,
   "docsTotal": 186,
   "docsDone": true,
@@ -568,16 +568,16 @@
   "ouvrages": {
    "reperes": 2000,
    "total_connu": 172504,
-   "depouilles": 680,
+   "depouilles": 713,
    "ecartes": {
     "images de pages illisibles": 7
    },
-   "pages_analysees": 21683,
-   "illustrations": 12618,
+   "pages_analysees": 22747,
+   "illustrations": 13337,
    "associees": 1,
-   "nouvelles_fiches": 506,
-   "sans_legende_exploitable": 12017,
-   "fiches_avec_illustration": 507
+   "nouvelles_fiches": 521,
+   "sans_legende_exploitable": 12721,
+   "fiches_avec_illustration": 522
   }
  },
  "categories": [
@@ -588,23 +588,23 @@
   },
   {
    "l": "Peinture",
-   "n": 701485,
+   "n": 703571,
    "img": 22637
   },
   {
    "l": "Autre objet patrimonial",
-   "n": 569535,
-   "img": 294587
+   "n": 569544,
+   "img": 294596
   },
   {
    "l": "Photographie",
    "n": 446939,
-   "img": 177936
+   "img": 177942
   },
   {
    "l": "Dessin et aquarelle",
    "n": 438493,
-   "img": 117974
+   "img": 117975
   },
   {
    "l": "Sculpture",
@@ -617,14 +617,19 @@
    "img": 19463
   },
   {
+   "l": "Manuscrit et enluminure",
+   "n": 131340,
+   "img": 8790
+  },
+  {
    "l": "Céramique et verre",
-   "n": 123969,
+   "n": 126238,
    "img": 21124
   },
   {
    "l": "Livre et document",
-   "n": 95130,
-   "img": 62732
+   "n": 95131,
+   "img": 62733
   },
   {
    "l": "Orfèvrerie, bijou et métal",
@@ -633,13 +638,18 @@
   },
   {
    "l": "Carte et globe",
-   "n": 46484,
+   "n": 48990,
    "img": 41736
   },
   {
    "l": "Architecture et monument",
-   "n": 29984,
-   "img": 8728
+   "n": 29985,
+   "img": 8729
+  },
+  {
+   "l": "Affiche",
+   "n": 28001,
+   "img": 5031
   },
   {
    "l": "Mobilier et objet décoratif",
@@ -647,19 +657,14 @@
    "img": 6507
   },
   {
-   "l": "Affiche",
-   "n": 25736,
-   "img": 5031
-  },
-  {
    "l": "Monnaie, médaille et sceau",
-   "n": 25239,
+   "n": 25853,
    "img": 11286
   },
   {
-   "l": "Manuscrit et enluminure",
-   "n": 16226,
-   "img": 8790
+   "l": "Objet archéologique",
+   "n": 14111,
+   "img": 514
   },
   {
    "l": "Arme et armure",
@@ -677,14 +682,9 @@
    "img": 1966
   },
   {
-   "l": "Objet archéologique",
-   "n": 5352,
-   "img": 514
-  },
-  {
    "l": "Objet rituel et ethnographique",
-   "n": 3951,
-   "img": 698
+   "n": 3955,
+   "img": 702
   },
   {
    "l": "Spécimen naturel et fossile",
@@ -695,38 +695,38 @@
  "periodes": [
   {
    "l": "Préhistoire",
-   "n": 116,
+   "n": 328,
    "img": 10
   },
   {
    "l": "Antiquité",
-   "n": 88269,
+   "n": 92921,
    "img": 4880
   },
   {
    "l": "Moyen Âge",
-   "n": 136808,
+   "n": 158335,
    "img": 27567
   },
   {
    "l": "Époque moderne",
-   "n": 903676,
-   "img": 390292
+   "n": 919164,
+   "img": 390295
   },
   {
    "l": "XIXe – début XXe siècle",
-   "n": 1554052,
-   "img": 572610
+   "n": 1559719,
+   "img": 572615
   },
   {
    "l": "Époque contemporaine",
-   "n": 632348,
-   "img": 33903
+   "n": 636879,
+   "img": 33905
   },
   {
    "l": "inconnue",
-   "n": 726332,
-   "img": 288938
+   "n": 807883,
+   "img": 288950
   }
  ],
  "siecles": [
@@ -783,8 +783,16 @@
    "n": 1
   },
   {
+   "l": "CLXXXVe siècle av. J.-C.",
+   "n": 1
+  },
+  {
    "l": "CLXXVe siècle av. J.-C.",
    "n": 4
+  },
+  {
+   "l": "CLXVe siècle av. J.-C.",
+   "n": 1
   },
   {
    "l": "CLIIe siècle av. J.-C.",
@@ -792,19 +800,23 @@
   },
   {
    "l": "CXLVe siècle av. J.-C.",
-   "n": 2
+   "n": 4
   },
   {
    "l": "CXXXVe siècle av. J.-C.",
-   "n": 5
+   "n": 6
   },
   {
    "l": "CXVe siècle av. J.-C.",
-   "n": 2
+   "n": 3
   },
   {
    "l": "XCVe siècle av. J.-C.",
    "n": 2
+  },
+  {
+   "l": "XCIVe siècle av. J.-C.",
+   "n": 1
   },
   {
    "l": "XCe siècle av. J.-C.",
@@ -812,15 +824,19 @@
   },
   {
    "l": "LXXXVe siècle av. J.-C.",
-   "n": 1
-  },
-  {
-   "l": "LXXVe siècle av. J.-C.",
    "n": 2
   },
   {
-   "l": "LXVe siècle av. J.-C.",
+   "l": "LXXVe siècle av. J.-C.",
    "n": 3
+  },
+  {
+   "l": "LXIXe siècle av. J.-C.",
+   "n": 1
+  },
+  {
+   "l": "LXVe siècle av. J.-C.",
+   "n": 5
   },
   {
    "l": "LVe siècle av. J.-C.",
@@ -832,31 +848,35 @@
   },
   {
    "l": "Le siècle av. J.-C.",
-   "n": 6
+   "n": 7
   },
   {
    "l": "XLVe siècle av. J.-C.",
-   "n": 14
+   "n": 93
   },
   {
    "l": "XXXVe siècle av. J.-C.",
-   "n": 37
+   "n": 133
   },
   {
    "l": "XXXIVe siècle av. J.-C.",
-   "n": 1
+   "n": 2
   },
   {
    "l": "XXXIIIe siècle av. J.-C.",
-   "n": 1
+   "n": 20
   },
   {
    "l": "XXXIIe siècle av. J.-C.",
-   "n": 1
+   "n": 3
+  },
+  {
+   "l": "XXXIe siècle av. J.-C.",
+   "n": 2
   },
   {
    "l": "XXXe siècle av. J.-C.",
-   "n": 7
+   "n": 19
   },
   {
    "l": "XXIXe siècle av. J.-C.",
@@ -864,199 +884,199 @@
   },
   {
    "l": "XXVIIIe siècle av. J.-C.",
-   "n": 1
+   "n": 2
   },
   {
    "l": "XXVIIe siècle av. J.-C.",
-   "n": 12
+   "n": 17
   },
   {
    "l": "XXVIe siècle av. J.-C.",
-   "n": 19
+   "n": 31
   },
   {
    "l": "XXVe siècle av. J.-C.",
-   "n": 91
+   "n": 285
   },
   {
    "l": "XXIVe siècle av. J.-C.",
-   "n": 19
+   "n": 48
   },
   {
    "l": "XXIIIe siècle av. J.-C.",
-   "n": 9
+   "n": 29
   },
   {
    "l": "XXIIe siècle av. J.-C.",
-   "n": 23
+   "n": 36
   },
   {
    "l": "XXIe siècle av. J.-C.",
-   "n": 685
+   "n": 698
   },
   {
    "l": "XXe siècle av. J.-C.",
-   "n": 2961
+   "n": 2987
   },
   {
    "l": "XIXe siècle av. J.-C.",
-   "n": 2514
+   "n": 2529
   },
   {
    "l": "XVIIIe siècle av. J.-C.",
-   "n": 1598
+   "n": 1619
   },
   {
    "l": "XVIIe siècle av. J.-C.",
-   "n": 803
+   "n": 805
   },
   {
    "l": "XVIe siècle av. J.-C.",
-   "n": 1661
+   "n": 1674
   },
   {
    "l": "XVe siècle av. J.-C.",
-   "n": 4125
+   "n": 4428
   },
   {
    "l": "XIVe siècle av. J.-C.",
-   "n": 5449
+   "n": 5507
   },
   {
    "l": "XIIIe siècle av. J.-C.",
-   "n": 2415
+   "n": 2460
   },
   {
    "l": "XIIe siècle av. J.-C.",
-   "n": 2150
+   "n": 2178
   },
   {
    "l": "XIe siècle av. J.-C.",
-   "n": 1124
+   "n": 1129
   },
   {
    "l": "Xe siècle av. J.-C.",
-   "n": 1223
+   "n": 1235
   },
   {
    "l": "IXe siècle av. J.-C.",
-   "n": 934
+   "n": 956
   },
   {
    "l": "VIIIe siècle av. J.-C.",
-   "n": 1113
+   "n": 1179
   },
   {
    "l": "VIIe siècle av. J.-C.",
-   "n": 2588
+   "n": 2662
   },
   {
    "l": "VIe siècle av. J.-C.",
-   "n": 6423
+   "n": 6561
   },
   {
    "l": "Ve siècle av. J.-C.",
-   "n": 17326
+   "n": 17476
   },
   {
    "l": "IVe siècle av. J.-C.",
-   "n": 3030
+   "n": 3277
   },
   {
    "l": "IIIe siècle av. J.-C.",
-   "n": 2101
+   "n": 2155
   },
   {
    "l": "IIe siècle av. J.-C.",
-   "n": 2347
+   "n": 2468
   },
   {
    "l": "Ier siècle av. J.-C.",
-   "n": 2624
+   "n": 2744
   },
   {
    "l": "Ier siècle",
-   "n": 5033
+   "n": 5661
   },
   {
    "l": "IIe siècle",
-   "n": 4956
+   "n": 5702
   },
   {
    "l": "IIIe siècle",
-   "n": 2362
+   "n": 3426
   },
   {
    "l": "IVe siècle",
-   "n": 4020
+   "n": 4228
   },
   {
    "l": "Ve siècle",
-   "n": 3803
+   "n": 3993
   },
   {
    "l": "VIe siècle",
-   "n": 3006
+   "n": 3121
   },
   {
    "l": "VIIe siècle",
-   "n": 2454
+   "n": 2603
   },
   {
    "l": "VIIIe siècle",
-   "n": 2633
+   "n": 2977
   },
   {
    "l": "IXe siècle",
-   "n": 3237
+   "n": 3860
   },
   {
    "l": "Xe siècle",
-   "n": 3177
+   "n": 4119
   },
   {
    "l": "XIe siècle",
-   "n": 6331
+   "n": 7330
   },
   {
    "l": "XIIe siècle",
-   "n": 8363
+   "n": 10067
   },
   {
    "l": "XIIIe siècle",
-   "n": 10489
+   "n": 13624
   },
   {
    "l": "XIVe siècle",
-   "n": 14778
+   "n": 18968
   },
   {
    "l": "XVe siècle",
-   "n": 75249
+   "n": 84623
   },
   {
    "l": "XVIe siècle",
-   "n": 161866
+   "n": 168478
   },
   {
    "l": "XVIIe siècle",
-   "n": 354151
+   "n": 358758
   },
   {
    "l": "XVIIIe siècle",
-   "n": 381387
+   "n": 385617
   },
   {
    "l": "XIXe siècle",
-   "n": 931745
+   "n": 936032
   },
   {
    "l": "XXe siècle",
-   "n": 1129156
+   "n": 1131425
   },
   {
    "l": "XXIe siècle",
-   "n": 139407
+   "n": 139600
   },
   {
    "l": "XXIIe siècle",
@@ -1068,266 +1088,258 @@
   },
   {
    "l": "XXVe siècle",
-   "n": 508
+   "n": 3940
   },
   {
    "l": "Le siècle",
-   "n": 459
+   "n": 460
   },
   {
    "l": "Période inconnue",
-   "n": 727535
+   "n": 809090
   }
  ],
  "civilisations": [
   {
    "l": "Civilisation non précisée",
-   "n": 3620564
+   "n": 3742043
   },
   {
    "l": "Inde et Asie du Sud",
-   "n": 73595
+   "n": 73840
   },
   {
    "l": "Égypte ancienne",
-   "n": 72744
+   "n": 73074
   },
   {
    "l": "Chine",
-   "n": 62623
+   "n": 66705
   },
   {
    "l": "Japon",
-   "n": 52447
+   "n": 52947
   },
   {
    "l": "Grèce antique",
-   "n": 37316
+   "n": 40112
   },
   {
    "l": "Afrique subsaharienne",
-   "n": 34490
+   "n": 35633
   },
   {
    "l": "Monde islamique",
-   "n": 24468
+   "n": 24628
   },
   {
    "l": "Rome antique",
-   "n": 16577
+   "n": 16794
   },
   {
    "l": "Asie du Sud-Est",
-   "n": 13461
+   "n": 13553
   },
   {
    "l": "Mésopotamie et Proche-Orient ancien",
-   "n": 6893
+   "n": 6924
   },
   {
    "l": "Amériques précolombiennes",
-   "n": 5641
+   "n": 5676
   },
   {
    "l": "Europe médiévale",
-   "n": 5523
-  },
-  {
-   "l": "Corée",
-   "n": 4114
-  },
-  {
-   "l": "Océanie",
-   "n": 3354
-  },
-  {
-   "l": "Byzance",
-   "n": 3302
-  },
-  {
-   "l": "Peuples autochtones d’Amérique du Nord",
-   "n": 2464
+   "n": 5545
   },
   {
    "l": "Asie centrale et Tibet",
-   "n": 2025
+   "n": 4351
+  },
+  {
+   "l": "Corée",
+   "n": 4226
+  },
+  {
+   "l": "Océanie",
+   "n": 3402
+  },
+  {
+   "l": "Byzance",
+   "n": 3307
+  },
+  {
+   "l": "Peuples autochtones d’Amérique du Nord",
+   "n": 2469
   }
  ],
  "institutions": 19,
- "artistes": 145272,
+ "artistes": 145286,
  "ouvrages_reperes_ia": {
   "reperes": 7186,
   "total_connu": 186,
   "depouilles": 0
  },
  "doublons": {
-  "fusionnes": 134355,
+  "fusionnes": 135958,
   "signales": 21419
  },
  "erreurs": {
-  "total": 639812,
+  "total": 662988,
   "dernieres": [
    {
-    "t": "2026-12-05T09:48:02.311Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394019bsb%2F10394019bsb_jp2.zip%2F10394019bsb_jp2%2F10394019bsb_0727.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:50.685Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503814"
    },
    {
-    "t": "2026-12-05T09:49:26.585Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394021bsb%2F10394021bsb_jp2.zip%2F10394021bsb_jp2%2F10394021bsb_0748.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:50.794Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503815"
    },
    {
-    "t": "2026-12-05T09:49:26.985Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394021bsb%2F10394021bsb_jp2.zip%2F10394021bsb_jp2%2F10394021bsb_0748.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:50.907Z",
+    "src": "commons",
+    "msg": "HTTP 414",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName%7CArtist%7CCredit%7CAttributionRequired%7CUsageTerms&titles=File%3ATibet%2C%20Western%20Himalayas%2C%20from%20Tabo%20Monastery%2C%2012th%20century%20-%20Seated%20Amitabha%20with%20Attendants%20-%202000.68%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Munja-Chaekgeori%20Screen%20(Character-Books%20Screen)%20-%202017.6%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AMi%20Youren%20-%20Cloudy%20Mountains%20-%201933.220%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.1%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.2%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.2.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.3%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.3.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%203%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.3.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.4%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.4.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%204%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.4.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.5%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.5.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%205%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.5.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.6.a%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%206%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.6.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Back%20Cover%20-%201938.301.7%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AChina%2C%20late%20Northern%20Song%20dynasty%20(960-1127)%20-%20Jin%20dynasty%20-%20Streams%20and%20Mountains%20without%20End%20-%201953.126%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Seven%20Leaves%20from%20a%20Manuscript%20of%20the%20Gandavyuha-sutra%20-%201955.49%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%201%2C%20Verse%2047%20(verso)%20-%201955.49.1.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2016%20Prabhutopasika%20(verso)%20-%201955.49.2.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2010%20Asha%20(verso)%20-%201955.49.3.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2022%20Achala%20(verso)%20-%201955.49.4.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%203%20Kalyanamitra%20Manjushri%20(verso)%20-%201955.49.5.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%202%20(verso)%20-%201955.49.6.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Battles%20a%20Demon%20with%20a%20Kneeling%20Monk%2C%20Manjush%20-%201955.49.7.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3A%E5%8C%97%E5%AE%8B%20%E6%9D%8E%E5%85%AC%E9%BA%9F%20%E4%BA%94%E9%A9%AC%E5%9B%BE.jpg%7CFile%3AThe%20Visitation%20-%20Google%20Art%20Project.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Anoku-Fu%20Sutra%20-%2061.5%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Jodo%20Mandara%20-%2066.4%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3ALandscape%20Screens%20Toji.jpg%7CFile%3AGeorg%20Friedrich%20Kersting%20-%20Man%20Reading%20at%20Lamplight%20-%20WGA12122.jpg%7CFile%3AThree%20poems%20MET%20LC-2015%20300%20234%20001.jpg%7CFile%3AAnonymous%20-%20Wall%20Painting%20of%20a%20Male%20Saint%20-%202000.525.2%20-%20Metropolitan%20Museum%20of%20Art.jpg"
    },
    {
-    "t": "2026-12-05T09:49:27.800Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394021bsb%2F10394021bsb_jp2.zip%2F10394021bsb_jp2%2F10394021bsb_0750.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:50.910Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503817"
    },
    {
-    "t": "2026-12-05T09:49:28.174Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394021bsb%2F10394021bsb_jp2.zip%2F10394021bsb_jp2%2F10394021bsb_0750.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:51.024Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503818"
    },
    {
-    "t": "2026-12-05T09:49:28.999Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394021bsb%2F10394021bsb_jp2.zip%2F10394021bsb_jp2%2F10394021bsb_0752.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:51.155Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503819"
    },
    {
-    "t": "2026-12-05T09:49:29.300Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394021bsb%2F10394021bsb_jp2.zip%2F10394021bsb_jp2%2F10394021bsb_0752.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:51.157Z",
+    "src": "commons",
+    "msg": "HTTP 414",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName%7CArtist%7CCredit%7CAttributionRequired%7CUsageTerms&titles=File%3ATibet%2C%20Western%20Himalayas%2C%20from%20Tabo%20Monastery%2C%2012th%20century%20-%20Seated%20Amitabha%20with%20Attendants%20-%202000.68%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Munja-Chaekgeori%20Screen%20(Character-Books%20Screen)%20-%202017.6%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AMi%20Youren%20-%20Cloudy%20Mountains%20-%201933.220%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.1%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.2%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.2.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.3%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.3.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%203%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.3.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.4%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.4.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%204%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.4.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.5%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.5.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%205%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.5.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.6.a%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%206%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.6.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Back%20Cover%20-%201938.301.7%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AChina%2C%20late%20Northern%20Song%20dynasty%20(960-1127)%20-%20Jin%20dynasty%20-%20Streams%20and%20Mountains%20without%20End%20-%201953.126%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Seven%20Leaves%20from%20a%20Manuscript%20of%20the%20Gandavyuha-sutra%20-%201955.49%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%201%2C%20Verse%2047%20(verso)%20-%201955.49.1.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2016%20Prabhutopasika%20(verso)%20-%201955.49.2.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2010%20Asha%20(verso)%20-%201955.49.3.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2022%20Achala%20(verso)%20-%201955.49.4.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%203%20Kalyanamitra%20Manjushri%20(verso)%20-%201955.49.5.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%202%20(verso)%20-%201955.49.6.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Battles%20a%20Demon%20with%20a%20Kneeling%20Monk%2C%20Manjush%20-%201955.49.7.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3A%E5%8C%97%E5%AE%8B%20%E6%9D%8E%E5%85%AC%E9%BA%9F%20%E4%BA%94%E9%A9%AC%E5%9B%BE.jpg%7CFile%3AThe%20Visitation%20-%20Google%20Art%20Project.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Anoku-Fu%20Sutra%20-%2061.5%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Jodo%20Mandara%20-%2066.4%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3ALandscape%20Screens%20Toji.jpg%7CFile%3AGeorg%20Friedrich%20Kersting%20-%20Man%20Reading%20at%20Lamplight%20-%20WGA12122.jpg%7CFile%3AThree%20poems%20MET%20LC-2015%20300%20234%20001.jpg%7CFile%3AAnonymous%20-%20Wall%20Painting%20of%20a%20Male%20Saint%20-%202000.525.2%20-%20Metropolitan%20Museum%20of%20Art.jpg"
    },
    {
-    "t": "2026-12-05T09:49:30.042Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394021bsb%2F10394021bsb_jp2.zip%2F10394021bsb_jp2%2F10394021bsb_0754.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:51.266Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503820"
    },
    {
-    "t": "2026-12-05T09:49:30.479Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394021bsb%2F10394021bsb_jp2.zip%2F10394021bsb_jp2%2F10394021bsb_0754.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:51.387Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503821"
    },
    {
-    "t": "2026-12-05T09:50:20.985Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394023bsb%2F10394023bsb_jp2.zip%2F10394023bsb_jp2%2F10394023bsb_0728.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:51.413Z",
+    "src": "commons",
+    "msg": "HTTP 414",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName%7CArtist%7CCredit%7CAttributionRequired%7CUsageTerms&titles=File%3ATibet%2C%20Western%20Himalayas%2C%20from%20Tabo%20Monastery%2C%2012th%20century%20-%20Seated%20Amitabha%20with%20Attendants%20-%202000.68%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Munja-Chaekgeori%20Screen%20(Character-Books%20Screen)%20-%202017.6%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AMi%20Youren%20-%20Cloudy%20Mountains%20-%201933.220%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.1%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.2%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.2.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.3%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.3.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%203%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.3.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.4%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.4.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%204%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.4.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.5%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.5.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%205%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.5.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.6.a%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%206%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.6.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Back%20Cover%20-%201938.301.7%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AChina%2C%20late%20Northern%20Song%20dynasty%20(960-1127)%20-%20Jin%20dynasty%20-%20Streams%20and%20Mountains%20without%20End%20-%201953.126%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Seven%20Leaves%20from%20a%20Manuscript%20of%20the%20Gandavyuha-sutra%20-%201955.49%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%201%2C%20Verse%2047%20(verso)%20-%201955.49.1.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2016%20Prabhutopasika%20(verso)%20-%201955.49.2.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2010%20Asha%20(verso)%20-%201955.49.3.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2022%20Achala%20(verso)%20-%201955.49.4.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%203%20Kalyanamitra%20Manjushri%20(verso)%20-%201955.49.5.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%202%20(verso)%20-%201955.49.6.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Battles%20a%20Demon%20with%20a%20Kneeling%20Monk%2C%20Manjush%20-%201955.49.7.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3A%E5%8C%97%E5%AE%8B%20%E6%9D%8E%E5%85%AC%E9%BA%9F%20%E4%BA%94%E9%A9%AC%E5%9B%BE.jpg%7CFile%3AThe%20Visitation%20-%20Google%20Art%20Project.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Anoku-Fu%20Sutra%20-%2061.5%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Jodo%20Mandara%20-%2066.4%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3ALandscape%20Screens%20Toji.jpg%7CFile%3AGeorg%20Friedrich%20Kersting%20-%20Man%20Reading%20at%20Lamplight%20-%20WGA12122.jpg%7CFile%3AThree%20poems%20MET%20LC-2015%20300%20234%20001.jpg%7CFile%3AAnonymous%20-%20Wall%20Painting%20of%20a%20Male%20Saint%20-%202000.525.2%20-%20Metropolitan%20Museum%20of%20Art.jpg"
    },
    {
-    "t": "2026-12-05T09:50:21.266Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394023bsb%2F10394023bsb_jp2.zip%2F10394023bsb_jp2%2F10394023bsb_0728.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:51.509Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503822"
    },
    {
-    "t": "2026-12-05T09:50:22.611Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394023bsb%2F10394023bsb_jp2.zip%2F10394023bsb_jp2%2F10394023bsb_0730.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:51.643Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503823"
    },
    {
-    "t": "2026-12-05T09:50:22.822Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394023bsb%2F10394023bsb_jp2.zip%2F10394023bsb_jp2%2F10394023bsb_0730.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:51.663Z",
+    "src": "commons",
+    "msg": "HTTP 414",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName%7CArtist%7CCredit%7CAttributionRequired%7CUsageTerms&titles=File%3ATibet%2C%20Western%20Himalayas%2C%20from%20Tabo%20Monastery%2C%2012th%20century%20-%20Seated%20Amitabha%20with%20Attendants%20-%202000.68%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Munja-Chaekgeori%20Screen%20(Character-Books%20Screen)%20-%202017.6%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AMi%20Youren%20-%20Cloudy%20Mountains%20-%201933.220%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.1%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.2%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.2.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.3%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.3.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%203%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.3.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.4%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.4.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%204%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.4.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.5%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.5.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%205%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.5.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.6.a%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%206%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.6.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Back%20Cover%20-%201938.301.7%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AChina%2C%20late%20Northern%20Song%20dynasty%20(960-1127)%20-%20Jin%20dynasty%20-%20Streams%20and%20Mountains%20without%20End%20-%201953.126%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Seven%20Leaves%20from%20a%20Manuscript%20of%20the%20Gandavyuha-sutra%20-%201955.49%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%201%2C%20Verse%2047%20(verso)%20-%201955.49.1.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2016%20Prabhutopasika%20(verso)%20-%201955.49.2.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2010%20Asha%20(verso)%20-%201955.49.3.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2022%20Achala%20(verso)%20-%201955.49.4.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%203%20Kalyanamitra%20Manjushri%20(verso)%20-%201955.49.5.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%202%20(verso)%20-%201955.49.6.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Battles%20a%20Demon%20with%20a%20Kneeling%20Monk%2C%20Manjush%20-%201955.49.7.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3A%E5%8C%97%E5%AE%8B%20%E6%9D%8E%E5%85%AC%E9%BA%9F%20%E4%BA%94%E9%A9%AC%E5%9B%BE.jpg%7CFile%3AThe%20Visitation%20-%20Google%20Art%20Project.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Anoku-Fu%20Sutra%20-%2061.5%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Jodo%20Mandara%20-%2066.4%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3ALandscape%20Screens%20Toji.jpg%7CFile%3AGeorg%20Friedrich%20Kersting%20-%20Man%20Reading%20at%20Lamplight%20-%20WGA12122.jpg%7CFile%3AThree%20poems%20MET%20LC-2015%20300%20234%20001.jpg%7CFile%3AAnonymous%20-%20Wall%20Painting%20of%20a%20Male%20Saint%20-%202000.525.2%20-%20Metropolitan%20Museum%20of%20Art.jpg"
    },
    {
-    "t": "2026-12-05T09:50:23.707Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394023bsb%2F10394023bsb_jp2.zip%2F10394023bsb_jp2%2F10394023bsb_0732.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:51.745Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503824"
    },
    {
-    "t": "2026-12-05T09:50:24.084Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394023bsb%2F10394023bsb_jp2.zip%2F10394023bsb_jp2%2F10394023bsb_0732.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:51.860Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503825"
    },
    {
-    "t": "2026-12-05T09:50:36.833Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394024bsb%2F10394024bsb_jp2.zip%2F10394024bsb_jp2%2F10394024bsb_0002.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:51.907Z",
+    "src": "commons",
+    "msg": "HTTP 414",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName%7CArtist%7CCredit%7CAttributionRequired%7CUsageTerms&titles=File%3ATibet%2C%20Western%20Himalayas%2C%20from%20Tabo%20Monastery%2C%2012th%20century%20-%20Seated%20Amitabha%20with%20Attendants%20-%202000.68%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Munja-Chaekgeori%20Screen%20(Character-Books%20Screen)%20-%202017.6%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AMi%20Youren%20-%20Cloudy%20Mountains%20-%201933.220%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.1%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.2%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.2.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.3%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.3.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%203%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.3.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.4%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.4.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%204%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.4.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.5%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.5.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%205%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.5.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.6.a%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%206%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.6.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Back%20Cover%20-%201938.301.7%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AChina%2C%20late%20Northern%20Song%20dynasty%20(960-1127)%20-%20Jin%20dynasty%20-%20Streams%20and%20Mountains%20without%20End%20-%201953.126%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Seven%20Leaves%20from%20a%20Manuscript%20of%20the%20Gandavyuha-sutra%20-%201955.49%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%201%2C%20Verse%2047%20(verso)%20-%201955.49.1.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2016%20Prabhutopasika%20(verso)%20-%201955.49.2.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2010%20Asha%20(verso)%20-%201955.49.3.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2022%20Achala%20(verso)%20-%201955.49.4.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%203%20Kalyanamitra%20Manjushri%20(verso)%20-%201955.49.5.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%202%20(verso)%20-%201955.49.6.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Battles%20a%20Demon%20with%20a%20Kneeling%20Monk%2C%20Manjush%20-%201955.49.7.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3A%E5%8C%97%E5%AE%8B%20%E6%9D%8E%E5%85%AC%E9%BA%9F%20%E4%BA%94%E9%A9%AC%E5%9B%BE.jpg%7CFile%3AThe%20Visitation%20-%20Google%20Art%20Project.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Anoku-Fu%20Sutra%20-%2061.5%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Jodo%20Mandara%20-%2066.4%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3ALandscape%20Screens%20Toji.jpg%7CFile%3AGeorg%20Friedrich%20Kersting%20-%20Man%20Reading%20at%20Lamplight%20-%20WGA12122.jpg%7CFile%3AThree%20poems%20MET%20LC-2015%20300%20234%20001.jpg%7CFile%3AAnonymous%20-%20Wall%20Painting%20of%20a%20Male%20Saint%20-%202000.525.2%20-%20Metropolitan%20Museum%20of%20Art.jpg"
    },
    {
-    "t": "2026-12-05T09:50:37.152Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394024bsb%2F10394024bsb_jp2.zip%2F10394024bsb_jp2%2F10394024bsb_0002.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:51.994Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503826"
    },
    {
-    "t": "2026-12-05T09:50:37.443Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394024bsb%2F10394024bsb_jp2.zip%2F10394024bsb_jp2%2F10394024bsb_0003.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:52.119Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503827"
    },
    {
-    "t": "2026-12-05T09:50:37.774Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394024bsb%2F10394024bsb_jp2.zip%2F10394024bsb_jp2%2F10394024bsb_0003.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:52.162Z",
+    "src": "commons",
+    "msg": "HTTP 414",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName%7CArtist%7CCredit%7CAttributionRequired%7CUsageTerms&titles=File%3ATibet%2C%20Western%20Himalayas%2C%20from%20Tabo%20Monastery%2C%2012th%20century%20-%20Seated%20Amitabha%20with%20Attendants%20-%202000.68%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Munja-Chaekgeori%20Screen%20(Character-Books%20Screen)%20-%202017.6%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AMi%20Youren%20-%20Cloudy%20Mountains%20-%201933.220%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.1%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.2%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.2.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.3%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.3.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%203%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.3.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.4%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.4.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%204%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.4.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.5%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.5.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%205%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.5.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.6.a%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%206%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.6.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Back%20Cover%20-%201938.301.7%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AChina%2C%20late%20Northern%20Song%20dynasty%20(960-1127)%20-%20Jin%20dynasty%20-%20Streams%20and%20Mountains%20without%20End%20-%201953.126%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Seven%20Leaves%20from%20a%20Manuscript%20of%20the%20Gandavyuha-sutra%20-%201955.49%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%201%2C%20Verse%2047%20(verso)%20-%201955.49.1.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2016%20Prabhutopasika%20(verso)%20-%201955.49.2.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2010%20Asha%20(verso)%20-%201955.49.3.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2022%20Achala%20(verso)%20-%201955.49.4.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%203%20Kalyanamitra%20Manjushri%20(verso)%20-%201955.49.5.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%202%20(verso)%20-%201955.49.6.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Battles%20a%20Demon%20with%20a%20Kneeling%20Monk%2C%20Manjush%20-%201955.49.7.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3A%E5%8C%97%E5%AE%8B%20%E6%9D%8E%E5%85%AC%E9%BA%9F%20%E4%BA%94%E9%A9%AC%E5%9B%BE.jpg%7CFile%3AThe%20Visitation%20-%20Google%20Art%20Project.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Anoku-Fu%20Sutra%20-%2061.5%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Jodo%20Mandara%20-%2066.4%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3ALandscape%20Screens%20Toji.jpg%7CFile%3AGeorg%20Friedrich%20Kersting%20-%20Man%20Reading%20at%20Lamplight%20-%20WGA12122.jpg%7CFile%3AThree%20poems%20MET%20LC-2015%20300%20234%20001.jpg%7CFile%3AAnonymous%20-%20Wall%20Painting%20of%20a%20Male%20Saint%20-%202000.525.2%20-%20Metropolitan%20Museum%20of%20Art.jpg"
    },
    {
-    "t": "2026-12-05T09:50:38.122Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394024bsb%2F10394024bsb_jp2.zip%2F10394024bsb_jp2%2F10394024bsb_0004.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:52.242Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503828"
    },
    {
-    "t": "2026-12-05T09:50:38.524Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394024bsb%2F10394024bsb_jp2.zip%2F10394024bsb_jp2%2F10394024bsb_0004.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:52.351Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503829"
    },
    {
-    "t": "2026-12-05T09:50:38.945Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394024bsb%2F10394024bsb_jp2.zip%2F10394024bsb_jp2%2F10394024bsb_0005.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:52.411Z",
+    "src": "commons",
+    "msg": "HTTP 414",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName%7CArtist%7CCredit%7CAttributionRequired%7CUsageTerms&titles=File%3ATibet%2C%20Western%20Himalayas%2C%20from%20Tabo%20Monastery%2C%2012th%20century%20-%20Seated%20Amitabha%20with%20Attendants%20-%202000.68%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Munja-Chaekgeori%20Screen%20(Character-Books%20Screen)%20-%202017.6%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AMi%20Youren%20-%20Cloudy%20Mountains%20-%201933.220%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.1%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.2%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.2.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.3%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.3.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%203%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.3.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.4%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.4.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%204%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.4.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.5%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.5.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%205%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.5.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.6.a%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%206%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.6.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Back%20Cover%20-%201938.301.7%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AChina%2C%20late%20Northern%20Song%20dynasty%20(960-1127)%20-%20Jin%20dynasty%20-%20Streams%20and%20Mountains%20without%20End%20-%201953.126%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Seven%20Leaves%20from%20a%20Manuscript%20of%20the%20Gandavyuha-sutra%20-%201955.49%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%201%2C%20Verse%2047%20(verso)%20-%201955.49.1.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2016%20Prabhutopasika%20(verso)%20-%201955.49.2.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2010%20Asha%20(verso)%20-%201955.49.3.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2022%20Achala%20(verso)%20-%201955.49.4.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%203%20Kalyanamitra%20Manjushri%20(verso)%20-%201955.49.5.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%202%20(verso)%20-%201955.49.6.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Battles%20a%20Demon%20with%20a%20Kneeling%20Monk%2C%20Manjush%20-%201955.49.7.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3A%E5%8C%97%E5%AE%8B%20%E6%9D%8E%E5%85%AC%E9%BA%9F%20%E4%BA%94%E9%A9%AC%E5%9B%BE.jpg%7CFile%3AThe%20Visitation%20-%20Google%20Art%20Project.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Anoku-Fu%20Sutra%20-%2061.5%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Jodo%20Mandara%20-%2066.4%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3ALandscape%20Screens%20Toji.jpg%7CFile%3AGeorg%20Friedrich%20Kersting%20-%20Man%20Reading%20at%20Lamplight%20-%20WGA12122.jpg%7CFile%3AThree%20poems%20MET%20LC-2015%20300%20234%20001.jpg%7CFile%3AAnonymous%20-%20Wall%20Painting%20of%20a%20Male%20Saint%20-%202000.525.2%20-%20Metropolitan%20Museum%20of%20Art.jpg"
    },
    {
-    "t": "2026-12-05T09:50:39.164Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394024bsb%2F10394024bsb_jp2.zip%2F10394024bsb_jp2%2F10394024bsb_0005.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:52.479Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503830"
    },
    {
-    "t": "2026-12-05T09:56:40.099Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394039bsb%2F10394039bsb_jp2.zip%2F10394039bsb_jp2%2F10394039bsb_0703.jp2/full/360,/0/gray.png"
+    "t": "2026-12-05T13:58:52.596Z",
+    "src": "met",
+    "msg": "HTTP 403",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503831"
    },
    {
-    "t": "2026-12-05T09:56:40.535Z",
-    "src": "iab",
-    "msg": "HTTP 400",
-    "url": "https://iiif.archive.org/image/iiif/3/10394039bsb%2F10394039bsb_jp2.zip%2F10394039bsb_jp2%2F10394039bsb_0703.jp2/full/360,/0/default.png"
+    "t": "2026-12-05T13:58:52.660Z",
+    "src": "commons",
+    "msg": "HTTP 414",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName%7CArtist%7CCredit%7CAttributionRequired%7CUsageTerms&titles=File%3ATibet%2C%20Western%20Himalayas%2C%20from%20Tabo%20Monastery%2C%2012th%20century%20-%20Seated%20Amitabha%20with%20Attendants%20-%202000.68%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Munja-Chaekgeori%20Screen%20(Character-Books%20Screen)%20-%202017.6%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AMi%20Youren%20-%20Cloudy%20Mountains%20-%201933.220%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.1%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%20-%201938.301.2%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.2.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.3%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.3.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%203%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.3.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.4%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.4.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%204%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.4.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.5%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20(recto)%20-%201938.301.5.a%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%205%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.5.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Decorated%20Leaf%20-%201938.301.6.a%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20artist%20-%20Text%2C%20Folio%206%20(verso)%2C%20Manuscript%20of%20the%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%20(Ashtasahasrika%20Prajnaparamita-sutra)%20-%201938.301.6.b%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AAnonymous%20-%20Perfection%20of%20Wisdom%20in%20Eight%20Thousand%20Lines%2C%20Ashtasahasrika%20Prajnaparamita%2C%20Back%20Cover%20-%201938.301.7%20-%20Cleveland%20Museum%20of%20Art.tiff%7CFile%3AChina%2C%20late%20Northern%20Song%20dynasty%20(960-1127)%20-%20Jin%20dynasty%20-%20Streams%20and%20Mountains%20without%20End%20-%201953.126%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Seven%20Leaves%20from%20a%20Manuscript%20of%20the%20Gandavyuha-sutra%20-%201955.49%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1%20-%20Cleveland%20Museum%20of%20Art.jpg%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Bird%2C%20from%20Chapter%201%2C%20Verse%2047%20(r%20-%201955.49.1.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%201%2C%20Verse%2047%20(verso)%20-%201955.49.1.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20is%20Blessed%20by%20a%20Rishi%2C%20from%20Chapter%2016%20Prabhu%20-%201955.49.2.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2016%20Prabhutopasika%20(verso)%20-%201955.49.2.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Addresses%20a%20Buck%2C%20from%20Chapter%2010%20Asha%20(recto%20-%201955.49.3.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2010%20Asha%20(verso)%20-%201955.49.3.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20in%20a%20Landscape%2C%20from%20Chapter%2022%20Achala%20(recto%20-%201955.49.4.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%2022%20Achala%20(verso)%20-%201955.49.4.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20and%20Two%20Deer%2C%20from%20Chapter%203%20Kalyanamitra%20Man%20-%201955.49.5.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%203%20Kalyanamitra%20Manjushri%20(verso)%20-%201955.49.5.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20The%20Bodhisattva%20Samantabhadra%2C%20from%20Chapter%202%20(recto)%20-%201955.49.6.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20text%2C%20from%20Chapter%202%20(verso)%20-%201955.49.6.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AEastern%20India%2C%20Pala%20period%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Samantabhadra%2C%20Avalokiteshvara%20and%20Manjushri%2C%20from%20Ch%20-%201955.49.7.a%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3AUnknown%20-%20Leaf%20from%20Gandavyuha-%20Sudhana%20Battles%20a%20Demon%20with%20a%20Kneeling%20Monk%2C%20Manjush%20-%201955.49.7.b%20-%20Cleveland%20Museum%20of%20Art.tif%7CFile%3A%E5%8C%97%E5%AE%8B%20%E6%9D%8E%E5%85%AC%E9%BA%9F%20%E4%BA%94%E9%A9%AC%E5%9B%BE.jpg%7CFile%3AThe%20Visitation%20-%20Google%20Art%20Project.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Anoku-Fu%20Sutra%20-%2061.5%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3AUnknown%20(Japanese)%20-%20Jodo%20Mandara%20-%2066.4%20-%20Detroit%20Institute%20of%20Arts.jpg%7CFile%3ALandscape%20Screens%20Toji.jpg%7CFile%3AGeorg%20Friedrich%20Kersting%20-%20Man%20Reading%20at%20Lamplight%20-%20WGA12122.jpg%7CFile%3AThree%20poems%20MET%20LC-2015%20300%20234%20001.jpg%7CFile%3AAnonymous%20-%20Wall%20Painting%20of%20a%20Male%20Saint%20-%202000.525.2%20-%20Metropolitan%20Museum%20of%20Art.jpg"
    }
   ]
  },
  "executions": [
-  {
-   "date": "2026-12-01T05:56:48.429Z",
-   "secondes": 63,
-   "ajoutes": 563329,
-   "fusionnes": 16,
-   "requetes": 0,
-   "erreurs": 0
-  },
   {
    "date": "2026-12-01T05:57:15.753Z",
    "secondes": 0,
@@ -1559,6 +1571,14 @@
    "fusionnes": 207,
    "requetes": 20855,
    "erreurs": 16633
+  },
+  {
+   "date": "2026-12-05T14:14:05.545Z",
+   "secondes": 2401,
+   "ajoutes": 133628,
+   "fusionnes": 1603,
+   "requetes": 23741,
+   "erreurs": 17246
   }
  ]
 }
