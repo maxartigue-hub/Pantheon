@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-01T09:42:13.615Z",
+ "genere": "2026-12-07T04:58:27.528Z",
  "sources": {
   "pantheon": {
    "testees": 1,
@@ -9,7 +9,7 @@
      "u": "https://art.thewalters.org/images/raw/PL1_37.903_Fnt_TR_T04II.jpg",
      "st": 200,
      "type": "image/jpeg",
-     "octets": 457352
+     "octets": 2422488
     }
    ]
   },
@@ -57,19 +57,19 @@
      "u": "https://art.thewalters.org/images/raw/PS3_51.1121_Fnt_DD_JP09.jpg",
      "st": 200,
      "type": "image/jpeg",
-     "octets": 96839
+     "octets": 647616
     },
     {
      "u": "https://art.thewalters.org/images/raw/PS4_24.1_Fnt_DD_AT23_43680-tms.jpg",
      "st": 200,
      "type": "image/jpeg",
-     "octets": 127426
+     "octets": 252395
     },
     {
      "u": "https://art.thewalters.org/images/raw/PL9_54.780_Fnt_SL_C80.jpg",
      "st": 200,
      "type": "image/jpeg",
-     "octets": 195434
+     "octets": 2172028
     }
    ]
   },
