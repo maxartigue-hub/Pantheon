@@ -1,17 +1,17 @@
 {
- "genere": "2026-12-09T14:56:16.902Z",
+ "genere": "2026-12-09T18:35:59.762Z",
  "format": "gz",
- "total": 4253484,
+ "total": 4253489,
  "statuts": {
-  "importes": 4252541,
+  "importes": 4252546,
   "identifies": 943,
   "a_traiter_dans_le_catalogue": 0
  },
- "references_reperees_restant_a_traiter": 30232335,
+ "references_reperees_restant_a_traiter": 30232321,
  "images": {
-  "visibles": 1321474,
-  "protegees": 1173088,
-  "sans": 1758922
+  "visibles": 1321563,
+  "protegees": 1173126,
+  "sans": 1758800
  },
  "sources": {
   "pantheon": {
@@ -24,8 +24,8 @@
    "images": 24,
    "total": 972,
    "errors": 0,
-   "runs": 54,
-   "last": "2026-12-09T14:15:11.835Z",
+   "runs": 55,
+   "last": "2026-12-09T17:54:41.272Z",
    "note": null,
    "items": 972,
    "reseau": null
@@ -40,8 +40,8 @@
    "images": 63909,
    "total": 146610,
    "errors": 0,
-   "runs": 53,
-   "last": "2026-12-09T14:15:11.856Z",
+   "runs": 54,
+   "last": "2026-12-09T17:54:41.305Z",
    "note": "à jour (nouvelle lecture chaque semaine)",
    "sig": "82877034:b8fbcfebd481",
    "mode": null,
@@ -61,8 +61,8 @@
    "images": 20942,
    "total": 22193,
    "errors": 0,
-   "runs": 53,
-   "last": "2026-12-09T14:15:12.180Z",
+   "runs": 54,
+   "last": "2026-12-09T17:54:41.788Z",
    "note": "à jour",
    "sig": "28745960:ab2a00878657",
    "mode": null,
@@ -81,8 +81,8 @@
    "images": 185943,
    "total": 190494,
    "errors": 0,
-   "runs": 53,
-   "last": "2026-12-09T14:15:12.185Z",
+   "runs": 54,
+   "last": "2026-12-09T17:54:41.795Z",
    "note": "à jour",
    "sig": "85603357:422f9d5aace2|99452313:fb707d95adcd|103692335:8d6a578b097a|81858581:3b9fd8ffe436",
    "mode": null,
@@ -98,11 +98,11 @@
    "imported": 140128,
    "merged": 5,
    "seen": 279879,
-   "images": 1832,
+   "images": 1916,
    "total": 140127,
    "errors": 0,
-   "runs": 53,
-   "last": "2026-12-09T14:15:12.185Z",
+   "runs": 54,
+   "last": "2026-12-09T17:54:41.796Z",
    "note": "à jour (jeu de données lu lors d’un passage précédent ; nouvelle lecture chaque semaine)",
    "sig": "23386415:5310849c770c",
    "mode": null,
@@ -123,8 +123,8 @@
    "images": 0,
    "total": 69201,
    "errors": 0,
-   "runs": 53,
-   "last": "2026-12-09T14:15:12.186Z",
+   "runs": 54,
+   "last": "2026-12-09T17:54:41.797Z",
    "note": "à jour",
    "sig": "24353266:a121c8a88b71",
    "mode": null,
@@ -140,23 +140,23 @@
    "imported": 581262,
    "merged": 0,
    "seen": 663082,
-   "images": 304555,
+   "images": 304556,
    "total": 24082,
    "errors": 0,
-   "runs": 52,
-   "last": "2026-12-09T14:29:51.411Z",
+   "runs": 53,
+   "last": "2026-12-09T18:11:34.095Z",
    "note": null,
    "phase": "docs",
    "docs": 7186,
    "docCursor": null,
    "colsTotal": 683,
    "colCursor": null,
-   "enrich": 68874,
-   "lastSeconds": 880,
+   "enrich": 70316,
+   "lastSeconds": 1013,
    "docShard": 7,
    "docsTotal": 186,
    "docsDone": true,
-   "items": 581283,
+   "items": 581284,
    "reseau": {
     "requests": 1500,
     "errors": 0,
@@ -173,8 +173,8 @@
    "images": 57302,
    "total": null,
    "errors": 308,
-   "runs": 52,
-   "last": "2026-12-09T14:15:11.898Z",
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.396Z",
    "note": null,
    "planned": 740,
    "bucketsDone": 1338,
@@ -192,8 +192,8 @@
    "images": 2310,
    "total": 503480,
    "errors": 499390,
-   "runs": 52,
-   "last": "2026-12-09T14:15:11.898Z",
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.396Z",
    "note": null,
    "ids": "meta/met-ids.json",
    "lastSeconds": 0,
@@ -207,11 +207,11 @@
    "imported": 0,
    "merged": 0,
    "seen": 0,
-   "images": 1832,
+   "images": 1916,
    "total": null,
-   "errors": 104,
-   "runs": 52,
-   "last": "2026-12-09T14:15:12.116Z",
+   "errors": 106,
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.650Z",
    "note": null,
    "page": 1,
    "lastSeconds": 0,
@@ -231,9 +231,9 @@
    "seen": 0,
    "images": 0,
    "total": null,
-   "errors": 104,
-   "runs": 52,
-   "last": "2026-12-09T14:15:12.057Z",
+   "errors": 106,
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.610Z",
    "note": null,
    "skip": 0,
    "lastSeconds": 0,
@@ -254,8 +254,8 @@
    "images": 0,
    "total": null,
    "errors": 0,
-   "runs": 52,
-   "last": "2026-12-09T14:15:11.900Z",
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.399Z",
    "note": "clé EUROPEANA_KEY manquante : source en attente",
    "lastSeconds": 0,
    "items": 0,
@@ -271,8 +271,8 @@
    "images": 0,
    "total": null,
    "errors": 0,
-   "runs": 52,
-   "last": "2026-12-09T14:15:11.900Z",
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.399Z",
    "note": "clé SI_KEY (api.data.gov) manquante : source en attente",
    "lastSeconds": 0,
    "items": 0,
@@ -287,9 +287,9 @@
    "seen": 0,
    "images": 0,
    "total": null,
-   "errors": 104,
-   "runs": 52,
-   "last": "2026-12-09T14:15:12.132Z",
+   "errors": 106,
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.685Z",
    "note": null,
    "page": 1,
    "lastSeconds": 0,
@@ -310,8 +310,8 @@
    "images": 700954,
    "total": 849238,
    "errors": 0,
-   "runs": 52,
-   "last": "2026-12-09T14:15:11.900Z",
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.400Z",
    "note": "moisson terminée (relancée dans 30 jours)",
    "token": null,
    "lastSeconds": 0,
@@ -328,8 +328,8 @@
    "images": 39538,
    "total": 205347,
    "errors": 0,
-   "runs": 52,
-   "last": "2026-12-09T14:15:11.900Z",
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.400Z",
    "note": null,
    "offset": 205347,
    "lastSeconds": 0,
@@ -346,8 +346,8 @@
    "images": 0,
    "total": 35893708,
    "errors": 2,
-   "runs": 52,
-   "last": "2026-12-09T14:15:11.900Z",
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.400Z",
    "note": null,
    "lastSeconds": 0,
    "items": 235749,
@@ -362,15 +362,15 @@
    "seen": 405,
    "images": 0,
    "total": 300455,
-   "errors": 614732,
-   "runs": 52,
-   "last": "2026-12-09T14:39:59.916Z",
+   "errors": 626624,
+   "runs": 53,
+   "last": "2026-12-09T18:19:29.424Z",
    "note": null,
    "lastSeconds": 1488,
    "items": 0,
    "reseau": {
-    "requests": 5951,
-    "errors": 5951,
+    "requests": 5946,
+    "errors": 5946,
     "retries": 0
    }
   },
@@ -384,8 +384,8 @@
    "images": 2310,
    "total": 503588,
    "errors": 0,
-   "runs": 52,
-   "last": "2026-12-09T14:15:12.185Z",
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.795Z",
    "note": "à jour (jeu de données lu lors d’un passage précédent ; nouvelle lecture chaque semaine)",
    "sig": "341223481:1bd875d3e0c0",
    "mode": null,
@@ -406,8 +406,8 @@
    "images": 0,
    "total": 161040,
    "errors": 0,
-   "runs": 52,
-   "last": "2026-12-09T14:15:12.185Z",
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.795Z",
    "note": "à jour (jeu de données lu lors d’un passage précédent ; nouvelle lecture chaque semaine)",
    "sig": "73517867:83a1d7f2cb5e",
    "mode": null,
@@ -423,16 +423,16 @@
    "done": true,
    "imported": 0,
    "merged": 0,
-   "seen": 1,
+   "seen": 2,
    "images": 0,
    "total": 1,
    "errors": 0,
-   "runs": 52,
-   "last": "2026-12-09T14:15:12.187Z",
-   "note": "à jour",
-   "sig": "561:286a3e9eb4b2",
+   "runs": 53,
+   "last": "2026-12-09T17:54:41.799Z",
+   "note": null,
+   "sig": "574:2b0397856470",
    "mode": null,
-   "lastImport": "2026-12-01T06:26:38.606Z",
+   "lastImport": "2026-12-09T17:54:41.798Z",
    "lastSeconds": 0,
    "items": 0,
    "reseau": null
@@ -441,34 +441,34 @@
    "nom": "Internet Archive — illustrations d’ouvrages",
    "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjE4ODBhc3NheW9mZmljZWluYXJpem9uYW1yIn1d",
    "done": false,
-   "imported": 1331,
+   "imported": 1336,
    "merged": 0,
-   "seen": 1270,
-   "images": 1325,
+   "seen": 1284,
+   "images": 1330,
    "total": 172504,
-   "errors": 214,
-   "runs": 52,
-   "last": "2026-12-09T14:55:20.047Z",
+   "errors": 285,
+   "runs": 53,
+   "last": "2026-12-09T18:34:41.511Z",
    "note": null,
-   "pages": 50616,
-   "plates": 27848,
+   "pages": 51785,
+   "plates": 28866,
    "matched": 1,
-   "created": 1331,
-   "nocap": 26215,
-   "skipped": 9,
+   "created": 1336,
+   "nocap": 27228,
+   "skipped": 12,
    "booksTotal": 172504,
-   "booksDone": 1270,
-   "lastSeconds": 912,
-   "items": 1325,
+   "booksDone": 1284,
+   "lastSeconds": 902,
+   "items": 1330,
    "reseau": {
-    "requests": 1330,
-    "errors": 38,
+    "requests": 1244,
+    "errors": 48,
     "retries": 0
    }
   },
   "imgfind": {
    "nom": "Recherche automatique d’images",
-   "cursor": 395044,
+   "cursor": 398004,
    "done": false,
    "imported": 0,
    "merged": 0,
@@ -476,22 +476,22 @@
    "images": 0,
    "total": null,
    "errors": 0,
-   "runs": 52,
-   "last": "2026-12-09T14:54:13.435Z",
+   "runs": 53,
+   "last": "2026-12-09T18:34:41.483Z",
    "note": null,
-   "found": 3239,
-   "tried": 124300,
-   "lastSeconds": 803,
+   "found": 3361,
+   "tried": 127260,
+   "lastSeconds": 842,
    "items": 0,
    "reseau": {
-    "requests": 1883,
+    "requests": 1881,
     "errors": 0,
     "retries": 0
    }
   },
   "imgcheck": {
    "nom": "Vérification des images",
-   "cursor": 63271,
+   "cursor": 69409,
    "done": false,
    "imported": 0,
    "merged": 0,
@@ -499,16 +499,16 @@
    "images": 0,
    "total": null,
    "errors": 0,
-   "runs": 52,
-   "last": "2026-12-09T14:55:12.331Z",
+   "runs": 53,
+   "last": "2026-12-09T18:34:42.004Z",
    "note": null,
-   "ok": 4,
+   "ok": 10,
    "broken": 0,
-   "checked": 42239,
-   "lastSeconds": 862,
+   "checked": 43087,
+   "lastSeconds": 843,
    "items": 0,
    "reseau": {
-    "requests": 1725,
+    "requests": 1690,
     "errors": 0,
     "retries": 0
    }
@@ -523,8 +523,8 @@
    "images": 0,
    "total": null,
    "errors": 0,
-   "runs": 49,
-   "last": "2026-12-09T14:15:11.898Z",
+   "runs": 50,
+   "last": "2026-12-09T17:54:41.396Z",
    "note": null,
    "planned": 17,
    "bucketsDone": 17,
@@ -539,23 +539,23 @@
   "imported": 581262,
   "merged": 0,
   "seen": 663082,
-  "images": 304555,
+  "images": 304556,
   "total": 24082,
   "errors": 0,
-  "runs": 52,
-  "last": "2026-12-09T14:29:51.411Z",
+  "runs": 53,
+  "last": "2026-12-09T18:11:34.095Z",
   "note": null,
   "phase": "docs",
   "docs": 7186,
   "docCursor": null,
   "colsTotal": 683,
   "colCursor": null,
-  "enrich": 68874,
-  "lastSeconds": 880,
+  "enrich": 70316,
+  "lastSeconds": 1013,
   "docShard": 7,
   "docsTotal": 186,
   "docsDone": true,
-  "items": 581283,
+  "items": 581284,
   "collections": {
    "reperees": 1684,
    "terminees": 1684,
@@ -564,40 +564,40 @@
   "ouvrages": {
    "reperes": 2000,
    "total_connu": 172504,
-   "depouilles": 1270,
+   "depouilles": 1284,
    "ecartes": {
     "images de pages illisibles": 7,
     "droits": 1,
-    "sans texte": 1
+    "sans texte": 4
    },
-   "pages_analysees": 50616,
-   "illustrations": 27848,
+   "pages_analysees": 51785,
+   "illustrations": 28866,
    "associees": 1,
-   "nouvelles_fiches": 1331,
-   "sans_legende_exploitable": 26215,
-   "fiches_avec_illustration": 1325
+   "nouvelles_fiches": 1336,
+   "sans_legende_exploitable": 27228,
+   "fiches_avec_illustration": 1330
   }
  },
  "categories": [
   {
    "l": "Estampe et gravure",
    "n": 1059232,
-   "img": 474492
+   "img": 474508
   },
   {
    "l": "Peinture",
    "n": 703958,
-   "img": 22709
+   "img": 22711
   },
   {
    "l": "Autre objet patrimonial",
    "n": 590564,
-   "img": 295382
+   "img": 295393
   },
   {
    "l": "Photographie",
    "n": 447081,
-   "img": 178114
+   "img": 178167
   },
   {
    "l": "Dessin et aquarelle",
@@ -611,8 +611,8 @@
   },
   {
    "l": "Textile, tapisserie et costume",
-   "n": 139392,
-   "img": 19498
+   "n": 139393,
+   "img": 19499
   },
   {
    "l": "Manuscrit et enluminure",
@@ -622,7 +622,7 @@
   {
    "l": "Céramique et verre",
    "n": 126444,
-   "img": 21303
+   "img": 21305
   },
   {
    "l": "Livre et document",
@@ -646,8 +646,8 @@
   },
   {
    "l": "Architecture et monument",
-   "n": 30534,
-   "img": 8739
+   "n": 30538,
+   "img": 8743
   },
   {
    "l": "Affiche",
@@ -723,8 +723,8 @@
   },
   {
    "l": "inconnue",
-   "n": 873336,
-   "img": 291548
+   "n": 873341,
+   "img": 291637
   }
  ],
  "siecles": [
@@ -1098,13 +1098,13 @@
   },
   {
    "l": "Période inconnue",
-   "n": 874544
+   "n": 874549
   }
  ],
  "civilisations": [
   {
    "l": "Civilisation non précisée",
-   "n": 3817683
+   "n": 3817688
   },
   {
    "l": "Inde et Asie du Sud",
@@ -1176,7 +1176,7 @@
   }
  ],
  "institutions": 20,
- "artistes": 145965,
+ "artistes": 145970,
  "ouvrages_reperes_ia": {
   "reperes": 7186,
   "total_connu": 186,
@@ -1187,156 +1187,149 @@
   "signales": 21421
  },
  "erreurs": {
-  "total": 1114958,
+  "total": 1126927,
   "dernieres": [
    {
-    "t": "2026-12-09T14:52:25.443Z",
-    "src": "iab",
-    "msg": "1721theworksoftherighthon3 : texte océrisé indisponible"
-   },
-   {
-    "t": "2026-12-09T14:52:26.540Z",
-    "src": "iab",
-    "msg": "HTTP 401",
-    "url": "https://archive.org/download/1721theworksoftherighthon4/1721theworksoftherighthon4-access_djvu.xml"
-   },
-   {
-    "t": "2026-12-09T14:52:26.540Z",
-    "src": "iab",
-    "msg": "1721theworksoftherighthon4 : texte océrisé indisponible"
-   },
-   {
-    "t": "2026-12-09T14:52:35.268Z",
-    "src": "iab",
-    "msg": "HTTP 401",
-    "url": "https://archive.org/download/1723beschdernederlanhi1/1723beschdernederlanhi1-access_djvu.xml"
-   },
-   {
-    "t": "2026-12-09T14:52:35.268Z",
-    "src": "iab",
-    "msg": "1723beschdernederlanhi1 : texte océrisé indisponible"
-   },
-   {
-    "t": "2026-12-09T14:52:36.307Z",
-    "src": "iab",
-    "msg": "HTTP 403",
-    "url": "https://archive.org/download/1723beschdernederlanhi2/1723beschdernederlanhi2-access_djvu.xml"
-   },
-   {
-    "t": "2026-12-09T14:52:36.308Z",
-    "src": "iab",
-    "msg": "1723beschdernederlanhi2 : texte océrisé indisponible"
-   },
-   {
-    "t": "2026-12-09T14:52:37.869Z",
-    "src": "iab",
-    "msg": "HTTP 401",
-    "url": "https://archive.org/download/1723beschdernederlanhi3/1723beschdernederlanhi3-access_djvu.xml"
-   },
-   {
-    "t": "2026-12-09T14:52:37.869Z",
-    "src": "iab",
-    "msg": "1723beschdernederlanhi3 : texte océrisé indisponible"
-   },
-   {
-    "t": "2026-12-09T14:52:38.953Z",
-    "src": "iab",
-    "msg": "HTTP 401",
-    "url": "https://archive.org/download/1723beschdernederlanhi4/1723beschdernederlanhi4-access_djvu.xml"
-   },
-   {
-    "t": "2026-12-09T14:52:38.953Z",
+    "t": "2026-12-09T18:21:11.591Z",
     "src": "iab",
     "msg": "1723beschdernederlanhi4 : texte océrisé indisponible"
    },
    {
-    "t": "2026-12-09T14:52:39.983Z",
+    "t": "2026-12-09T18:21:12.564Z",
     "src": "iab",
     "msg": "HTTP 401",
     "url": "https://archive.org/download/1727traitedesnegociadebanque/1727traitedesnegociadebanque-access_djvu.xml"
    },
    {
-    "t": "2026-12-09T14:52:39.983Z",
+    "t": "2026-12-09T18:21:12.564Z",
     "src": "iab",
     "msg": "1727traitedesnegociadebanque : texte océrisé indisponible"
    },
    {
-    "t": "2026-12-09T14:52:41.062Z",
+    "t": "2026-12-09T18:21:13.460Z",
     "src": "iab",
     "msg": "HTTP 401",
     "url": "https://archive.org/download/1730ultvoeenonparthisto/1730ultvoeenonparthisto-access_djvu.xml"
    },
    {
-    "t": "2026-12-09T14:52:41.062Z",
+    "t": "2026-12-09T18:21:13.460Z",
     "src": "iab",
     "msg": "1730ultvoeenonparthisto : texte océrisé indisponible"
    },
    {
-    "t": "2026-12-09T14:52:42.004Z",
+    "t": "2026-12-09T18:21:13.990Z",
     "src": "iab",
-    "msg": "HTTP 401",
+    "msg": "HTTP 403",
     "url": "https://archive.org/download/1734appendidculaadnumosau/1734appendidculaadnumosau-access_djvu.xml"
    },
    {
-    "t": "2026-12-09T14:52:42.004Z",
+    "t": "2026-12-09T18:21:13.991Z",
     "src": "iab",
     "msg": "1734appendidculaadnumosau : texte océrisé indisponible"
    },
    {
-    "t": "2026-12-09T14:52:43.195Z",
+    "t": "2026-12-09T18:21:14.629Z",
     "src": "iab",
-    "msg": "HTTP 401",
+    "msg": "HTTP 403",
     "url": "https://archive.org/download/1734degoudeenzilveree/1734degoudeenzilveree-access_djvu.xml"
    },
    {
-    "t": "2026-12-09T14:52:43.195Z",
+    "t": "2026-12-09T18:21:14.630Z",
     "src": "iab",
     "msg": "1734degoudeenzilveree : texte océrisé indisponible"
    },
    {
-    "t": "2026-12-09T14:55:00.938Z",
+    "t": "2026-12-09T18:21:15.366Z",
     "src": "iab",
     "msg": "HTTP 401",
     "url": "https://archive.org/download/1757themedallichistoryofm/1757themedallichistoryofm-access_djvu.xml"
    },
    {
-    "t": "2026-12-09T14:55:00.938Z",
+    "t": "2026-12-09T18:21:15.366Z",
     "src": "iab",
     "msg": "1757themedallichistoryofm : texte océrisé indisponible"
    },
    {
-    "t": "2026-12-09T14:55:02.023Z",
+    "t": "2026-12-09T18:21:16.307Z",
     "src": "iab",
     "msg": "HTTP 401",
     "url": "https://archive.org/download/1760bibliothecanumisma/1760bibliothecanumisma-access_djvu.xml"
    },
    {
-    "t": "2026-12-09T14:55:02.023Z",
+    "t": "2026-12-09T18:21:16.307Z",
     "src": "iab",
     "msg": "1760bibliothecanumisma : texte océrisé indisponible"
    },
    {
-    "t": "2026-12-09T14:55:11.175Z",
+    "t": "2026-12-09T18:21:24.957Z",
     "src": "iab",
     "msg": "HTTP 401",
     "url": "https://archive.org/download/1773miscellanclipsonvirginiac/1773miscellanclipsonvirginiac-ACCESS_djvu.xml"
    },
    {
-    "t": "2026-12-09T14:55:11.175Z",
+    "t": "2026-12-09T18:21:24.957Z",
     "src": "iab",
     "msg": "1773miscellanclipsonvirginiac : texte océrisé indisponible"
+   },
+   {
+    "t": "2026-12-09T18:24:35.671Z",
+    "src": "iab",
+    "msg": "HTTP 400",
+    "url": "https://iiif.archive.org/image/iiif/3/17793232668888bsb-10993503%2F17793232668888bsb10993503_jp2.zip%2F17793232668888bsb10993503_jp2%2F17793232668888bsb10993503_0706.jp2/full/360,/0/gray.png"
+   },
+   {
+    "t": "2026-12-09T18:24:35.991Z",
+    "src": "iab",
+    "msg": "HTTP 400",
+    "url": "https://iiif.archive.org/image/iiif/3/17793232668888bsb-10993503%2F17793232668888bsb10993503_jp2.zip%2F17793232668888bsb10993503_jp2%2F17793232668888bsb10993503_0706.jp2/full/360,/0/default.png"
+   },
+   {
+    "t": "2026-12-09T18:24:47.082Z",
+    "src": "iab",
+    "msg": "HTTP 401",
+    "url": "https://archive.org/download/1780medalscoinsgreatseals/1780medalscoinsgreatseals-Access_djvu.xml"
+   },
+   {
+    "t": "2026-12-09T18:24:47.083Z",
+    "src": "iab",
+    "msg": "1780medalscoinsgreatseals : texte océrisé indisponible"
+   },
+   {
+    "t": "2026-12-09T18:24:49.001Z",
+    "src": "iab",
+    "msg": "HTTP 401",
+    "url": "https://archive.org/download/1782nummoruveterump/1782nummoruveterump-access_djvu.xml"
+   },
+   {
+    "t": "2026-12-09T18:24:49.001Z",
+    "src": "iab",
+    "msg": "1782nummoruveterump : texte océrisé indisponible"
+   },
+   {
+    "t": "2026-12-09T18:25:02.547Z",
+    "src": "iab",
+    "msg": "HTTP 401",
+    "url": "https://archive.org/download/1782schauunddenkwelunt/1782schauunddenkwelunt-access_djvu.xml"
+   },
+   {
+    "t": "2026-12-09T18:25:02.547Z",
+    "src": "iab",
+    "msg": "1782schauunddenkwelunt : texte océrisé indisponible"
+   },
+   {
+    "t": "2026-12-09T18:25:49.437Z",
+    "src": "iab",
+    "msg": "HTTP 401",
+    "url": "https://archive.org/download/1787lemuseumdefloreou/1787lemuseumdefloreou-access_djvu.xml"
+   },
+   {
+    "t": "2026-12-09T18:25:49.438Z",
+    "src": "iab",
+    "msg": "1787lemuseumdefloreou : texte océrisé indisponible"
    }
   ]
  },
  "executions": [
-  {
-   "date": "2026-12-04T18:06:09.532Z",
-   "secondes": 2401,
-   "ajoutes": 112690,
-   "fusionnes": 35682,
-   "requetes": 25224,
-   "erreurs": 17631
-  },
   {
    "date": "2026-12-04T21:55:33.318Z",
    "secondes": 2413,
@@ -1568,6 +1561,14 @@
    "fusionnes": 0,
    "requetes": 12392,
    "erreurs": 5992
+  },
+  {
+   "date": "2026-12-09T18:34:42.004Z",
+   "secondes": 2401,
+   "ajoutes": 5,
+   "fusionnes": 0,
+   "requetes": 12264,
+   "erreurs": 5997
   }
  ]
 }
