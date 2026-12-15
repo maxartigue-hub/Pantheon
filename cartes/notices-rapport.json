@@ -1,7 +1,7 @@
 {
- "genere": "2026-12-08T05:45:48.535Z",
+ "genere": "2026-12-15T06:23:34.666Z",
  "origine": {
-  "trouvees": 421,
+  "trouvees": 422,
   "testees": 972
  },
  "ajoutees_echantillon": {
@@ -13,7 +13,7 @@
   "testees": 170
  },
  "erreurs": 0,
- "total_publie": 452,
+ "total_publie": 453,
  "exemples": [
   "La Cène (Léonard de Vinci) → fr:La Cène (Léonard de Vinci) — La Cène (en italien : L'Ultima Cena, soit « Le Dernier Souper ») de Léonard de Vinci est une peinture murale à…",
   "Les Tournesols (Vincent van Gogh) → fr:Les Tournesols — Les Tournesols est le nom attribué à deux séries de peintures réalisées par Vincent van Gogh. La première est …",
@@ -29,7 +29,7 @@
   "Portret van een vrouw (Anonyme) → fr:Portrait de femme aux attributs de sainte Catherine — Le Portrait de femme aux attributs de sainte Catherine est un tableau de Sandro Botticelli réalisé vers 1475. …"
  ],
  "reponses": {
-  "fr.wikipedia.org 200": 1823,
+  "fr.wikipedia.org 200": 1822,
   "en.wikipedia.org 200": 265,
   "www.wikidata.org 200": 170
  }
